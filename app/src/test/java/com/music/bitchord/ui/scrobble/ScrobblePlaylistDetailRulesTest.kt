@@ -22,4 +22,15 @@ class ScrobblePlaylistDetailRulesTest {
         assertEquals(8, playlistTrackListIndex(5, hasAddResults = false))
         assertEquals(9, playlistTrackListIndex(5, hasAddResults = true))
     }
+
+    @Test fun customCoverIsPreferredAndTrackArtworkIsTheFallback() {
+        val song = Song("track", "Track", "Artist", "https://art/track.jpg")
+        val custom = LocalPlaylist("custom", "Custom", listOf(song), customCoverUri = "content://covers/custom")
+        val fallback = LocalPlaylist("fallback", "Fallback", listOf(song))
+        val noArtwork = LocalPlaylist("empty", "Empty", emptyList())
+
+        assertEquals("content://covers/custom", custom.preferredArtworkUrl())
+        assertEquals("https://art/track.jpg", fallback.preferredArtworkUrl())
+        assertEquals(null, noArtwork.preferredArtworkUrl())
+    }
 }

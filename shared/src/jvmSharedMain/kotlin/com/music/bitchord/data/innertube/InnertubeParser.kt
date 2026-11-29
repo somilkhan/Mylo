@@ -659,6 +659,41 @@ object InnertubeParser {
         return LibraryItemPage(out.values.toList(), continuationToken(root))
     }
 
+    /** A titled group of finished plays on the user's history page. */
+    data class HistorySection(val title: String, val songs: List<Song>)
+
+    /** One page of listening history; repeated plays are intentionally preserved. */
+    data class HistoryPage(
+        val sections: List<HistorySection>,
+        val songs: List<Song>,
+        val continuation: String?,
+    )
+
+    /**
+     * Parses history shelves without deduplicating repeated tracks: each row is
+     * a distinct listen. Continuation responses have no section heading, so a
+     * non-empty continuation page is represented by one untitled section.
+     */
+    fun parseHistoryPage(root: JsonElement): HistoryPage {
+        val credit = pageCredit(root)
+        val sections = collectRenderers(root, "musicShelfRenderer").mapNotNull { shelf ->
+            val songs = collectRenderers(shelf, "musicResponsiveListItemRenderer")
+                .mapNotNull { parseResponsiveListItem(it, credit) }
+            songs.takeIf { it.isNotEmpty() }
+                ?.let { HistorySection(shelf.o("title").runs(), it) }
+        }.ifEmpty {
+            val songs = collectRenderers(root, "musicShelfContinuation")
+                .flatMap { collectRenderers(it, "musicResponsiveListItemRenderer") }
+                .mapNotNull { parseResponsiveListItem(it, credit) }
+            songs.takeIf { it.isNotEmpty() }?.let { listOf(HistorySection("", it)) }.orEmpty()
+        }
+        return HistoryPage(
+            sections = sections,
+            songs = sections.flatMap { it.songs },
+            continuation = continuationToken(root),
+        )
+    }
+
     /**
      * Token for the next page of a paged response, or null once it has run out.
      *

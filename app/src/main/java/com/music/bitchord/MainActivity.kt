@@ -25,6 +25,7 @@ import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
@@ -914,7 +915,20 @@ private fun BitChordApp(
             BottomTab(scrobblePlaylistsLabel, BitChordIcons.TabLibrary),
         )
     }
-    val onScrobbleTab: (Int) -> Unit = { scrobbleTab = it }
+    val onScrobbleTab: (Int) -> Unit = { index ->
+        // The Scrobble bar remains visible above a native playlist detail page.
+        // Selecting a Scrobble tab must first close that overlay (including any
+        // artist/album page opened from it), otherwise the selected content stays
+        // hidden underneath and the tabs appear not to respond.
+        val playlistId = scrobbleNativePlaylistId
+        if (playlistId != null) {
+            while (viewModel.detailStack.value.any { it.browseId == playlistId }) {
+                if (!viewModel.closeDetail()) break
+            }
+            scrobbleNativePlaylistId = null
+        }
+        scrobbleTab = index.coerceIn(0, scrobbleTabs.lastIndex)
+    }
     // Every close returns to Stats. An open starts there too, except a Start
     // mix from a song, which sets Generate in the same step as it opens.
     LaunchedEffect(scrobbleOpen) { if (!scrobbleOpen) scrobbleTab = 0 }
@@ -3179,7 +3193,19 @@ private fun BitChordApp(
                             (this as? AppDestination.Route)?.entry?.route is AppRoute.LibraryShowAll
                         val libraryShowAllSwap = (initial.isShowAll() && target == libraryTab) ||
                             (target.isShowAll() && initial == libraryTab)
-                        if (tabSwap || libraryShowAllSwap) {
+                        val scrobblePlaylistOpen =
+                            initial is AppDestination.Route && initial.entry.route == AppRoute.Scrobble &&
+                                target is AppDestination.Release && target.browseId == scrobbleNativePlaylistId
+                        val scrobblePlaylistClose =
+                            initial is AppDestination.Release &&
+                                target is AppDestination.Route && target.entry.route == AppRoute.Scrobble
+                        if (scrobblePlaylistOpen) {
+                            (fadeIn(tween(220)) + slideInVertically(tween(280)) { it / 14 }) togetherWith
+                                (fadeOut(tween(180)) + slideOutVertically(tween(220)) { -it / 24 })
+                        } else if (scrobblePlaylistClose) {
+                            (fadeIn(tween(220)) + slideInVertically(tween(220)) { -it / 24 }) togetherWith
+                                (fadeOut(tween(220)) + slideOutVertically(tween(280)) { it / 14 })
+                        } else if (tabSwap || libraryShowAllSwap) {
                             EnterTransition.None togetherWith ExitTransition.None
                         } else {
                             fadeIn(tween(180)) togetherWith fadeOut(tween(180))
@@ -3296,8 +3322,7 @@ private fun BitChordApp(
                                         browseId = playlist.browseId,
                                         title = playlist.title,
                                         subtitle = context.getString(R.string.local_playlist_subtitle, playlist.songs.size),
-                                        thumbnailUrl = playlist.customCoverUri
-                                            ?: playlist.songs.firstOrNull { !it.thumbnailUrl.isNullOrBlank() }?.thumbnailUrl,
+                                        thumbnailUrl = playlist.preferredArtworkUrl(),
                                         type = BrowseType.PLAYLIST,
                                     )
                                 },
@@ -4646,7 +4671,8 @@ private fun BitChordApp(
                             open = scrobbleOpen,
                             onClick = {
                                 if (scrobbleOpen) {
-                                    navigator.pop()
+                                    navigator.popThrough(AppRoute.Scrobble)
+                                    scrobbleNativePlaylistId = null
                                 } else {
                                     scrobbleNavBarScroll.expand()
                                     navigator.push(AppRoute.Scrobble)

@@ -1,5 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Mylo</string>
+    <string name="app_name">BitChord</string>
     <string name="playback_channel_name">Lecture en cours</string>
     <string name="download_channel_name">Téléchargements</string>
     <string name="download_channel_description">Chansons enregistrées dans votre dossier Musique</string>
@@ -34,10 +35,6 @@
     <string name="audio_files_on_device">Fichiers audio sur l\'appareil</string>
     <string name="on_device">Sur l\'appareil</string>
     <string name="playlists">Playlists</string>
-    <string name="scrobble_tab_stats">Stats</string>
-    <string name="scrobble_title_stats">Statistiques</string>
-    <string name="scrobble_tab_generate">Générer</string>
-    <string name="scrobble_tab_playlists">Playlists</string>
     <string name="new_playlist">Nouvelle playlist</string>
     <string name="saved_to_youtube_music">Enregistrée sur YouTube Music</string>
     <string name="sign_in">Se connecter</string>
@@ -112,10 +109,10 @@
     <string name="dolby_atmos_open_failed">Impossible d\'ouvrir les paramètres Dolby Atmos</string>
     <string name="update_available">Mise à jour disponible : v%1$s</string>
     <string name="software_update">Mise à jour logicielle</string>
-    <string name="update_available_body">Mylo %1$s est disponible au téléchargement.</string>
-    <string name="update_downloading_body">Téléchargement de Mylo %1$s…</string>
-    <string name="update_ready_body">Mylo %1$s est prêt à être installé.</string>
-    <string name="update_failed_body">Impossible de télécharger Mylo %1$s.</string>
+    <string name="update_available_body">BitChord %1$s est disponible au téléchargement.</string>
+    <string name="update_downloading_body">Téléchargement de BitChord %1$s…</string>
+    <string name="update_ready_body">BitChord %1$s est prêt à être installé.</string>
+    <string name="update_failed_body">Impossible de télécharger BitChord %1$s.</string>
     <string name="download_now">Télécharger maintenant</string>
     <string name="install_now">Installer maintenant</string>
     <string name="later">Plus tard</string>
@@ -143,7 +140,7 @@
     <string name="widget_previous">Précédent</string>
     <string name="widget_artwork">Pochette d\'album</string>
     <string name="widget_nothing_played">Rien n\'a encore été joué</string>
-    <string name="widget_open_bitchord">Ouvrir Mylo</string>
+    <string name="widget_open_bitchord">Ouvrir BitChord</string>
     <string name="widget_preview_title">Titre de la chanson</string>
     <string name="widget_preview_artist">Artiste</string>
     <string name="widget_pill_label">Lecture en cours 4×1</string>
@@ -170,7 +167,7 @@
     <string name="cancel_all">Tout annuler</string>
     <string name="language">Langue</string>
     <string name="app_language">Langue de l\'application</string>
-    <string name="app_language_description">Choisissez la langue utilisée par Mylo.</string>
+    <string name="app_language_description">Choisissez la langue utilisée par BitChord.</string>
     <string name="english">Anglais</string>
     <string name="spanish">Espagnol</string>
     <string name="french">Français</string>
@@ -267,10 +264,10 @@
     <string name="beta">Bêta</string>
     <string name="refresh_rate">Taux de rafraîchissement</string>
     <string name="high_performance_before_enabling">Avant d\'activer</string>
-    <string name="high_performance_battery_warning">Réglez d\'abord l\'utilisation de la batterie de Mylo sur Illimitée. Des taux de rafraîchissement plus élevés consomment plus de batterie, de CPU et de GPU, et peuvent faire chauffer votre appareil.</string>
+    <string name="high_performance_battery_warning">Réglez d\'abord l\'utilisation de la batterie de BitChord sur Illimitée. Des taux de rafraîchissement plus élevés consomment plus de batterie, de CPU et de GPU, et peuvent faire chauffer votre appareil.</string>
     <string name="open_battery_settings">Ouvrir les paramètres de batterie</string>
     <string name="enable_high_performance_title">Activer le mode haute performance ?</string>
-    <string name="enable_high_performance_confirmation">Activez-le seulement si l\'utilisation de la batterie de Mylo est réglée sur Illimitée. Android peut tout de même limiter le taux de rafraîchissement lorsque l\'appareil est chaud ou en manque d\'énergie.</string>
+    <string name="enable_high_performance_confirmation">Activez-le seulement si l\'utilisation de la batterie de BitChord est réglée sur Illimitée. Android peut tout de même limiter le taux de rafraîchissement lorsque l\'appareil est chaud ou en manque d\'énergie.</string>
     <string name="enable">Activer</string>
     <string name="not_yet">Pas encore</string>
     <string name="activity">Activité</string>
@@ -305,7 +302,7 @@
     <string name="discord_presence_footer">La carte se met à jour lorsque la piste, la position ou l\'état de lecture change. Elle s\'efface à l\'arrêt de la lecture.</string>
     <string name="discord_show_audio_quality">Afficher la qualité audio</string>
     <string name="discord_show_audio_quality_subtitle">Caractéristiques Hi-Res, sans perte et Dolby sur la carte de statut</string>
-    <string name="discord_sign_in_footer">La connexion ouvre la page de connexion de Discord. Rien n\'est saisi dans Mylo.</string>
+    <string name="discord_sign_in_footer">La connexion ouvre la page de connexion de Discord. Rien n\'est saisi dans BitChord.</string>
     <string name="discord_token">Jeton Discord</string>
     <string name="discord_token_description">Collez le jeton de votre compte Discord. Il reste chiffré sur cet appareil et n\'est envoyé qu\'à Discord.</string>
     <string name="discord_token_rejected">Discord a rejeté ce jeton.</string>
@@ -468,7 +465,7 @@
     <string name="sleep_timer_custom">Personnalisé</string>
     <string name="start_sleep_timer">Démarrer le minuteur</string>
     <string name="sources_no_lossless">Aucune source activée ne peut fournir de l\'audio sans perte. Ajoutez un module personnalisé pour lire les fichiers sans perte disponibles sans transcodage.</string>
-    <string name="sources_order_footer">Si une source n\'a pas un titre ou est inaccessible, Mylo essaie la suivante. Les sources situées au-dessus de YouTube peuvent remplacer son enregistrement lorsqu\'elles renvoient une meilleure version.</string>
+    <string name="sources_order_footer">Si une source n\'a pas un titre ou est inaccessible, BitChord essaie la suivante. Les sources situées au-dessus de YouTube peuvent remplacer son enregistrement lorsqu\'elles renvoient une meilleure version.</string>
     <string name="sources_order_header">Sources, testées dans cet ordre</string>
     <string name="sources_quality_capped">Cette connexion est réglée en dessous de la qualité Élevée, les flux sont donc transcodés pour respecter cette limite. Les téléchargements ne sont pas concernés.</string>
     <string name="jiosaavn_mismatch_warning">Peut trouver la mauvaise version d\'un titre. Activez-le à vos risques et périls.</string>
@@ -517,8 +514,8 @@
     <string name="default_replay_holder">Auditeur Mylo</string>
     <string name="different_albums">Albums différents</string>
     <string name="genres_pending">Les genres apparaîtront à mesure que votre historique d\'écoute grandit</string>
-    <string name="hour_am">%1$d h</string>
-    <string name="hour_pm">%1$d h</string>
+    <string name="hour_am">%1$d AM</string>
+    <string name="hour_pm">%1$d PM</string>
     <string name="hours_minutes_short">%1$dh %2$dmin</string>
     <string name="listen_most_around">Vous écoutez surtout vers %1$s.</string>
     <string name="lyrics_share_title">Partager les paroles</string>
@@ -530,7 +527,7 @@
     <string name="lyrics_share_image">Image</string>
     <string name="lyrics_share_saving">Enregistrement…</string>
     <string name="lyrics_share_gradient">Dégradé</string>
-    <string name="lyrics_share_show_logo">Afficher le logo Mylo</string>
+    <string name="lyrics_share_show_logo">Afficher le logo BitChord</string>
     <string name="listening_shape">Votre profil d\'écoute</string>
     <string name="member_since">Membre depuis</string>
     <string name="member_since_value">Membre depuis %1$s</string>
@@ -550,7 +547,7 @@
     <string name="replay_artist_end"> est revenu sans cesse.</string>
     <string name="replay_artist_focus">Un artiste</string>
     <string name="replay_artist_start">Tout au long du mois, </string>
-    <string name="replay_empty_description">Écoutez encore un peu et Mylo transformera votre historique en Replay.</string>
+    <string name="replay_empty_description">Écoutez encore un peu et BitChord transformera votre historique en Replay.</string>
     <string name="replay_genre_end"> ont façonné votre style.</string>
     <string name="replay_genre_focus">Vos genres</string>
     <string name="replay_genre_start">Ensemble, </string>
@@ -615,7 +612,7 @@
     <string name="webdav_subtitle">La musique sur votre serveur</string>
     <string name="webdav_not_configured">Connectez un serveur dans Sources</string>
     <string name="webdav_empty">Aucun fichier audio trouvé sur le serveur WebDAV. Vérifiez l\'URL dans les Paramètres.</string>
-    <string name="webdav_description">Reliez Mylo à un dossier de musique WebDAV : votre dossier Musique Nextcloud ou n\'importe quel serveur compatible WebDAV.</string>
+    <string name="webdav_description">Reliez BitChord à un dossier de musique WebDAV : votre dossier Musique Nextcloud ou n\'importe quel serveur compatible WebDAV.</string>
     <string name="webdav_server_url">URL du serveur</string>
     <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
     <string name="webdav_disconnect">Déconnecter</string>
@@ -632,7 +629,7 @@
     <string name="smb_subtitle">La musique sur un partage réseau</string>
     <string name="smb_not_configured">Connectez un partage dans Sources</string>
     <string name="smb_empty">Aucun fichier audio trouvé sur le partage SMB. Vérifiez le serveur dans Sources.</string>
-    <string name="smb_description">Reliez Mylo à un dossier de musique partagé : un NAS ou un partage Windows via SMB.</string>
+    <string name="smb_description">Reliez BitChord à un dossier de musique partagé : un NAS ou un partage Windows via SMB.</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="smb_share_hint">Nom du partage, ex. Music</string>
     <string name="smb_folder_hint">Dossier (facultatif)</string>
@@ -689,7 +686,7 @@
     </plurals>
     <string name="no_local_albums">Rien ici n\'appartient encore à un album ou à une playlist. Téléchargez un album complet ou une playlist et il apparaîtra ici.</string>
     <string name="play_your_replay">Lire votre Replay</string>
-    <string name="counted_on_device_with_bitchord">Calculé sur cet appareil avec Mylo</string>
+    <string name="counted_on_device_with_bitchord">Calculé sur cet appareil avec BitChord</string>
     <string name="this_month">Ce mois-ci</string>
     <string name="this_year">Cette année</string>
     <string name="all_time">Depuis toujours</string>
@@ -740,7 +737,7 @@
     <string name="listen_together_code">Code de session</string>
     <string name="listen_together_code_footer">Lisez-le à voix haute ou envoyez-le. Les lettres O et I ne sont pas utilisées, un « o » est donc toujours un zéro.</string>
     <string name="copy_code">Copier le code</string>
-    <string name="listen_together_share_text">Écoutez avec moi sur Mylo — code de session %1$s</string>
+    <string name="listen_together_share_text">Écoutez avec moi sur BitChord — code de session %1$s</string>
     <string name="listen_together_now_playing">Lecture en cours</string>
     <string name="listen_together_nothing_playing">Rien en lecture pour l\'instant</string>
     <string name="listen_together_listening">À l\'écoute · %1$d sur %2$d</string>
@@ -777,7 +774,7 @@
     <string name="listen_together_custom_server_dialog_message">Cette session est hébergée sur un serveur externe :\n\n%1$s\n\nVoulez-vous changer de serveur de session et rejoindre la session %2$s ?</string>
     <string name="listen_together_custom_server_switch_and_join">Changer et rejoindre</string>
     <string name="listen_together_official_server_dialog_title">Passer au serveur officiel ?</string>
-    <string name="listen_together_official_server_dialog_message">Cette session est hébergée sur le serveur par défaut de Listen Together.\n\nVoulez-vous revenir au serveur par défaut et rejoindre la session %1$s ?</string>
+    <string name="listen_together_official_server_dialog_message">Cette session est hébergée sur le serveur officiel de BitChord.\n\nVoulez-vous revenir au serveur officiel et rejoindre la session %1$s ?</string>
     <string name="listen_together_switch_failed_stayed_in_party">Impossible de rejoindre la session : %1$s. Vous restez dans la session %2$s.</string>
     <string name="listen_together_switch_failed">Impossible de rejoindre la session : %1$s.</string>
     <string name="listen_together_ping">%1$d ms</string>
@@ -814,9 +811,9 @@
 
     <string name="add_addon">Ajouter une extension</string>
 
-    <string name="add_addon_detail">Pointez Mylo vers un serveur d\'extension hébergé ou partagé</string>
+    <string name="add_addon_detail">Pointez BitChord vers un serveur d\'extension hébergé ou partagé</string>
 
-    <string name="addon_url_description">Collez l\'URL de l\'extension — racine ou manifest.json. Mylo lira ce qu\'il peut rechercher et diffuser.</string>
+    <string name="addon_url_description">Collez l\'URL de l\'extension — racine ou manifest.json. BitChord lira ce qu\'il peut rechercher et diffuser.</string>
 
 
     <string name="automix_mode_balanced">Équilibré</string>
@@ -925,7 +922,7 @@
     <string name="pipeline_loudness">Intensité</string>
     <string name="pipeline_loudness_gain">Gain</string>
     <string name="pipeline_loudness_measured">Mesurée</string>
-    <string name="pipeline_bit_exact">Bit-perfect</string>
+    <string name="pipeline_bit_exact">Bit-exact</string>
     <string name="loudness_measuring">Mesure…</string>
     <string name="loudness_gain_db">%1$s dB</string>
     <string name="loudness_lufs">%1$s LUFS</string>
@@ -1035,10 +1032,9 @@
 
     <string name="source_skipped_by_quality">Non utilisé sur %1$s · qualité réglée sur %2$s</string>
 
-    <string name="source_unrecognised">Mylo n\'a pas reconnu ce lien</string>
+    <string name="source_unrecognised">BitChord n\'a pas reconnu ce lien</string>
 
     <string name="start_radio">Lancer la radio</string>
-    <string name="start_mix_with_song">Lancer un mix avec ce titre</string>
 
     <string name="subscribe">S\'abonner</string>
 
@@ -1071,7 +1067,7 @@
 
     <string name="auto_login_title">Se connecter à YouTube sur votre téléphone</string>
 
-    <string name="auto_login_subtitle">Ouvrez Mylo sur votre téléphone pour vous connecter</string>
+    <string name="auto_login_subtitle">Ouvrez BitChord sur votre téléphone pour vous connecter</string>
 
     <string name="auto_empty_recents_title">Aucune chanson récente</string>
 
@@ -1102,20 +1098,20 @@
     <string name="settings_search_empty">Aucun paramètre ne correspond à « %1$s »</string>
 
 
-    <string name="content_preferences">Préférences de contenu</string>
-    <string name="hide_recents">Masquer les récents</string>
-    <string name="hide_home_videos">Masquer les vidéos de l’accueil</string>
-    <string name="hide_home_videos_subtitle">Les sections ne contenant que des vidéos sont aussi masquées. La recherche, les artistes et les playlists les affichent toujours</string>
-    <string name="hide_top_picks">Masquer Top sélection pour vous</string>
-    <string name="hide_home_moods">Masquer Trouvez votre humeur</string>
-    <string name="square_video_thumbnails">Miniatures vidéo carrées</string>
-    <string name="square_video_thumbnails_subtitle">Affiche les clips musicaux en carré partout, y compris dans le lecteur</string>
-    <string name="prefer_music_only">Préférer la version musicale seule</string>
-    <string name="prefer_music_only_subtitle">Les clips jouent leur version audio, et le titre suivant de la file est converti à l’avance pour que l’AutoMix et le fondu fonctionnent</string>
+    <string name="content_preferences">Content Preferences</string>
+    <string name="hide_recents">Hide Recents</string>
+    <string name="hide_home_videos">Hide videos from Home</string>
+    <string name="hide_home_videos_subtitle">Shelves of only videos go too. Search, artists and playlists still show them</string>
+    <string name="hide_top_picks">Hide Top Picks for You</string>
+    <string name="hide_home_moods">Hide Find Your Mood</string>
+    <string name="square_video_thumbnails">Square video thumbnails</string>
+    <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
+    <string name="prefer_music_only">Prefer music-only version</string>
+    <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
     <string name="smart_version_alignment">Alignement audio intelligent</string>
     <string name="smart_version_alignment_subtitle">Analyse les formes d\'onde pour retrouver le moment de lecture exactement correspondant</string>
 
-    <string name="equalizer_footer">Moule le son dans Mylo avant qu\'il n\'atteigne le système.</string>
+    <string name="equalizer_footer">Moule le son dans BitChord avant qu\'il n\'atteigne le système.</string>
 
     <string name="equalizer_dynamic">Dynamique</string>
 
@@ -1158,7 +1154,7 @@
 
     <string name="system_equalizer_subtitle">Le panneau propre à votre appareil</string>
 
-    <string name="system_equalizer_footer">S\'applique après celui de Mylo, sur toute la session audio. Activer les deux applique les deux réglages.</string>
+    <string name="system_equalizer_footer">S\'applique après celui de BitChord, sur toute la session audio. Activer les deux applique les deux réglages.</string>
 
     <string name="eq_preset_flat">Plat</string>
 
@@ -1283,12 +1279,6 @@
     </plurals>
     <string name="party_queue_full">La file est pleine (%d titres maximum dans la session)</string>
 
-    <string name="paxsenix_api_key">Clé API PaxSenix</string>
-
-    <string name="paxsenix_api_key_configured">Clé API PaxSenix — configurée</string>
-
-    <string name="paxsenix_api_key_missing">Clé API PaxSenix — optionnelle, non configurée</string>
-
 
 
 
@@ -1356,7 +1346,7 @@
     <string name="artist_signatures_url_hint">https://signatures.example.com</string>
     <string name="artist_signatures_unconfigured">Non configuré — touchez pour définir l\'URL de l\'API</string>
     <string name="artist_signatures_test_failed">Impossible de joindre l\'API à cette URL</string>
-    <string name="search_source_addons">Extensions</string>
+    <string name="search_source_addons">Addons</string>
     <string name="search_addons_none">Aucun addon n\'est activé. Ajoutez-en un dans Réglages → Sources.</string>
     <string name="app_icon">Icône de l\'app</string>
     <string name="app_icon_default">Par défaut</string>
@@ -1371,7 +1361,7 @@
     <string name="replay_period_monthly">Mensuel</string>
     <string name="replay_period_yearly">Annuel</string>
     <string name="replay_period_lifetime">À vie</string>
-    <string name="onboarding_title">Des millions de titres à écouter sur Mylo</string>
+    <string name="onboarding_title">Des millions de titres à écouter sur BitChord</string>
     <string name="onboarding_name_prompt">Comment devons-nous vous appeler ?</string>
     <string name="onboarding_name_hint">Votre nom</string>
     <string name="onboarding_name_footer">Vos amis le voient quand vous utilisez Écoute partagée. Vous pourrez le modifier plus tard dans les Réglages.</string>
@@ -1381,7 +1371,7 @@
     <string name="onboarding_sign_in_google">Se connecter avec Google</string>
     <string name="onboarding_skip_sign_in">Passer la connexion</string>
     <string name="onboarding_back">Retour</string>
-    <string name="wear_os_section">Mylo pour Wear OS</string>
+    <string name="wear_os_section">BitChord pour Wear OS</string>
     <string name="wear_os_page_title">Wear OS</string>
     <string name="wear_os_your_watches">Vos montres</string>
     <string name="wear_os_value_none">Aucune montre</string>
@@ -1391,7 +1381,7 @@
     <string name="wear_os_no_watch">Aucune montre connectée</string>
     <string name="wear_os_no_watch_subtitle">Associez d\'abord une montre Wear OS à ce téléphone dans son application compagnon.</string>
     <string name="wear_os_checking">Vérification…</string>
-    <string name="wear_os_not_installed">Mylo n\'est pas sur cette montre</string>
+    <string name="wear_os_not_installed">BitChord n\'est pas sur cette montre</string>
     <string name="wear_os_up_to_date">À jour · %1$s</string>
     <string name="wear_os_update_available">Mise à jour disponible</string>
     <string name="wear_os_unknown">Installé · version impossible à vérifier</string>
@@ -1408,7 +1398,7 @@
     <string name="wear_os_searching">Recherche de votre montre sur le Wi-Fi…</string>
     <string name="wear_os_found">Montre trouvée</string>
     <string name="wear_os_pairing">Association…</string>
-    <string name="wear_os_installing">Installation de Mylo sur votre montre…</string>
+    <string name="wear_os_installing">Installation de BitChord sur votre montre…</string>
     <string name="wear_os_installed">Installé. Vous pouvez désactiver à nouveau le débogage sans fil.</string>
     <string name="wear_os_failed">Ça n\'a pas fonctionné (%1$s). Vérifiez le code et réessayez.</string>
     <string name="wear_os_unsupported">L\'installation sur une montre nécessite Android 11 ou version ultérieure sur ce téléphone.</string>
@@ -1424,9 +1414,9 @@
     <string name="song_info_unavailable">Non disponible</string>
     <string name="song_info_error">Certaines informations n’ont pas pu être chargées.</string>
     <string name="song_info_retry">Réessayer</string>
-    <string name="no_audio_version">Aucune version audio trouvée pour cette vidéo</string>
-    <string name="no_video_version">Aucune version vidéo trouvée pour ce titre</string>
-    <string name="version_switch_in_party">Tout le monde dans Écouter ensemble entend la même version</string>
+    <string name="no_audio_version">No audio version found for this video</string>
+    <string name="no_video_version">No video version found for this song</string>
+    <string name="version_switch_in_party">Everyone in Listen Together hears the same version</string>
     <string name="opened_file">Fichier ouvert</string>
     <string name="folders">Dossiers</string>
     <string name="folder">Dossier</string>
@@ -1457,8 +1447,8 @@
     <string name="font_footer">Classique rétablit la typographie plus épaisse et plus serrée que l\'app utilisait avant de s\'aligner sur Apple Music.</string>
     <string name="bit_perfect_output">Sortie bit-perfect</string>
     <string name="bit_perfect_bypassed_footer">La sortie bit-perfect est prête : les réglages grisés sont donc contournés et les versions Dolby Atmos ne sont pas demandées. Ils fonctionnent à nouveau quand le DAC est débranché ou que le mode est désactivé.</string>
-    <string name="bit_perfect_sheet_warning">Envoie le morceau au DAC sans modification. L\'égaliseur, la normalisation du volume, le fondu enchaîné, Automix, la vitesse de lecture et le volume de Mylo sont contournés.</string>
-    <string name="bit_perfect_mode_off_subtitle">Le son passe par le mixeur d\'Android et les effets de Mylo.</string>
+    <string name="bit_perfect_sheet_warning">Envoie le morceau au DAC sans modification. L\'égaliseur, la normalisation du volume, le fondu enchaîné, Automix, la vitesse de lecture et le volume de BitChord sont contournés.</string>
+    <string name="bit_perfect_mode_off_subtitle">Le son passe par le mixeur d\'Android et les effets de BitChord.</string>
     <string name="bit_perfect_mode_usb_android">DAC USB</string>
     <string name="bit_perfect_mode_usb_android_subtitle">Android 14 ouvre le DAC à la fréquence et à la profondeur de bits de chaque morceau, sans mixage ni rééchantillonnage.</string>
     <string name="bit_perfect_requires_android_14">Nécessite Android 14 ou version ultérieure</string>
@@ -1466,13 +1456,13 @@
     <string name="bit_perfect_mode_dap_exclusive_subtitle">Pour les lecteurs de musique dotés de leur propre DAC. Ouvre la sortie casque ou ligne en exclusivité à la fréquence de chaque morceau. Tous les appareils n\'accordent pas le mode exclusif.</string>
     <string name="bit_perfect_requires_android_8_1">Nécessite Android 8.1 ou version ultérieure</string>
     <string name="bit_perfect_mode_usb_direct">DAC USB (pilote direct)</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">Mylo pilote lui-même le DAC, sur toute version d\'Android, et règle le volume sur le DAC. Demande l\'autorisation USB. Le son peut être bien plus fort qu\'avec la sortie normale.</string>
+    <string name="bit_perfect_mode_usb_direct_subtitle">BitChord pilote lui-même le DAC, sur toute version d\'Android, et règle le volume sur le DAC. Demande l\'autorisation USB. Le son peut être bien plus fort qu\'avec la sortie normale.</string>
     <string name="dac_volume">Volume du DAC</string>
     <string name="dac_volume_subtitle">Réglé sur le DAC lui-même ; la musique n\'est pas mise à l\'échelle</string>
     <string name="usb_allow_fixed_volume">Autoriser les DAC sans contrôle du volume</string>
     <string name="usb_allow_fixed_volume_subtitle">Sinon, ce DAC passe par la sortie normale</string>
     <string name="usb_allow_fixed_volume_confirm_title">Lire à pleine échelle ?</string>
-    <string name="usb_allow_fixed_volume_confirm_message">Mylo ne peut pas régler le volume de ce type de DAC : il joue donc à pleine échelle et seul son propre bouton, s\'il en a un, contrôle le niveau. Cela peut être dangereusement fort avec un casque sensible.</string>
+    <string name="usb_allow_fixed_volume_confirm_message">BitChord ne peut pas régler le volume de ce type de DAC : il joue donc à pleine échelle et seul son propre bouton, s\'il en a un, contrôle le niveau. Cela peut être dangereusement fort avec un casque sensible.</string>
     <string name="convert_for_limited_dac">Convertir pour les DAC plus limités</string>
     <string name="convert_for_limited_dac_subtitle">Convertit les morceaux au-delà de la limite de votre DAC vers son format le plus élevé. Ils peuvent mettre plus de temps à démarrer et ne seront pas bit-perfect par rapport à l\'original.</string>
     <string name="bit_perfect_confirm_title">Activer la sortie bit-perfect ?</string>
@@ -1482,20 +1472,6 @@
     <string name="bit_perfect_status_inexact">%1$s · inexact : cette source n\'est pas du PCM sans perte</string>
     <string name="bit_perfect_status_waiting">En attente d\'un morceau sans perte sur une sortie compatible</string>
     <string name="bit_perfect_status_unavailable">Indisponible pour ce morceau (%1$s)</string>
-    <string name="scrobble_building_mix">Préparation de ton mix</string>
-    <string name="scrobble_dismiss">Ignorer</string>
-    <string name="scrobble_no_tracks_found">Aucun titre trouvé</string>
-    <string name="scrobble_mixes_subtitle">Tes mixes générés et enregistrés</string>
-    <string name="scrobble_open_generator">Ouvrir le générateur</string>
-    <string name="scrobble_generate_similar">Générer des similaires</string>
-    <string name="scrobble_move_up">Monter</string>
-    <string name="scrobble_move_down">Descendre</string>
-    <string name="scrobble_locate">Localiser</string>
-    <string name="scrobble_change_cover">Changer la pochette</string>
-    <string name="scrobble_reset_cover">Rétablir la pochette</string>
-    <string name="scrobble_export_playlist">Exporter la playlist</string>
-    <string name="scrobble_remove_from_playlist">Retirer de la playlist</string>
-    <string name="scrobble_open_settings">Ouvrir les réglages</string>
     <string name="find_a_playlist">Rechercher une playlist</string>
     <string name="no_playlists_match">Aucune playlist ne correspond à « %1$s »</string>
     <string name="hide_lyrics_preview">Masquer les paroles</string>
@@ -1580,73 +1556,95 @@
     <string name="drive_backup_row_subtitle">Sauvegarder et synchroniser Replay entre vos appareils</string>
     <string name="drive_over_cellular">Synchroniser via les données mobiles</string>
     <string name="drive_over_cellular_subtitle">Désactivé, les synchronisations automatiques attendent le Wi-Fi</string>
-
-    <!-- Not translated yet: English until a translator adds these. -->
-    <string name="automix_art_transition">Transition des pochettes</string>
-    <string name="automix_art_transition_subtitle">Fait passer en douceur les pochettes d’un titre à l’autre pendant l’AutoMix.</string>
-    <string name="automix_mini_art_transition">Transition des pochettes dans le mini-lecteur</string>
-    <string name="automix_mini_art_transition_subtitle">Affiche les transitions de pochettes dans le mini-lecteur pendant l’AutoMix.</string>
-    <string name="show_best_part">Bouton « Meilleur passage »</string>
-    <string name="show_best_part_subtitle">Un bouton sur la pochette qui saute au passage que les gens réécoutent le plus</string>
+    <string name="automix_art_transition">Transition de pochette</string>
+    <string name="automix_art_transition_subtitle">Fond en douceur les pochettes entre les titres pendant AutoMix.</string>
+    <string name="automix_mini_art_transition">Transition de pochette du mini-lecteur</string>
+    <string name="automix_mini_art_transition_subtitle">Affiche les transitions de pochette dans le mini-lecteur pendant AutoMix.</string>
+    <string name="show_best_part">Bouton Meilleur passage</string>
+    <string name="show_best_part_subtitle">Un bouton sur la pochette qui saute au passage le plus réécouté du titre</string>
     <string name="replay_year_open">Ouvrir votre Replay %1$s</string>
     <string name="replay_year_building">Création de votre année…</string>
-    <string name="replay_year_opener_start">Votre</string>
-    <string name="replay_year_opener_end">dans Mylo</string>
+    <string name="replay_year_opener_start">Votre année</string>
+    <string name="replay_year_opener_end">dans BitChord</string>
     <string name="replay_year_opener_detail">Revenons sur ce que vous avez écouté.</string>
     <string name="replay_year_minutes_start">Cette année, vous avez écouté pendant</string>
     <plurals name="replay_year_minutes_word">
         <item quantity="one">minute</item>
+        <item quantity="many">minutes</item>
         <item quantity="other">minutes</item>
     </plurals>
     <string name="replay_year_minutes_days_start">Soit</string>
     <string name="replay_year_minutes_days_value">%1$s jours</string>
     <string name="replay_year_minutes_hours_value">%1$s heures</string>
     <string name="replay_year_minutes_days_end">de musique.</string>
-    <string name="replay_year_busiest_start">Votre journée la plus chargée fut le</string>
-    <string name="replay_year_busiest_minutes">%1$s minutes de musique en une seule journée</string>
+    <string name="replay_year_busiest_start">Votre plus grosse journée a été le</string>
+    <string name="replay_year_busiest_minutes">%1$s minutes de musique en une journée</string>
     <string name="replay_year_busiest_song">Surtout %1$s</string>
-    <string name="replay_year_clock_start">Vous étiez le plus actif vers</string>
+    <string name="replay_year_clock_start">Vous vous animiez vers</string>
     <string name="replay_year_night_owl">Oiseau de nuit</string>
     <string name="replay_year_night_owl_detail">Une grande partie de votre écoute a eu lieu après 22 h.</string>
     <string name="replay_year_early_bird">Lève-tôt</string>
-    <string name="replay_year_early_bird_detail">Vos journées commençaient avec la musique avant 10 h.</string>
+    <string name="replay_year_early_bird_detail">Vos journées commençaient en musique avant 10 h.</string>
     <string name="replay_year_golden_hour">Heure dorée</string>
-    <string name="replay_year_golden_hour_detail">La musique sortait surtout le soir.</string>
-    <string name="replay_year_daytime">Flâneur de la journée</string>
-    <string name="replay_year_daytime_detail">Vous avez gardé la musique pendant toute la journée.</string>
+    <string name="replay_year_golden_hour_detail">C’est le soir que la musique sortait.</string>
+    <string name="replay_year_daytime">Rêveur de jour</string>
+    <string name="replay_year_daytime_detail">Vous avez gardé la musique toute la journée.</string>
     <string name="replay_year_all_day">Jour et nuit</string>
-    <string name="replay_year_all_day_detail">Matin, midi ou nuit, il y avait toujours quelque chose qui jouait.</string>
-    <string name="replay_year_genres_start">Votre son cette année</string>
-    <string name="replay_year_artist_start">Votre artiste favori de l’année était…</string>
+    <string name="replay_year_all_day_detail">Matin, midi ou soir, il y avait toujours quelque chose.</string>
+    <string name="replay_year_genres_start">Votre son de l’année</string>
+    <string name="replay_year_artist_start">Votre artiste préféré de l’année était…</string>
     <string name="replay_year_minutes_together">%1$s minutes ensemble</string>
-    <string name="replay_year_top_artists">Vos artistes favoris</string>
+    <string name="replay_year_top_artists">Vos artistes préférés</string>
     <string name="replay_year_song_start">Et votre titre de l’année…</string>
     <plurals name="replay_year_played_times">
-        <item quantity="one">Played %1$s time</item>
-        <item quantity="other">Played %1$s times</item>
+        <item quantity="one">Écouté %1$s fois</item>
+        <item quantity="many">Écouté %1$s fois</item>
+        <item quantity="other">Écouté %1$s fois</item>
     </plurals>
-    <string name="replay_year_top_songs">Le reste de vos titres favoris</string>
-    <string name="replay_year_albums">Les albums dans lesquels vous avez vécu</string>
+    <string name="replay_year_top_songs">Le reste de vos titres préférés</string>
+    <string name="replay_year_albums">Les albums où vous avez vécu</string>
     <string name="replay_year_months">Votre année, mois par mois</string>
-    <string name="replay_year_discovery_start">Cette année, vous avez découvert</string>
+    <string name="replay_year_discovery_start">Cette année, vous avez exploré</string>
     <plurals name="replay_year_songs_word">
-        <item quantity="one">song</item>
-        <item quantity="other">songs</item>
+        <item quantity="one">titre</item>
+        <item quantity="many">titres</item>
+        <item quantity="other">titres</item>
     </plurals>
     <plurals name="replay_year_artists_word">
-        <item quantity="one">artist</item>
-        <item quantity="other">artists</item>
+        <item quantity="one">artiste</item>
+        <item quantity="many">artistes</item>
+        <item quantity="other">artistes</item>
     </plurals>
     <plurals name="replay_year_albums_word">
         <item quantity="one">album</item>
+        <item quantity="many">albums</item>
         <item quantity="other">albums</item>
     </plurals>
     <string name="replay_year_summary_title">Votre %1$s</string>
-    <string name="replay_year_summary_artists">Artistes favoris</string>
-    <string name="replay_year_summary_songs">Titres favoris</string>
+    <string name="replay_year_summary_artists">Artistes préférés</string>
+    <string name="replay_year_summary_songs">Titres préférés</string>
     <string name="replay_year_summary_minutes">Minutes écoutées</string>
-    <string name="replay_year_mute">Couper le récit</string>
-    <string name="replay_year_unmute">Réactiver le récit</string>
+    <string name="replay_year_mute">Couper le son de la story</string>
+    <string name="replay_year_unmute">Réactiver le son de la story</string>
+<string name="scrobble_tab_stats">Stats</string>
+    <string name="scrobble_title_stats">Statistiques</string>
+    <string name="scrobble_tab_generate">Générer</string>
+    <string name="scrobble_tab_playlists">Playlists</string>
+    <string name="start_mix_with_song">Lancer un mix avec ce titre</string>
+    <string name="scrobble_building_mix">Préparation de ton mix</string>
+    <string name="scrobble_dismiss">Ignorer</string>
+    <string name="scrobble_no_tracks_found">Aucun titre trouvé</string>
+    <string name="scrobble_mixes_subtitle">Tes mixes générés et enregistrés</string>
+    <string name="scrobble_open_generator">Ouvrir le générateur</string>
+    <string name="scrobble_generate_similar">Générer des similaires</string>
+    <string name="scrobble_move_up">Monter</string>
+    <string name="scrobble_move_down">Descendre</string>
+    <string name="scrobble_locate">Localiser</string>
+    <string name="scrobble_change_cover">Changer la pochette</string>
+    <string name="scrobble_reset_cover">Rétablir la pochette</string>
+    <string name="scrobble_export_playlist">Exporter la playlist</string>
+    <string name="scrobble_remove_from_playlist">Retirer de la playlist</string>
+    <string name="scrobble_open_settings">Ouvrir les réglages</string>
     <string name="scrobble_tracks_count">%1$d pistes</string>
     <string name="scrobble_playlists_tracks_summary">%1$d playlists · %2$d pistes</string>
     <string name="scrobble_remove_device_message">%1$s sera supprimé de cet appareil. L\'historique d\'écoute n\'est pas affecté.</string>
@@ -1656,4 +1654,4 @@
     <string name="scrobble_save_track_failed">Impossible d\'enregistrer la piste. Réessayez.</string>
     <string name="scrobble_choose_format">Choisissez un format pour %1$s.</string>
     <string name="scrobble_pinned">Épinglée</string>
-</resources>
+    </resources>

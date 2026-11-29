@@ -139,6 +139,15 @@ class AppNavigator(
         return true
     }
 
+    /** Closes [route] and anything opened above it, leaving its underlying page intact. */
+    fun popThrough(route: AppRoute): Boolean {
+        if (!contains(route)) return false
+        while (contains(route)) {
+            if (!pop()) return false
+        }
+        return true
+    }
+
     /** Back to the bare tab: every route and every release page closed. */
     fun clear() {
         stack.clear()

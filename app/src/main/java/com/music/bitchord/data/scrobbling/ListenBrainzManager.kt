@@ -2,7 +2,6 @@ package com.music.bitchord.data.scrobbling
 
 import com.music.bitchord.data.DebugLog as Log
 import com.music.bitchord.data.model.Song
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
@@ -10,9 +9,24 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import com.music.bitchord.data.Http
 
+/**
+ * ListenBrainz's submit endpoint.
+ *
+ * The submission methods return a Boolean, but the durable queue
+ * ([ScrobbleRetry]) needs to know *why* a submission failed: a 401 is a token
+ * the user must replace, while a 503 is worth retrying. [submitListen] is that
+ * lower-level entry point and returns the HTTP status; the Boolean methods are
+ * thin wrappers over it, so there is one request path rather than two that can
+ * drift apart.
+ */
 object ListenBrainzManager {
     private const val TAG = "ListenBrainzManager"
     private const val API_URL = "https://api.listenbrainz.org/1/submit-listens"
+
+    /** No HTTP answer at all: connection refused, timeout, DNS failure. */
+    const val HTTP_TRANSPORT_FAILURE = -1
+
+    private const val MIN_LISTEN_TIMESTAMP = 1_033_430_400L
 
     suspend fun submitPlayingNow(
         token: String,
@@ -22,42 +36,11 @@ object ListenBrainzManager {
         primaryArtistOnly: Boolean = false,
     ): Boolean {
         if (token.isBlank() || song == null) return false
-        return withContext(Dispatchers.IO) {
-            try {
-                val durationMs = durationMsOverride ?: parseDurationMs(song.durationText)
-                // The API rejects a zero/negative duration_ms, and it is
-                // optional — so only send it when it is actually known.
-                val durationPart = if (durationMs > 0) "\"duration_ms\":$durationMs," else ""
-                val releaseName = song.albumName.orEmpty()
-                val releasePart = if (releaseName.isBlank()) "" else "\"release_name\":\"${escapeJson(releaseName)}\","
-                val artist = if (primaryArtistOnly) song.artist.primaryArtist() else song.artist
-                val trackMetadata = """{"track_metadata":{"artist_name":"${escapeJson(artist)}","track_name":"${escapeJson(song.title)}",$releasePart"additional_info":{${durationPart}"position_ms":$positionMs,"submission_client":"BitChord"}}}"""
-                val bodyJson = "{\"listen_type\":\"playing_now\",\"payload\":[$trackMetadata]}"
-                Log.d(TAG, "submitPlayingNow: $bodyJson")
-                val body = bodyJson.toRequestBody("application/json".toMediaType())
-                val request =
-                    Request.Builder()
-                        .url(API_URL)
-                        .post(body)
-                        .addHeader("Content-Type", "application/json")
-                        .addHeader("Authorization", "Token $token")
-                        .build()
-
-                Http.client.newCall(request).execute().use { resp ->
-                    if (resp.isSuccessful) {
-                        Log.d(TAG, "playing_now submitted for ${song.title}")
-                        true
-                    } else {
-                        val bodyText = try { resp.body?.string() ?: "" } catch (_: Exception) { "" }
-                        Log.w(TAG, "playing_now submit failed: ${resp.code} - $bodyText")
-                        false
-                    }
-                }
-            } catch (ex: Exception) {
-                Log.e(TAG, "submitPlayingNow failed", ex)
-                false
-            }
-        }
+        val durationMs = durationMsOverride ?: parseDurationMs(song.durationText)
+        val artist = if (primaryArtistOnly) song.artist.primaryArtist() else song.artist
+        val metadata = trackMetadata(artist, song.title, song.albumName, durationMs, "\"position_ms\":$positionMs,")
+        val bodyJson = "{\"listen_type\":\"playing_now\",\"payload\":[{$metadata}]}"
+        return post(token, bodyJson, "playing_now") in 200..299
     }
 
     suspend fun submitFinished(
@@ -69,98 +52,129 @@ object ListenBrainzManager {
         primaryArtistOnly: Boolean = false,
     ): Boolean {
         if (token.isBlank() || song == null) return false
-        return withContext(Dispatchers.IO) {
-            try {
-                val durationMs = durationMsOverride ?: parseDurationMs(song.durationText)
-                // Same listen rule as Last.fm: half the track or four minutes, minimum 30 s.
-                val playedMs = endMs - startMs
-                val durationSeconds = (durationMs / 1000L).toInt().takeIf { durationMs > 0 }
-                if (!ScrobbleTiming.isListenCountable(playedMs, durationSeconds)) {
-                    Log.d(TAG, "finished listen not counted, played ${playedMs}ms of ${song.title}")
-                    return@withContext false
-                }
-                var listenedAt = startMs / 1000L
-                val MIN_LISTEN_TS = 1033430400L
-                if (listenedAt < MIN_LISTEN_TS) {
-                    listenedAt = System.currentTimeMillis() / 1000L
-                }
-                val entry = ListenBrainzListenEntry(
-                    videoId = song.videoId,
-                    artist = if (primaryArtistOnly) song.artist.primaryArtist() else song.artist,
-                    track = song.title,
-                    listenedAt = listenedAt,
-                    startMs = startMs,
-                    endMs = endMs,
-                    album = song.albumName?.takeIf { it.isNotBlank() },
-                    durationMs = durationMs.coerceAtLeast(0L),
-                )
-                // Queued and sent in order by ListenBrainzScrobbleQueue; survives restarts.
-                ListenBrainzScrobbleQueue.submit(entry)
-            } catch (ex: Exception) {
-                Log.e(TAG, "submitFinished failed", ex)
-                false
-            }
-        }
+        val durationMs = durationMsOverride ?: parseDurationMs(song.durationText)
+        val artist = if (primaryArtistOnly) song.artist.primaryArtist() else song.artist
+        return submitListen(
+            token = token,
+            artist = artist,
+            track = song.title,
+            album = song.albumName,
+            durationSeconds = durationMs.takeIf { it > 0 }?.div(1000)?.toInt(),
+            startMs = startMs,
+            endMs = endMs,
+            listenedAtSeconds = startMs / 1000L,
+        ) in 200..299
     }
 
     /**
-     * Sends one queued finished listen. Failures come back as [ListenBrainzHttpException]
-     * (non-2xx, with Retry-After on 429) or the underlying IO error, for the queue to classify.
+     * Submits one finished listen and reports the HTTP status.
+     *
+     * Used both by [submitFinished] and by the retry queue, which needs the
+     * status to tell a permanent rejection from a temporary one.
      */
-    internal suspend fun postFinished(token: String, entry: ListenBrainzListenEntry): Result<Unit> =
+    suspend fun submitListen(
+        token: String,
+        artist: String,
+        track: String,
+        album: String?,
+        durationSeconds: Int?,
+        startMs: Long,
+        endMs: Long,
+        listenedAtSeconds: Long,
+    ): Int {
+        if (token.isBlank()) return 401
+        val durationMs = (durationSeconds ?: 0).coerceAtLeast(0) * 1000L
+        var listenedAt = listenedAtSeconds
+        if (listenedAt < MIN_LISTEN_TIMESTAMP) {
+            listenedAt = System.currentTimeMillis() / 1000L
+        }
+        val metadata =
+            trackMetadata(
+                artist = artist,
+                track = track,
+                album = album,
+                durationMs = durationMs,
+                extra = "\"start_ms\":$startMs,\"end_ms\":$endMs,",
+            )
+        val bodyJson = "{\"listen_type\":\"single\",\"payload\":[{\"listened_at\":$listenedAt,$metadata}]}"
+        return post(token, bodyJson, "finished")
+    }
+
+    private fun trackMetadata(
+        artist: String,
+        track: String,
+        album: String?,
+        durationMs: Long,
+        extra: String,
+    ): String {
+        // The API rejects a zero/negative duration_ms, and it is optional — so
+        // only send it when it is actually known.
+        val durationPart = if (durationMs > 0) "\"duration_ms\":$durationMs," else ""
+        val releasePart =
+            album
+                ?.takeIf { it.isNotBlank() }
+                ?.let { "\"release_name\":\"${escapeJson(it)}\"," }
+                .orEmpty()
+        return "\"track_metadata\":{\"artist_name\":\"${escapeJson(artist)}\"," +
+            "\"track_name\":\"${escapeJson(track)}\",$releasePart\"additional_info\":{" +
+            "$durationPart$extra\"submission_client\":\"BitChord\"}}"
+    }
+
+    private suspend fun post(
+        token: String,
+        bodyJson: String,
+        label: String,
+    ): Int =
         withContext(Dispatchers.IO) {
             try {
-                val durationPart = if (entry.durationMs > 0) "\"duration_ms\":${entry.durationMs}," else ""
-                val releasePart = entry.album?.let { "\"release_name\":\"${escapeJson(it)}\"," } ?: ""
-                val trackMetadata = """{"listened_at":${entry.listenedAt},"track_metadata":{"artist_name":"${escapeJson(entry.artist)}","track_name":"${escapeJson(entry.track)}",$releasePart"additional_info":{${durationPart}"start_ms":${entry.startMs},"end_ms":${entry.endMs},"submission_client":"BitChord"}}}"""
-                val bodyJson = "{\"listen_type\":\"single\",\"payload\":[$trackMetadata]}"
-                Log.d(TAG, "submitFinished: $bodyJson")
+                Log.d(TAG, "$label: $bodyJson")
+                val body = bodyJson.toRequestBody("application/json".toMediaType())
                 val request =
-                    Request.Builder()
+                    Request
+                        .Builder()
                         .url(API_URL)
-                        .post(bodyJson.toRequestBody("application/json".toMediaType()))
+                        .post(body)
                         .addHeader("Content-Type", "application/json")
                         .addHeader("Authorization", "Token $token")
                         .build()
 
                 Http.client.newCall(request).execute().use { resp ->
                     if (resp.isSuccessful) {
-                        Log.d(TAG, "finished listen submitted for ${entry.track}")
-                        Result.success(Unit)
+                        Log.d(TAG, "$label submitted")
                     } else {
-                        val retryAfterMs = if (resp.code == 429) {
-                            resp.header("Retry-After")?.trim()?.toLongOrNull()?.times(1000L)
-                        } else {
-                            null
-                        }
-                        Log.w(TAG, "finished listen submit failed: ${resp.code}")
-                        Result.failure(ListenBrainzHttpException(resp.code, retryAfterMs))
+                        val bodyText = try { resp.body?.string().orEmpty() } catch (_: Exception) { "" }
+                        Log.w(TAG, "$label submit failed: ${resp.code} - $bodyText")
                     }
+                    resp.code
                 }
-            } catch (cancellation: CancellationException) {
-                throw cancellation
             } catch (ex: Exception) {
-                Result.failure(ex)
+                Log.e(TAG, "$label submit failed", ex)
+                HTTP_TRANSPORT_FAILURE
             }
         }
 
-    private fun parseDurationMs(text: String?): Long =
-        text?.let { ScrobbleTiming.parseDurationSeconds(it) }?.let { it * 1000L } ?: 0L
-
-    /** Escapes every character JSON requires, including all control characters below U+0020. */
-    internal fun escapeJson(s: String): String = buildString(s.length + 8) {
-        for (ch in s) {
-            when {
-                ch == '"' -> append("\\\"")
-                ch == '\\' -> append("\\\\")
-                ch == '\n' -> append("\\n")
-                ch == '\r' -> append("\\r")
-                ch == '\t' -> append("\\t")
-                ch == '\b' -> append("\\b")
-                ch == '\u000C' -> append("\\f")
-                ch < ' ' -> append("\\u%04x".format(ch.code))
-                else -> append(ch)
-            }
-        }
+    private fun parseDurationMs(text: String?): Long {
+        if (text == null) return 0L
+        val parts = text.split(":")
+        if (parts.size != 2) return 0L
+        val minutes = parts[0].toLongOrNull() ?: return 0L
+        val seconds = parts[1].toLongOrNull() ?: return 0L
+        return (minutes * 60 + seconds) * 1000
     }
+
+    internal fun escapeJson(s: String): String =
+        buildString {
+            for (c in s) {
+                when (c) {
+                    '\\' -> append("\\\\")
+                    '"' -> append("\\\"")
+                    '\n' -> append("\\n")
+                    '\r' -> append("\\r")
+                    '\t' -> append("\\t")
+                    '\b' -> append("\\b")
+                    '\u000C' -> append("\\f")
+                    else -> if (c < ' ') append("\\u%04x".format(c.code)) else append(c)
+                }
+            }
+        }
 }

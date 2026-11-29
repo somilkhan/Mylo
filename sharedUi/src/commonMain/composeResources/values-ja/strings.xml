@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="analysis_complete">分析済み</string>
     <string name="analysis_in_progress">分析中…</string>
@@ -209,7 +209,7 @@
     <string name="queue_add_all_to_playlist">すべてプレイリストに追加</string>
     <string name="mixes_yours">あなたのミックス</string>
     <string name="mixes_none">まだミックスはありません。聴き続けると、YouTube Music があなた向けのミックスを作成します。</string>
-    <string name="best_part">ベストパート</string>
+<string name="best_part">ベストパート</string>
     <string name="best_part_description">ベストパートへスキップ</string>
     <string name="watch_output">ウォッチ</string>
     <string name="watch_output_subtitle">ウォッチのスピーカーまたはヘッドフォンで再生</string>
@@ -291,4 +291,4 @@
     <string name="mix_view_seconds">%1$d秒</string>
     <string name="mix_view_bpm">%1$d BPM</string>
     <string name="automix_overview_unavailable">次のAutomixトランジションはありません</string>
-</resources>
+    </resources>

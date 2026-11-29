@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="analysis_complete">analiz edildi</string>
     <string name="analysis_in_progress">analiz ediliyor…</string>
@@ -209,7 +209,7 @@
     <string name="queue_add_all_to_playlist">Tümünü çalma listesine ekle</string>
     <string name="mixes_yours">Mikslerin</string>
     <string name="mixes_none">Henüz miks yok. Dinlemeye devam et, YouTube Music senin için miksler oluşturacak.</string>
-    <string name="best_part">En İyi Kısım</string>
+<string name="best_part">En İyi Kısım</string>
     <string name="best_part_description">En iyi kısma atla</string>
     <string name="watch_output">Saat</string>
     <string name="watch_output_subtitle">Saatinizin hoparlöründen veya kulaklığından çal</string>
@@ -291,4 +291,4 @@
     <string name="mix_view_seconds">%1$d sn</string>
     <string name="mix_view_bpm">%1$d BPM</string>
     <string name="automix_overview_unavailable">Yaklaşan bir Automix geçişi yok</string>
-</resources>
+    </resources>

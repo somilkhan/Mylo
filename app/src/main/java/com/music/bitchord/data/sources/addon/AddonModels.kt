@@ -72,7 +72,11 @@ data class AddonManifest(
      * Read through [requiresLosslessOutput].
      */
     @SerialName("checkValidLossless") val checkValidLossless: JsonElement? = null,
+    /** Whether this addon requires the official BitChord token/proof handshake. */
+    @SerialName("bitchordAuth") val bitchordAuth: JsonElement? = null,
 ) {
+    val requiresBitChordAuth: Boolean get() = bitchordAuth.asFlag() ?: false
+
     val downloadsAllowed: Boolean get() = allowDownloads.asFlag() ?: true
 
     val requiresLosslessOutput: Boolean get() = checkValidLossless.asFlag() ?: false

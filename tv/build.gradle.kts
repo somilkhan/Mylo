@@ -54,6 +54,12 @@ val listenTogetherServer: String = (
         ?: "https://bitchord-listen-together.onrender.com"
     ).trim().trimEnd('/')
 
+val addonAuthServer: String = (
+    localProps.getProperty("ADDON_AUTH_SERVER")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("ADDON_AUTH_SERVER")?.takeIf { it.isNotBlank() }
+        ?: "https://bitchord-auth.kushagrasingh.in"
+    ).trim().trimEnd('/')
+
 /*
  * Bump this by hand before cutting each sideloaded test build ("beta2",
  * "beta3", ...) and blank it out before cutting the real release. Marks the
@@ -93,7 +99,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = 43
-        versionName = "1.10"
+        versionName = "1.10.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -104,6 +110,11 @@ android {
             "String",
             "LISTEN_TOGETHER_SERVER",
             "\"${listenTogetherServer.replace("\\", "\\\\").replace("\"", "\\\"")}\"",
+        )
+        buildConfigField(
+            "String",
+            "ADDON_AUTH_URL",
+            "\"${addonAuthServer.replace("\\", "\\\\").replace("\"", "\\\"")}\"",
         )
         // The TV APKs share a GitHub release with the phone ones and are told
         // apart by name (MyloTV-1.9.1.apk, MyloTV-1.9.1_x86_64.apk), so

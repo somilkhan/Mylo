@@ -161,7 +161,7 @@ internal val PlaylistGenerationMode.info: GenerateModeInfo
         )
         PlaylistGenerationMode.TAG_TOP -> GenerateModeInfo(
             SfIcons.ShowChart, R.string.scrobble_gen_mode_tag_top, R.string.scrobble_mode_tag_top_promise,
-            GenerateGroup.MOOD,
+            GenerateGroup.MOOD, needsLastFm = true,
         )
         PlaylistGenerationMode.TAG -> GenerateModeInfo(
             SfIcons.LocalOffer, R.string.scrobble_mode_tag, R.string.scrobble_mode_tag_promise,
