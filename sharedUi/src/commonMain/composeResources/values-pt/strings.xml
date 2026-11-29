@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="analysis_complete">analisado</string>
     <string name="analysis_in_progress">analisando…</string>
@@ -209,7 +209,7 @@
     <string name="queue_add_all_to_playlist">Adicionar todas à playlist</string>
     <string name="mixes_yours">Seus mixes</string>
     <string name="mixes_none">Ainda não há mixes. Continue ouvindo e o YouTube Music criará alguns para você.</string>
-    <string name="best_part">A melhor parte</string>
+<string name="best_part">A melhor parte</string>
     <string name="best_part_description">Pular para a melhor parte</string>
     <string name="watch_output">Relógio</string>
     <string name="watch_output_subtitle">Reproduzir no alto-falante ou nos fones do seu relógio</string>
@@ -291,4 +291,4 @@
     <string name="mix_view_seconds">%1$d s</string>
     <string name="mix_view_bpm">%1$d BPM</string>
     <string name="automix_overview_unavailable">Nenhuma transição do Automix por vir</string>
-</resources>
+    </resources>

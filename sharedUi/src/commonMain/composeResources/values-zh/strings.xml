@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="analysis_complete">已分析</string>
     <string name="analysis_in_progress">正在分析…</string>
@@ -209,7 +209,7 @@
     <string name="queue_add_all_to_playlist">全部添加到播放列表</string>
     <string name="mixes_yours">你的混音</string>
     <string name="mixes_none">暂无混音。继续收听，YouTube Music 会为你生成混音。</string>
-    <string name="best_part">精彩片段</string>
+<string name="best_part">精彩片段</string>
     <string name="best_part_description">跳转到精彩片段</string>
     <string name="watch_output">手表</string>
     <string name="watch_output_subtitle">通过手表扬声器或耳机播放</string>
@@ -291,4 +291,4 @@
     <string name="mix_view_seconds">%1$d 秒</string>
     <string name="mix_view_bpm">%1$d BPM</string>
     <string name="automix_overview_unavailable">暂无即将到来的 Automix 过渡</string>
-</resources>
+    </resources>

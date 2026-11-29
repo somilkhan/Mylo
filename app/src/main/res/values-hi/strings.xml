@@ -1,5 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Mylo</string>
+    <string name="app_name">BitChord</string>
     <string name="playback_channel_name">अभी चल रहा है</string>
     <string name="download_channel_name">डाउनलोड</string>
     <string name="download_channel_description">आपके संगीत फ़ोल्डर में सेव हो रहे गाने</string>
@@ -33,10 +34,6 @@
     <string name="audio_files_on_device">डिवाइस पर ऑडियो फ़ाइलें</string>
     <string name="on_device">डिवाइस पर</string>
     <string name="playlists">प्लेलिस्ट</string>
-    <string name="scrobble_tab_stats">आँकड़े</string>
-    <string name="scrobble_title_stats">आँकड़े</string>
-    <string name="scrobble_tab_generate">बनाएँ</string>
-    <string name="scrobble_tab_playlists">प्लेलिस्ट</string>
     <string name="new_playlist">नई प्लेलिस्ट</string>
     <string name="saved_to_youtube_music">YouTube Music में सेव की गई</string>
     <string name="sign_in">साइन इन करें</string>
@@ -111,10 +108,10 @@
     <string name="dolby_atmos_open_failed">Dolby Atmos सेटिंग्स नहीं खोली जा सकीं</string>
     <string name="update_available">अपडेट उपलब्ध है: v%1$s</string>
     <string name="software_update">सॉफ़्टवेयर अपडेट</string>
-    <string name="update_available_body">mylo %1$s डाउनलोड के लिए उपलब्ध है।</string>
-    <string name="update_downloading_body">mylo %1$s डाउनलोड हो रहा है…</string>
-    <string name="update_ready_body">mylo %1$s इंस्टॉल के लिए तैयार है।</string>
-    <string name="update_failed_body">mylo %1$s डाउनलोड नहीं हो सका।</string>
+    <string name="update_available_body">bitchord %1$s डाउनलोड के लिए उपलब्ध है।</string>
+    <string name="update_downloading_body">bitchord %1$s डाउनलोड हो रहा है…</string>
+    <string name="update_ready_body">bitchord %1$s इंस्टॉल के लिए तैयार है।</string>
+    <string name="update_failed_body">bitchord %1$s डाउनलोड नहीं हो सका।</string>
     <string name="download_now">अभी डाउनलोड करें</string>
     <string name="install_now">अभी इंस्टॉल करें</string>
     <string name="later">बाद में</string>
@@ -142,7 +139,7 @@
     <string name="widget_previous">पिछला</string>
     <string name="widget_artwork">एल्बम आर्ट</string>
     <string name="widget_nothing_played">अभी तक कुछ नहीं चलाया गया</string>
-    <string name="widget_open_bitchord">Mylo खोलें</string>
+    <string name="widget_open_bitchord">BitChord खोलें</string>
     <string name="widget_preview_title">गाने का शीर्षक</string>
     <string name="widget_preview_artist">कलाकार</string>
     <string name="widget_pill_label">अभी चल रहा है 4×1</string>
@@ -169,7 +166,7 @@
     <string name="cancel_all">सभी रद्द करें</string>
     <string name="language">भाषा</string>
     <string name="app_language">ऐप की भाषा</string>
-    <string name="app_language_description">Mylo द्वारा उपयोग की जाने वाली भाषा चुनें।</string>
+    <string name="app_language_description">BitChord द्वारा उपयोग की जाने वाली भाषा चुनें।</string>
     <string name="english">अंग्रेज़ी</string>
     <string name="spanish">स्पैनिश</string>
     <string name="french">फ़्रेंच</string>
@@ -266,10 +263,10 @@
     <string name="beta">बीटा</string>
     <string name="refresh_rate">रिफ़्रेश रेट</string>
     <string name="high_performance_before_enabling">चालू करने से पहले</string>
-    <string name="high_performance_battery_warning">पहले Mylo की बैटरी उपयोग सेटिंग को “अप्रतिबंधित” पर सेट करें। ज़्यादा रिफ़्रेश रेट ज़्यादा बैटरी, CPU और GPU इस्तेमाल करते हैं, और इससे आपका डिवाइस गर्म हो सकता है।</string>
+    <string name="high_performance_battery_warning">पहले BitChord की बैटरी उपयोग सेटिंग को “अप्रतिबंधित” पर सेट करें। ज़्यादा रिफ़्रेश रेट ज़्यादा बैटरी, CPU और GPU इस्तेमाल करते हैं, और इससे आपका डिवाइस गर्म हो सकता है।</string>
     <string name="open_battery_settings">बैटरी सेटिंग्स खोलें</string>
     <string name="enable_high_performance_title">हाई परफ़ॉर्मेंस मोड चालू करें?</string>
-    <string name="enable_high_performance_confirmation">इसे तभी चालू करें जब Mylo की बैटरी उपयोग सेटिंग “अप्रतिबंधित” पर हो। डिवाइस गर्म होने या पावर कम होने पर Android फिर भी रिफ़्रेश रेट सीमित कर सकता है।</string>
+    <string name="enable_high_performance_confirmation">इसे तभी चालू करें जब BitChord की बैटरी उपयोग सेटिंग “अप्रतिबंधित” पर हो। डिवाइस गर्म होने या पावर कम होने पर Android फिर भी रिफ़्रेश रेट सीमित कर सकता है।</string>
     <string name="enable">चालू करें</string>
     <string name="not_yet">अभी नहीं</string>
     <string name="activity">एक्टिविटी</string>
@@ -304,7 +301,7 @@
     <string name="discord_presence_footer">ट्रैक, पोज़िशन या प्लेबैक स्थिति बदलने पर कार्ड अपडेट होता है। प्लेबैक रुकने पर यह साफ़ हो जाता है।</string>
     <string name="discord_show_audio_quality">ऑडियो क्वालिटी दिखाएँ</string>
     <string name="discord_show_audio_quality_subtitle">स्टेटस कार्ड पर Hi-Res, लॉसलेस और Dolby जानकारी</string>
-    <string name="discord_sign_in_footer">साइन इन करने पर Discord का लॉगिन पेज खुलता है। Mylo में कुछ भी टाइप नहीं किया जाता।</string>
+    <string name="discord_sign_in_footer">साइन इन करने पर Discord का लॉगिन पेज खुलता है। BitChord में कुछ भी टाइप नहीं किया जाता।</string>
     <string name="discord_token">Discord टोकन</string>
     <string name="discord_token_description">अपना Discord खाता टोकन पेस्ट करें। यह इस डिवाइस पर एन्क्रिप्टेड रहता है और केवल Discord को भेजा जाता है।</string>
     <string name="discord_token_rejected">Discord ने वह टोकन अस्वीकार कर दिया।</string>
@@ -467,7 +464,7 @@
     <string name="sleep_timer_custom">कस्टम</string>
     <string name="start_sleep_timer">टाइमर शुरू करें</string>
     <string name="sources_no_lossless">कोई भी चालू स्रोत लॉसलेस ऑडियो नहीं दे सकता। बिना ट्रांसकोडिंग के उपलब्ध लॉसलेस फ़ाइलें चलाने के लिए कस्टम मॉड्यूल जोड़ें।</string>
-    <string name="sources_order_footer">अगर किसी स्रोत के पास कोई ट्रैक नहीं है या उस तक पहुंचा नहीं जा सकता, तो Mylo अगला स्रोत आज़माता है। YouTube से ऊपर के स्रोत बेहतर वर्शन मिलने पर उसकी रिकॉर्डिंग बदल सकते हैं।</string>
+    <string name="sources_order_footer">अगर किसी स्रोत के पास कोई ट्रैक नहीं है या उस तक पहुंचा नहीं जा सकता, तो BitChord अगला स्रोत आज़माता है। YouTube से ऊपर के स्रोत बेहतर वर्शन मिलने पर उसकी रिकॉर्डिंग बदल सकते हैं।</string>
     <string name="sources_order_header">स्रोत, इसी क्रम में आज़माए जाते हैं</string>
     <string name="sources_quality_capped">यह कनेक्शन हाई क्वालिटी से नीचे सेट है, इसलिए स्ट्रीम को उस सीमा में फिट करने के लिए ट्रांसकोड किया जाता है। डाउनलोड पर कोई असर नहीं पड़ता।</string>
     <string name="jiosaavn_mismatch_warning">गाने का गलत वर्शन मिल सकता है। अपने जोखिम पर चालू करें।</string>
@@ -516,8 +513,8 @@
     <string name="default_replay_holder">Mylo श्रोता</string>
     <string name="different_albums">अलग-अलग एल्बम</string>
     <string name="genres_pending">आपके सुनने का इतिहास बढ़ने पर शैलियां दिखेंगी</string>
-    <string name="hour_am">सुबह %1$d बजे</string>
-    <string name="hour_pm">शाम %1$d बजे</string>
+    <string name="hour_am">%1$d AM</string>
+    <string name="hour_pm">%1$d PM</string>
     <string name="hours_minutes_short">%1$dh %2$dm</string>
     <string name="listen_most_around">आप सबसे ज़्यादा %1$s के आसपास सुनते हैं।</string>
     <string name="lyrics_share_title">गाने के शब्द साझा करें</string>
@@ -529,7 +526,7 @@
     <string name="lyrics_share_image">इमेज</string>
     <string name="lyrics_share_saving">सेव हो रहा है…</string>
     <string name="lyrics_share_gradient">ग्रेडिएंट</string>
-    <string name="lyrics_share_show_logo">Mylo लोगो दिखाएँ</string>
+    <string name="lyrics_share_show_logo">BitChord लोगो दिखाएँ</string>
     <string name="listening_shape">आपके सुनने का पैटर्न</string>
     <string name="member_since">सदस्य बने</string>
     <string name="member_since_value">%1$s से सदस्य</string>
@@ -549,7 +546,7 @@
     <string name="replay_artist_end"> बार-बार सुना गया।</string>
     <string name="replay_artist_focus">एक कलाकार</string>
     <string name="replay_artist_start">पूरे महीने, </string>
-    <string name="replay_empty_description">थोड़ा और सुनें और Mylo आपके इतिहास को एक Replay में बदल देगा।</string>
+    <string name="replay_empty_description">थोड़ा और सुनें और BitChord आपके इतिहास को एक Replay में बदल देगा।</string>
     <string name="replay_genre_end"> ने आपकी पसंद को आकार दिया।</string>
     <string name="replay_genre_focus">आपकी शैलियां</string>
     <string name="replay_genre_start">मिलकर, </string>
@@ -614,7 +611,7 @@
     <string name="webdav_subtitle">आपके सर्वर पर संगीत</string>
     <string name="webdav_not_configured">स्रोत में जाकर सर्वर कनेक्ट करें</string>
     <string name="webdav_empty">WebDAV सर्वर पर कोई ऑडियो फ़ाइल नहीं मिली। सेटिंग्स में URL जाँचें।</string>
-    <string name="webdav_description">Mylo को किसी WebDAV संगीत फ़ोल्डर से जोड़ें — आपकी Nextcloud Music डायरेक्टरी या WebDAV सपोर्ट करने वाला कोई भी सर्वर।</string>
+    <string name="webdav_description">BitChord को किसी WebDAV संगीत फ़ोल्डर से जोड़ें — आपकी Nextcloud Music डायरेक्टरी या WebDAV सपोर्ट करने वाला कोई भी सर्वर।</string>
     <string name="webdav_server_url">सर्वर URL</string>
     <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
     <string name="webdav_disconnect">डिस्कनेक्ट करें</string>
@@ -631,7 +628,7 @@
     <string name="smb_subtitle">शेयर किए गए फ़ोल्डर में संगीत</string>
     <string name="smb_not_configured">स्रोत में जाकर शेयर कनेक्ट करें</string>
     <string name="smb_empty">SMB शेयर पर कोई ऑडियो फ़ाइल नहीं मिली। स्रोत में सर्वर जाँचें।</string>
-    <string name="smb_description">Mylo को किसी शेयर किए गए संगीत फ़ोल्डर से जोड़ें — SMB वाला कोई NAS या Windows शेयर।</string>
+    <string name="smb_description">BitChord को किसी शेयर किए गए संगीत फ़ोल्डर से जोड़ें — SMB वाला कोई NAS या Windows शेयर।</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="smb_share_hint">शेयर का नाम, जैसे Music</string>
     <string name="smb_folder_hint">फ़ोल्डर (वैकल्पिक)</string>
@@ -688,7 +685,7 @@
     </plurals>
     <string name="no_local_albums">यहां अभी तक कुछ भी किसी एल्बम या प्लेलिस्ट का हिस्सा नहीं है। पूरा एल्बम या प्लेलिस्ट डाउनलोड करें और यह यहां दिखेगा।</string>
     <string name="play_your_replay">अपना Replay चलाएं</string>
-    <string name="counted_on_device_with_bitchord">इस डिवाइस पर Mylo के साथ गिना गया</string>
+    <string name="counted_on_device_with_bitchord">इस डिवाइस पर BitChord के साथ गिना गया</string>
     <string name="this_month">इस महीने</string>
     <string name="this_year">इस साल</string>
     <string name="all_time">अब तक</string>
@@ -739,7 +736,7 @@
     <string name="listen_together_code">पार्टी कोड</string>
     <string name="listen_together_code_footer">इसे बोलकर बताएँ या भेज दें। O और I इस्तेमाल नहीं होते, इसलिए “ओ” हमेशा शून्य है।</string>
     <string name="copy_code">कोड कॉपी करें</string>
-    <string name="listen_together_share_text">Mylo पर मेरे साथ सुनो — पार्टी कोड %1$s</string>
+    <string name="listen_together_share_text">BitChord पर मेरे साथ सुनो — पार्टी कोड %1$s</string>
     <string name="listen_together_now_playing">अभी चल रहा है</string>
     <string name="listen_together_nothing_playing">अभी कुछ नहीं चल रहा</string>
     <string name="listen_together_listening">सुन रहे हैं · %2$d में से %1$d</string>
@@ -776,7 +773,7 @@
     <string name="listen_together_custom_server_dialog_message">यह पार्टी एक बाहरी सर्वर पर चल रही है:\n\n%1$s\n\nक्या आप अपना पार्टी सर्वर बदलकर पार्टी %2$s में शामिल होना चाहते हैं?</string>
     <string name="listen_together_custom_server_switch_and_join">बदलें और शामिल हों</string>
     <string name="listen_together_official_server_dialog_title">आधिकारिक सर्वर पर जाएँ?</string>
-    <string name="listen_together_official_server_dialog_message">यह पार्टी डिफ़ॉल्ट Listen Together सर्वर पर चल रही है।\n\nक्या आप डिफ़ॉल्ट सर्वर पर लौटकर पार्टी %1$s में शामिल होना चाहते हैं?</string>
+    <string name="listen_together_official_server_dialog_message">यह पार्टी BitChord के आधिकारिक सर्वर पर चल रही है।\n\nक्या आप आधिकारिक सर्वर पर लौटकर पार्टी %1$s में शामिल होना चाहते हैं?</string>
     <string name="listen_together_switch_failed_stayed_in_party">पार्टी में शामिल नहीं हो सके: %1$s। आप पार्टी %2$s में बने रहेंगे।</string>
     <string name="listen_together_switch_failed">पार्टी में शामिल नहीं हो सके: %1$s।</string>
     <string name="listen_together_ping">%1$d ms</string>
@@ -813,7 +810,7 @@
 
     <string name="add_addon">एडऑन जोड़ें</string>
 
-    <string name="add_addon_detail">Mylo को किसी एडऑन सर्वर से कनेक्ट करें</string>
+    <string name="add_addon_detail">BitChord को किसी एडऑन सर्वर से कनेक्ट करें</string>
 
     <string name="addon_url_description">एडऑन का URL पेस्ट करें — रूट या manifest.json।</string>
 
@@ -1034,10 +1031,9 @@
 
     <string name="source_skipped_by_quality">%1$s पर उपयोग नहीं किया गया · गुणवत्ता %2$s पर सेट है</string>
 
-    <string name="source_unrecognised">Mylo इस लिंक को पहचान नहीं सका</string>
+    <string name="source_unrecognised">BitChord इस लिंक को पहचान नहीं सका</string>
 
     <string name="start_radio">रेडियो शुरू करें</string>
-    <string name="start_mix_with_song">इस गाने के साथ मिक्स शुरू करें</string>
 
     <string name="subscribe">सदस्यता लें</string>
 
@@ -1056,220 +1052,220 @@
     <string name="use_this_profile">इस प्रोफ़ाइल का उपयोग करें</string>
 
 
-    <string name="lyrics_offset">गीत का समय-अंतर</string>
+    <string name="lyrics_offset">Lyrics offset</string>
 
 
 
 
 
-    <string name="auto_quick_picks">त्वरित चुनाव</string>
+    <string name="auto_quick_picks">Quick picks</string>
 
-    <string name="auto_recents">हाल के</string>
+    <string name="auto_recents">Recent</string>
 
-    <string name="auto_liked">पसंदीदा गाने</string>
+    <string name="auto_liked">Liked songs</string>
 
-    <string name="auto_login_title">अपने फ़ोन पर YouTube में साइन इन करें</string>
+    <string name="auto_login_title">Sign in to YouTube on your phone</string>
 
-    <string name="auto_login_subtitle">साइन इन करने के लिए अपने फ़ोन पर Mylo खोलें</string>
+    <string name="auto_login_subtitle">Open BitChord on your phone to sign in</string>
 
-    <string name="auto_empty_recents_title">कोई हाल का गाना नहीं</string>
+    <string name="auto_empty_recents_title">No recent songs</string>
 
-    <string name="auto_empty_recents_subtitle">आपके चलाए गए गाने यहाँ दिखेंगे</string>
+    <string name="auto_empty_recents_subtitle">Songs you play will appear here</string>
 
-    <string name="auto_empty_quick_picks_title">कोई सुझाव नहीं</string>
+    <string name="auto_empty_quick_picks_title">No suggestions</string>
 
-    <string name="auto_empty_quick_picks_subtitle">अपना कनेक्शन जाँचें और फिर से कोशिश करें</string>
+    <string name="auto_empty_quick_picks_subtitle">Check your connection and try again</string>
 
-    <string name="auto_empty_playlists_title">कोई प्लेलिस्ट उपलब्ध नहीं</string>
+    <string name="auto_empty_playlists_title">No playlists available</string>
 
-    <string name="auto_empty_playlists_subtitle">अपना कनेक्शन जाँचें और फिर से कोशिश करें</string>
+    <string name="auto_empty_playlists_subtitle">Check your connection and try again</string>
 
-    <string name="auto_empty_liked_title">कोई पसंदीदा गाना नहीं</string>
+    <string name="auto_empty_liked_title">No liked songs</string>
 
-    <string name="auto_empty_liked_subtitle">किसी गाने पर दिल का निशान दबाकर उसे यहाँ सहेजें</string>
+    <string name="auto_empty_liked_subtitle">Tap the heart on a song to save it here</string>
 
-    <string name="auto_empty_offline_title">कोई ऑफ़लाइन गाना नहीं</string>
+    <string name="auto_empty_offline_title">No offline songs</string>
 
-    <string name="auto_empty_offline_subtitle">यहाँ सुनने के लिए अपने फ़ोन पर गाने डाउनलोड करें</string>
+    <string name="auto_empty_offline_subtitle">Download songs on your phone to listen here</string>
 
-    <string name="auto_unavailable_title">सामग्री उपलब्ध नहीं है</string>
+    <string name="auto_unavailable_title">Content unavailable</string>
 
-    <string name="auto_unavailable_subtitle">फ़ोल्डर फिर से खोलें और दोबारा कोशिश करें</string>
+    <string name="auto_unavailable_subtitle">Reopen the folder and try again</string>
 
-    <string name="settings_search_hint">सेटिंग्स खोजें</string>
+    <string name="settings_search_hint">Search settings</string>
 
-    <string name="settings_search_empty">“%1$s” से मेल खाने वाली कोई सेटिंग नहीं है</string>
+    <string name="settings_search_empty">No settings match “%1$s”</string>
 
 
-    <string name="content_preferences">सामग्री प्राथमिकताएँ</string>
-    <string name="hide_recents">हाल के छिपाएँ</string>
-    <string name="hide_home_videos">होम से वीडियो छिपाएँ</string>
-    <string name="hide_home_videos_subtitle">केवल वीडियो वाले सेक्शन भी छिप जाएँगे। खोज, कलाकार और प्लेलिस्ट अब भी इन्हें दिखाएँगे</string>
-    <string name="hide_top_picks">आपके लिए टॉप पिक्स छिपाएँ</string>
-    <string name="hide_home_moods">अपना मूड खोजें छिपाएँ</string>
-    <string name="square_video_thumbnails">वर्गाकार वीडियो थंबनेल</string>
-    <string name="square_video_thumbnails_subtitle">संगीत वीडियो हर जगह वर्गाकार दिखाएँ, प्लेयर में भी</string>
-    <string name="prefer_music_only">केवल-संगीत संस्करण को प्राथमिकता दें</string>
-    <string name="prefer_music_only_subtitle">संगीत वीडियो उनके ऑडियो संस्करण में चलते हैं, और कतार का अगला गाना पहले से बदल दिया जाता है, ताकि AutoMix और क्रॉसफ़ेड काम करें</string>
+    <string name="content_preferences">Content Preferences</string>
+    <string name="hide_recents">Hide Recents</string>
+    <string name="hide_home_videos">Hide videos from Home</string>
+    <string name="hide_home_videos_subtitle">Shelves of only videos go too. Search, artists and playlists still show them</string>
+    <string name="hide_top_picks">Hide Top Picks for You</string>
+    <string name="hide_home_moods">Hide Find Your Mood</string>
+    <string name="square_video_thumbnails">Square video thumbnails</string>
+    <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
+    <string name="prefer_music_only">Prefer music-only version</string>
+    <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
     <string name="smart_version_alignment">स्मार्ट ऑडियो अलाइनमेंट</string>
     <string name="smart_version_alignment_subtitle">ठीक मेल खाने वाला प्लेबैक पल ढूँढने के लिए ऑडियो वेवफ़ॉर्म का विश्लेषण करता है</string>
 
-    <string name="equalizer_footer">सिस्टम तक पहुँचने से पहले Mylo के अंदर की आवाज़ को आकार देता है।</string>
+    <string name="equalizer_footer">Shapes the sound inside BitChord, before it reaches the system.</string>
 
-    <string name="equalizer_dynamic">डायनामिक</string>
+    <string name="equalizer_dynamic">Dynamic</string>
 
-    <string name="equalizer_manual">मैन्युअल</string>
+    <string name="equalizer_manual">Manual</string>
 
-    <string name="equalizer_tone">टोन</string>
+    <string name="equalizer_tone">Tone</string>
 
-    <string name="equalizer_tilt">टिल्ट</string>
+    <string name="equalizer_tilt">Tilt</string>
 
-    <string name="equalizer_contour">कंटूर</string>
+    <string name="equalizer_contour">Contour</string>
 
-    <string name="equalizer_broad">चौड़ा</string>
+    <string name="equalizer_broad">Broad</string>
 
-    <string name="equalizer_focused">केंद्रित</string>
+    <string name="equalizer_focused">Focused</string>
 
-    <string name="equalizer_broad_footer">गर्म आवाज़ के लिए बाईं ओर और चमकीली आवाज़ के लिए दाईं ओर खींचें; नीचे करने पर बीच का हिस्सा दब जाता है, ऊपर करने पर वह आगे आता है। चौड़ा एक साथ स्पेक्ट्रम के बड़े हिस्सों को बदलता है।</string>
+    <string name="equalizer_broad_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
 
-    <string name="equalizer_focused_footer">गर्म आवाज़ के लिए बाईं ओर और चमकीली आवाज़ के लिए दाईं ओर खींचें; नीचे करने पर बीच का हिस्सा दब जाता है, ऊपर करने पर वह आगे आता है। केंद्रित संकरे हिस्सों पर काम करता है, इसलिए जिस हिस्से को आप खिसकाते हैं उसके आसपास कम बदलाव होता है।</string>
+    <string name="equalizer_focused_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Focused works on narrower stretches, so it changes less around what it moves.</string>
 
-    <string name="equalizer_preset">प्रीसेट</string>
+    <string name="equalizer_preset">Preset</string>
 
-    <string name="equalizer_bands">बैंड</string>
+    <string name="equalizer_bands">Bands</string>
 
-    <string name="equalizer_bands_footer">किसी बैंड को खिसकाने पर प्रीसेट हट जाता है और कर्व आपका अपना हो जाता है।</string>
+    <string name="equalizer_bands_footer">Moving a band leaves the preset behind and the curve becomes your own.</string>
 
-    <string name="equalizer_reset">सभी बैंड रीसेट करें</string>
+    <string name="equalizer_reset">Reset all bands</string>
 
-    <string name="equalizer_balance">बैलेंस</string>
+    <string name="equalizer_balance">Balance</string>
 
-    <string name="equalizer_balance_left">बा</string>
+    <string name="equalizer_balance_left">L</string>
 
-    <string name="equalizer_balance_right">दा</string>
+    <string name="equalizer_balance_right">R</string>
 
-    <string name="equalizer_balance_footer">एक कान की ओर आवाज़ को ले जाता है, दूसरे को धीमा करके।</string>
+    <string name="equalizer_balance_footer">Shifts the sound towards one ear by quietening the other.</string>
     <string name="equalizer_bitstream_title">अभी चालू नहीं है</string>
     <string name="equalizer_bitstream_subtitle">यह ट्रैक बिना डीकोड किए आउटपुट पर भेजा जा रहा है</string>
     <string name="equalizer_bitstream_footer">इक्वलाइज़र डीकोड किए गए ऑडियो पर काम करता है। यह ट्रैक बिटस्ट्रीम के रूप में आपके डिवाइस को डीकोड करने के लिए भेजा जाता है, इसलिए यहाँ फ़िल्टर करने के लिए कोई सैंपल नहीं है।</string>
 
-    <string name="system_equalizer">सिस्टम इक्वलाइज़र</string>
+    <string name="system_equalizer">System equalizer</string>
 
-    <string name="system_equalizer_subtitle">आपके डिवाइस का अपना पैनल</string>
+    <string name="system_equalizer_subtitle">Your device\'s own panel</string>
 
-    <string name="system_equalizer_footer">Mylo के इक्वलाइज़र के बाद, पूरे ऑडियो सेशन पर चलता है। दोनों का उपयोग करने पर दोनों लागू होते हैं।</string>
+    <string name="system_equalizer_footer">Runs after BitChord\'s, on the whole audio session. Using both applies both.</string>
 
-    <string name="eq_preset_flat">फ़्लैट</string>
+    <string name="eq_preset_flat">Flat</string>
 
-    <string name="eq_preset_acoustic">अकूस्टिक</string>
+    <string name="eq_preset_acoustic">Acoustic</string>
 
-    <string name="eq_preset_bass_boost">बास बढ़ाएँ</string>
+    <string name="eq_preset_bass_boost">Bass boost</string>
 
-    <string name="eq_preset_bass_cut">बास घटाएँ</string>
+    <string name="eq_preset_bass_cut">Bass cut</string>
 
-    <string name="eq_preset_vocal">वोकल</string>
+    <string name="eq_preset_vocal">Vocal</string>
 
-    <string name="eq_preset_treble_boost">ट्रेबल बढ़ाएँ</string>
+    <string name="eq_preset_treble_boost">Treble boost</string>
 
-    <string name="eq_preset_treble_cut">ट्रेबल घटाएँ</string>
+    <string name="eq_preset_treble_cut">Treble cut</string>
 
-    <string name="eq_preset_loudness">लाउडनेस</string>
+    <string name="eq_preset_loudness">Loudness</string>
 
-    <string name="eq_preset_spoken_word">बोलचाल</string>
+    <string name="eq_preset_spoken_word">Spoken word</string>
 
-    <string name="eq_preset_electronic">इलेक्ट्रॉनिक</string>
+    <string name="eq_preset_electronic">Electronic</string>
 
-    <string name="eq_preset_rock">रॉक</string>
+    <string name="eq_preset_rock">Rock</string>
 
-    <string name="eq_preset_hip_hop">हिप-हॉप</string>
+    <string name="eq_preset_hip_hop">Hip-hop</string>
 
-    <string name="eq_preset_jazz">जैज़</string>
+    <string name="eq_preset_jazz">Jazz</string>
 
-    <string name="eq_preset_classical">शास्त्रीय</string>
+    <string name="eq_preset_classical">Classical</string>
 
-    <string name="eq_preset_small_speakers">छोटे स्पीकर</string>
+    <string name="eq_preset_small_speakers">Small speakers</string>
 
-    <string name="eq_preset_late_night">देर रात</string>
+    <string name="eq_preset_late_night">Late night</string>
 
-    <string name="eq_preset_custom">कस्टम</string>
+    <string name="eq_preset_custom">Custom</string>
 
-    <string name="translation_language">अनुवाद की भाषा</string>
+    <string name="translation_language">Translation language</string>
 
-    <string name="translation_language_description">वह भाषा जिसमें अनुवाद बटन गीत के बोल बदलेगा।</string>
+    <string name="translation_language_description">The language the translate button turns lyrics into.</string>
 
-    <string name="translation_language_app_default">ऐप की भाषा</string>
+    <string name="translation_language_app_default">App language</string>
 
-    <string name="translation_language_subtitle">ऐप की भाषा का अनुसरण करता है</string>
+    <string name="translation_language_subtitle">Follows the app language</string>
 
-    <string name="search_languages">भाषाएँ खोजें</string>
+    <string name="search_languages">Search languages</string>
 
-    <string name="no_languages_match">कोई भाषा नहीं मिली</string>
+    <string name="no_languages_match">No languages match</string>
 
 
 
-    <string name="audio_pipeline">ऑडियो पाइपलाइन</string>
-    <string name="cast_dialog_title">कास्ट</string>
-    <string name="cast_dialog_subtitle">Chromecast या Google Cast स्पीकर पर चलाएँ</string>
-    <string name="cast_searching">डिवाइस खोजे जा रहे हैं…</string>
-    <string name="cast_searching_hint">आपका फ़ोन और रिसीवर एक ही Wi-Fi नेटवर्क पर होने चाहिए।</string>
-    <string name="cast_device_connecting">कनेक्ट हो रहा है…</string>
-    <string name="cast_device_connected">कास्ट हो रहा है</string>
-    <string name="cast_stop">कास्टिंग रोकें</string>
-    <string name="cast_track_unsupported">यह ट्रैक कास्ट नहीं किया जा सकता</string>
-    <string name="cast_connect_failed">रिसीवर से कनेक्ट नहीं हो सका</string>
+    <string name="audio_pipeline">Audio Pipeline</string>
+    <string name="cast_dialog_title">Cast</string>
+    <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
+    <string name="cast_searching">Looking for devices…</string>
+    <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
+    <string name="cast_device_connecting">Connecting…</string>
+    <string name="cast_device_connected">Casting</string>
+    <string name="cast_stop">Stop casting</string>
+    <string name="cast_track_unsupported">This track can\'t be cast</string>
+    <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
     <string name="audio_pipeline_subtitle">डीकोडर से आउटपुट तक लाइव सिग्नल पाथ</string>
 
-    <string name="pipeline_track_info">ट्रैक की जानकारी</string>
+    <string name="pipeline_track_info">Track Info</string>
 
-    <string name="pipeline_decoder">डीकोडर</string>
+    <string name="pipeline_decoder">Decoder</string>
 
-    <string name="pipeline_resampler">रीसैम्पलर</string>
+    <string name="pipeline_resampler">Resampler</string>
 
     <string name="pipeline_dsp">DSP</string>
 
-    <string name="pipeline_output_device">आउटपुट डिवाइस</string>
+    <string name="pipeline_output_device">Output Device</string>
 
-    <string name="pipeline_source">स्रोत</string>
+    <string name="pipeline_source">Source</string>
 
-    <string name="pipeline_format">प्रारूप</string>
+    <string name="pipeline_format">Format</string>
 
-    <string name="pipeline_bit_depth">बिट डेप्थ</string>
+    <string name="pipeline_bit_depth">Bit Depth</string>
 
-    <string name="pipeline_sample_rate">सैंपल दर</string>
+    <string name="pipeline_sample_rate">Sample Rate</string>
 
-    <string name="pipeline_bitrate">बिटरेट</string>
+    <string name="pipeline_bitrate">Bitrate</string>
 
-    <string name="pipeline_channels">चैनल</string>
+    <string name="pipeline_channels">Channels</string>
 
-    <string name="pipeline_decoder_name">डीकोडर का नाम</string>
+    <string name="pipeline_decoder_name">Decoder Name</string>
 
-    <string name="pipeline_io_rate">I/O दर</string>
+    <string name="pipeline_io_rate">I/O Rate</string>
 
-    <string name="pipeline_type">प्रकार</string>
+    <string name="pipeline_type">Type</string>
 
-    <string name="pipeline_cutoff">कटऑफ़</string>
+    <string name="pipeline_cutoff">Cutoff</string>
 
-    <string name="pipeline_quality">गुणवत्ता</string>
+    <string name="pipeline_quality">Quality</string>
 
-    <string name="pipeline_pcm_format">PCM प्रारूप</string>
+    <string name="pipeline_pcm_format">PCM Format</string>
 
-    <string name="pipeline_eq_preset">EQ प्रीसेट</string>
+    <string name="pipeline_eq_preset">EQ Preset</string>
 
-    <string name="pipeline_stereo_expand">स्टीरियो विस्तार</string>
+    <string name="pipeline_stereo_expand">Stereo Expand</string>
 
-    <string name="pipeline_buffers">बफ़र</string>
+    <string name="pipeline_buffers">Buffers</string>
 
-    <string name="pipeline_output_api">आउटपुट API</string>
+    <string name="pipeline_output_api">Output API</string>
 
-    <string name="pipeline_device_name">डिवाइस का नाम</string>
+    <string name="pipeline_device_name">Device Name</string>
 
 
 
-    <string name="shared_link">साझा किया गया लिंक</string>
+    <string name="shared_link">Shared link</string>
 
-    <string name="song_will_play_next">गाना अगला चलेगा</string>
+    <string name="song_will_play_next">Song will play next</string>
 
-    <string name="song_added_to_queue">गाना कतार में जोड़ा गया</string>
+    <string name="song_added_to_queue">Song added to queue</string>
     <string name="song_added_to_playlist">प्लेलिस्ट में जोड़ा गया</string>
     <string name="song_already_in_playlist">पहले से प्लेलिस्ट में है</string>
     <plurals name="add_to_playlists_count">
@@ -1281,12 +1277,6 @@
         <item quantity="other">%1$d प्लेलिस्ट में जोड़ा गया</item>
     </plurals>
     <string name="party_queue_full">कतार भर गई है (पार्टी में अधिकतम %d गाने)</string>
-
-    <string name="paxsenix_api_key">PaxSenix API कुंजी</string>
-
-    <string name="paxsenix_api_key_configured">PaxSenix API कुंजी — कॉन्फ़िगर की गई</string>
-
-    <string name="paxsenix_api_key_missing">PaxSenix API कुंजी — वैकल्पिक, कॉन्फ़िगर नहीं की गई</string>
 
 
 
@@ -1370,7 +1360,7 @@
     <string name="replay_period_monthly">मासिक</string>
     <string name="replay_period_yearly">वार्षिक</string>
     <string name="replay_period_lifetime">सर्वकालिक</string>
-    <string name="onboarding_title">लाखों गाने, Mylo पर स्ट्रीम करें</string>
+    <string name="onboarding_title">लाखों गाने, BitChord पर स्ट्रीम करें</string>
     <string name="onboarding_name_prompt">हम आपको क्या कहकर बुलाएँ?</string>
     <string name="onboarding_name_hint">आपका नाम</string>
     <string name="onboarding_name_footer">साथ सुनें इस्तेमाल करने पर दोस्तों को यह दिखता है। इसे बाद में सेटिंग में बदला जा सकता है।</string>
@@ -1380,7 +1370,7 @@
     <string name="onboarding_sign_in_google">Google से साइन इन करें</string>
     <string name="onboarding_skip_sign_in">साइन इन छोड़ें</string>
     <string name="onboarding_back">वापस</string>
-    <string name="wear_os_section">Wear OS के लिए Mylo</string>
+    <string name="wear_os_section">Wear OS के लिए BitChord</string>
     <string name="wear_os_page_title">Wear OS</string>
     <string name="wear_os_your_watches">आपकी घड़ियाँ</string>
     <string name="wear_os_value_none">कोई घड़ी नहीं</string>
@@ -1390,7 +1380,7 @@
     <string name="wear_os_no_watch">कोई घड़ी कनेक्ट नहीं है</string>
     <string name="wear_os_no_watch_subtitle">पहले Wear OS घड़ी को उसके कंपेनियन ऐप में इस फ़ोन से पेयर करें।</string>
     <string name="wear_os_checking">जाँच हो रही है…</string>
-    <string name="wear_os_not_installed">Mylo इस घड़ी पर नहीं है</string>
+    <string name="wear_os_not_installed">BitChord इस घड़ी पर नहीं है</string>
     <string name="wear_os_up_to_date">अप-टू-डेट · %1$s</string>
     <string name="wear_os_update_available">अपडेट उपलब्ध है</string>
     <string name="wear_os_unknown">इंस्टॉल है · वर्शन की जाँच नहीं हो सकी</string>
@@ -1407,7 +1397,7 @@
     <string name="wear_os_searching">Wi-Fi पर आपकी घड़ी खोजी जा रही है…</string>
     <string name="wear_os_found">आपकी घड़ी मिल गई</string>
     <string name="wear_os_pairing">पेयर हो रहा है…</string>
-    <string name="wear_os_installing">आपकी घड़ी पर Mylo इंस्टॉल हो रहा है…</string>
+    <string name="wear_os_installing">आपकी घड़ी पर BitChord इंस्टॉल हो रहा है…</string>
     <string name="wear_os_installed">इंस्टॉल हो गया। अब आप वायरलेस डीबगिंग फिर से बंद कर सकते हैं।</string>
     <string name="wear_os_failed">यह काम नहीं किया (%1$s)। कोड जाँचें और फिर कोशिश करें।</string>
     <string name="wear_os_unsupported">घड़ी पर इंस्टॉल करने के लिए इस फ़ोन में Android 11 या उसके बाद का वर्शन चाहिए।</string>
@@ -1423,9 +1413,9 @@
     <string name="song_info_unavailable">उपलब्ध नहीं</string>
     <string name="song_info_error">कुछ जानकारी लोड नहीं हो सकी।</string>
     <string name="song_info_retry">फिर से कोशिश करें</string>
-    <string name="no_audio_version">इस वीडियो का कोई ऑडियो संस्करण नहीं मिला</string>
-    <string name="no_video_version">इस गाने का कोई वीडियो संस्करण नहीं मिला</string>
-    <string name="version_switch_in_party">एक साथ सुनें में सभी लोग एक ही संस्करण सुनते हैं</string>
+    <string name="no_audio_version">No audio version found for this video</string>
+    <string name="no_video_version">No video version found for this song</string>
+    <string name="version_switch_in_party">Everyone in Listen Together hears the same version</string>
     <string name="opened_file">खोली गई फ़ाइल</string>
     <string name="folders">फ़ोल्डर</string>
     <string name="folder">फ़ोल्डर</string>
@@ -1456,8 +1446,8 @@
     <string name="font_footer">पुराना विकल्प वह मोटा और सटा हुआ फ़ॉन्ट वापस लाता है जो ऐप Apple Music से मिलाए जाने से पहले इस्तेमाल करता था।</string>
     <string name="bit_perfect_output">बिट-परफ़ेक्ट आउटपुट</string>
     <string name="bit_perfect_bypassed_footer">बिट-परफ़ेक्ट आउटपुट तैयार है, इसलिए धुंधली सेटिंग्स बायपास हैं और Dolby Atmos वर्शन नहीं माँगे जाते। DAC डिस्कनेक्ट होने या मोड बंद होने पर ये फिर से काम करेंगी।</string>
-    <string name="bit_perfect_sheet_warning">ट्रैक को बिना बदलाव DAC पर भेजता है। इक्वलाइज़र, लाउडनेस नॉर्मलाइज़ेशन, क्रॉसफ़ेड, ऑटोमिक्स, प्लेबैक स्पीड और Mylo का वॉल्यूम बायपास हो जाते हैं।</string>
-    <string name="bit_perfect_mode_off_subtitle">ऑडियो Android के मिक्सर और Mylo के इफ़ेक्ट से होकर जाता है।</string>
+    <string name="bit_perfect_sheet_warning">ट्रैक को बिना बदलाव DAC पर भेजता है। इक्वलाइज़र, लाउडनेस नॉर्मलाइज़ेशन, क्रॉसफ़ेड, ऑटोमिक्स, प्लेबैक स्पीड और BitChord का वॉल्यूम बायपास हो जाते हैं।</string>
+    <string name="bit_perfect_mode_off_subtitle">ऑडियो Android के मिक्सर और BitChord के इफ़ेक्ट से होकर जाता है।</string>
     <string name="bit_perfect_mode_usb_android">USB DAC</string>
     <string name="bit_perfect_mode_usb_android_subtitle">Android 14 हर ट्रैक के अपने रेट और बिट डेप्थ पर DAC खोलता है, बिना मिक्सिंग या रीसैंपलिंग के।</string>
     <string name="bit_perfect_requires_android_14">Android 14 या उसके बाद का वर्शन चाहिए</string>
@@ -1465,13 +1455,13 @@
     <string name="bit_perfect_mode_dap_exclusive_subtitle">अपने DAC वाले म्यूज़िक प्लेयर के लिए। हर ट्रैक के अपने रेट पर हेडफ़ोन या लाइन आउटपुट को एक्सक्लूसिव रूप से खोलता है। हर डिवाइस एक्सक्लूसिव मोड नहीं देता।</string>
     <string name="bit_perfect_requires_android_8_1">Android 8.1 या उसके बाद का वर्शन चाहिए</string>
     <string name="bit_perfect_mode_usb_direct">USB DAC (डायरेक्ट ड्राइवर)</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">Mylo किसी भी Android वर्शन पर DAC को खुद चलाता है और वॉल्यूम DAC पर ही सेट करता है। USB अनुमति माँगता है। सामान्य आउटपुट से काफ़ी तेज़ हो सकता है।</string>
+    <string name="bit_perfect_mode_usb_direct_subtitle">BitChord किसी भी Android वर्शन पर DAC को खुद चलाता है और वॉल्यूम DAC पर ही सेट करता है। USB अनुमति माँगता है। सामान्य आउटपुट से काफ़ी तेज़ हो सकता है।</string>
     <string name="dac_volume">DAC वॉल्यूम</string>
     <string name="dac_volume_subtitle">DAC पर ही सेट होता है; म्यूज़िक को स्केल नहीं किया जाता</string>
     <string name="usb_allow_fixed_volume">बिना वॉल्यूम कंट्रोल वाले DAC की अनुमति दें</string>
     <string name="usb_allow_fixed_volume_subtitle">वरना ऐसा DAC सामान्य आउटपुट से चलेगा</string>
     <string name="usb_allow_fixed_volume_confirm_title">फ़ुल स्केल पर चलाएँ?</string>
-    <string name="usb_allow_fixed_volume_confirm_message">Mylo इस तरह के DAC का वॉल्यूम सेट नहीं कर सकता, इसलिए यह फ़ुल स्केल पर चलता है और सिर्फ़ DAC का अपना नॉब, अगर हो, आवाज़ नियंत्रित करता है। संवेदनशील हेडफ़ोन पर यह ख़तरनाक रूप से तेज़ हो सकता है।</string>
+    <string name="usb_allow_fixed_volume_confirm_message">BitChord इस तरह के DAC का वॉल्यूम सेट नहीं कर सकता, इसलिए यह फ़ुल स्केल पर चलता है और सिर्फ़ DAC का अपना नॉब, अगर हो, आवाज़ नियंत्रित करता है। संवेदनशील हेडफ़ोन पर यह ख़तरनाक रूप से तेज़ हो सकता है।</string>
     <string name="convert_for_limited_dac">कम क्षमता वाले DAC के लिए बदलें</string>
     <string name="convert_for_limited_dac_subtitle">आपके DAC की सीमा से ऊपर के ट्रैक को उसके सबसे ऊँचे फ़ॉर्मैट में बदलता है। ट्रैक शुरू होने में ज़्यादा समय लग सकता है और वे मूल के मुकाबले बिट-परफ़ेक्ट नहीं होंगे।</string>
     <string name="bit_perfect_confirm_title">बिट-परफ़ेक्ट आउटपुट चालू करें?</string>
@@ -1481,20 +1471,6 @@
     <string name="bit_perfect_status_inexact">%1$s · सटीक नहीं: यह सोर्स लॉसलेस PCM नहीं है</string>
     <string name="bit_perfect_status_waiting">समर्थित आउटपुट पर लॉसलेस ट्रैक का इंतज़ार है</string>
     <string name="bit_perfect_status_unavailable">इस ट्रैक के लिए उपलब्ध नहीं (%1$s)</string>
-    <string name="scrobble_building_mix">आपका मिक्स बन रहा है</string>
-    <string name="scrobble_dismiss">खारिज करें</string>
-    <string name="scrobble_no_tracks_found">कोई गाना नहीं मिला</string>
-    <string name="scrobble_mixes_subtitle">आपके बनाए और सहेजे गए मिक्स</string>
-    <string name="scrobble_open_generator">जनरेटर खोलें</string>
-    <string name="scrobble_generate_similar">मिलते-जुलते बनाएं</string>
-    <string name="scrobble_move_up">ऊपर ले जाएं</string>
-    <string name="scrobble_move_down">नीचे ले जाएं</string>
-    <string name="scrobble_locate">दिखाएं</string>
-    <string name="scrobble_change_cover">कवर बदलें</string>
-    <string name="scrobble_reset_cover">कवर रीसेट करें</string>
-    <string name="scrobble_export_playlist">प्लेलिस्ट निर्यात करें</string>
-    <string name="scrobble_remove_from_playlist">प्लेलिस्ट से हटाएं</string>
-    <string name="scrobble_open_settings">सेटिंग्स खोलें</string>
     <string name="find_a_playlist">प्लेलिस्ट खोजें</string>
     <string name="no_playlists_match">“%1$s” से कोई प्लेलिस्ट मेल नहीं खाती</string>
     <string name="hide_lyrics_preview">लिरिक्स छिपाएँ</string>
@@ -1579,73 +1555,90 @@
     <string name="drive_backup_row_subtitle">अपने सभी डिवाइस पर Replay का बैकअप और सिंक करें</string>
     <string name="drive_over_cellular">मोबाइल डेटा पर सिंक करें</string>
     <string name="drive_over_cellular_subtitle">बंद होने पर, ऑटो सिंक Wi-Fi का इंतज़ार करते हैं</string>
-
-    <!-- Not translated yet: English until a translator adds these. -->
-    <string name="automix_art_transition">कवर आर्ट संक्रमण</string>
-    <string name="automix_art_transition_subtitle">AutoMix के दौरान गानों के बीच कवर आर्ट को धीरे-धीरे मिलाता है।</string>
-    <string name="automix_mini_art_transition">मिनी-प्लेयर में कवर आर्ट संक्रमण</string>
-    <string name="automix_mini_art_transition_subtitle">AutoMix के दौरान मिनी-प्लेयर में कवर आर्ट संक्रमण दिखाता है।</string>
-    <string name="show_best_part">“बेस्ट पार्ट” बटन</string>
-    <string name="show_best_part_subtitle">कवर पर एक बटन जो गाने के उस हिस्से पर ले जाता है जिसे लोग सबसे ज़्यादा दोबारा सुनते हैं</string>
-    <string name="replay_year_open">अपना %1$s का Replay खोलें</string>
+    <string name="automix_art_transition">आर्ट ट्रांज़िशन</string>
+    <string name="automix_art_transition_subtitle">AutoMix के दौरान गानों के बीच कवर आर्ट को सहजता से मिलाता है।</string>
+    <string name="automix_mini_art_transition">मिनी-प्लेयर आर्ट ट्रांज़िशन</string>
+    <string name="automix_mini_art_transition_subtitle">AutoMix के दौरान मिनी-प्लेयर में आर्टवर्क ट्रांज़िशन दिखाता है।</string>
+    <string name="show_best_part">बेस्ट पार्ट बटन</string>
+    <string name="show_best_part_subtitle">आर्टवर्क पर एक बटन जो गाने के उस हिस्से पर ले जाता है जिसे लोग सबसे ज़्यादा दोबारा सुनते हैं</string>
+    <string name="replay_year_open">अपना Replay %1$s खोलें</string>
     <string name="replay_year_building">आपका साल तैयार हो रहा है…</string>
-    <string name="replay_year_opener_start">Mylo में आपका</string>
-    <string name="replay_year_opener_end">साल</string>
-    <string name="replay_year_opener_detail">चलिए, आपने जो सुना उस पर एक नज़र डालते हैं।</string>
-    <string name="replay_year_minutes_start">इस साल आपने सुना</string>
+    <string name="replay_year_opener_start">BitChord पर आपका</string>
+    <string name="replay_year_opener_end" />
+    <string name="replay_year_opener_detail">आइए देखें कि आपने क्या-क्या सुना।</string>
+    <string name="replay_year_minutes_start">इस साल आपने संगीत सुना</string>
     <plurals name="replay_year_minutes_word">
-        <item quantity="one">minute</item>
-        <item quantity="other">minutes</item>
+        <item quantity="one">मिनट</item>
+        <item quantity="other">मिनट</item>
     </plurals>
-    <string name="replay_year_minutes_days_start">यह है</string>
+    <string name="replay_year_minutes_days_start">यानी</string>
     <string name="replay_year_minutes_days_value">%1$s दिन</string>
     <string name="replay_year_minutes_hours_value">%1$s घंटे</string>
     <string name="replay_year_minutes_days_end">संगीत।</string>
-    <string name="replay_year_busiest_start">आपका सबसे व्यस्त दिन था</string>
-    <string name="replay_year_busiest_minutes">एक ही दिन में %1$s मिनट संगीत</string>
+    <string name="replay_year_busiest_start">आपका सबसे बड़ा दिन था</string>
+    <string name="replay_year_busiest_minutes">एक दिन में %1$s मिनट संगीत</string>
     <string name="replay_year_busiest_song">ज़्यादातर %1$s</string>
-    <string name="replay_year_clock_start">आप लगभग इस समय सबसे ज़्यादा सक्रिय थे</string>
+    <string name="replay_year_clock_start">आप सबसे ज़्यादा सक्रिय रहे लगभग</string>
     <string name="replay_year_night_owl">रात का उल्लू</string>
-    <string name="replay_year_night_owl_detail">आपकी ज़्यादातर सुनाई रात 10 बजे के बाद हुई।</string>
+    <string name="replay_year_night_owl_detail">आपका ज़्यादातर सुनना रात 10 बजे के बाद हुआ।</string>
     <string name="replay_year_early_bird">जल्दी उठने वाले</string>
-    <string name="replay_year_early_bird_detail">आपके दिन सुबह 10 बजे से पहले संगीत से शुरू हुए।</string>
-    <string name="replay_year_golden_hour">स्वर्णिम घड़ी</string>
-    <string name="replay_year_golden_hour_detail">शामें वो समय थीं जब संगीत सबसे ज़्यादा बजता था।</string>
-    <string name="replay_year_daytime">दिन का घुमक्कड़</string>
-    <string name="replay_year_daytime_detail">आपने दिन भर संगीत चालू रखा।</string>
+    <string name="replay_year_early_bird_detail">आपके दिन सुबह 10 बजे से पहले संगीत से शुरू होते थे।</string>
+    <string name="replay_year_golden_hour">गोल्डन ऑवर</string>
+    <string name="replay_year_golden_hour_detail">शामें संगीत का समय थीं।</string>
+    <string name="replay_year_daytime">दिन के सपने देखने वाले</string>
+    <string name="replay_year_daytime_detail">आपने पूरे दिन संगीत चलाए रखा।</string>
     <string name="replay_year_all_day">चौबीसों घंटे</string>
-    <string name="replay_year_all_day_detail">सुबह, दोपहर या रात, कुछ न कुछ बजता ही रहा।</string>
-    <string name="replay_year_genres_start">इस साल आपकी धुन</string>
-    <string name="replay_year_artist_start">इस साल आपके सबसे पसंदीदा कलाकार थे…</string>
-    <string name="replay_year_minutes_together">%1$s मिनट साथ में</string>
-    <string name="replay_year_top_artists">आपके सबसे पसंदीदा कलाकार</string>
-    <string name="replay_year_song_start">और साल का आपका गाना…</string>
+    <string name="replay_year_all_day_detail">सुबह, दोपहर या रात, कुछ न कुछ बजता रहा।</string>
+    <string name="replay_year_genres_start">इस साल आपकी आवाज़</string>
+    <string name="replay_year_artist_start">इस साल आपके टॉप कलाकार थे…</string>
+    <string name="replay_year_minutes_together">%1$s मिनट साथ</string>
+    <string name="replay_year_top_artists">आपके टॉप कलाकार</string>
+    <string name="replay_year_song_start">और आपका साल का गाना…</string>
     <plurals name="replay_year_played_times">
-        <item quantity="one">Played %1$s time</item>
-        <item quantity="other">Played %1$s times</item>
+        <item quantity="one">%1$s बार चलाया गया</item>
+        <item quantity="other">%1$s बार चलाया गया</item>
     </plurals>
     <string name="replay_year_top_songs">आपके बाकी टॉप गाने</string>
-    <string name="replay_year_albums">वे एल्बम जिनमें आप रहे</string>
-    <string name="replay_year_months">आपका साल, महीने-दर-महीने</string>
-    <string name="replay_year_discovery_start">इस साल आपने खोजा</string>
+    <string name="replay_year_albums">वे एल्बम जिनमें आप रमे रहे</string>
+    <string name="replay_year_months">आपका साल, महीने दर महीने</string>
+    <string name="replay_year_discovery_start">इस साल आपने खोजे</string>
     <plurals name="replay_year_songs_word">
-        <item quantity="one">song</item>
-        <item quantity="other">songs</item>
+        <item quantity="one">गाना</item>
+        <item quantity="other">गाने</item>
     </plurals>
     <plurals name="replay_year_artists_word">
-        <item quantity="one">artist</item>
-        <item quantity="other">artists</item>
+        <item quantity="one">कलाकार</item>
+        <item quantity="other">कलाकार</item>
     </plurals>
     <plurals name="replay_year_albums_word">
-        <item quantity="one">album</item>
-        <item quantity="other">albums</item>
+        <item quantity="one">एल्बम</item>
+        <item quantity="other">एल्बम</item>
     </plurals>
     <string name="replay_year_summary_title">आपका %1$s</string>
     <string name="replay_year_summary_artists">टॉप कलाकार</string>
     <string name="replay_year_summary_songs">टॉप गाने</string>
     <string name="replay_year_summary_minutes">सुने गए मिनट</string>
-    <string name="replay_year_mute">कहानी म्यूट करें</string>
-    <string name="replay_year_unmute">कहानी अनम्यूट करें</string>
+    <string name="replay_year_mute">स्टोरी म्यूट करें</string>
+    <string name="replay_year_unmute">स्टोरी अनम्यूट करें</string>
+<string name="scrobble_tab_stats">आँकड़े</string>
+    <string name="scrobble_title_stats">आँकड़े</string>
+    <string name="scrobble_tab_generate">बनाएँ</string>
+    <string name="scrobble_tab_playlists">प्लेलिस्ट</string>
+    <string name="start_mix_with_song">इस गाने के साथ मिक्स शुरू करें</string>
+    <string name="scrobble_building_mix">आपका मिक्स बन रहा है</string>
+    <string name="scrobble_dismiss">खारिज करें</string>
+    <string name="scrobble_no_tracks_found">कोई गाना नहीं मिला</string>
+    <string name="scrobble_mixes_subtitle">आपके बनाए और सहेजे गए मिक्स</string>
+    <string name="scrobble_open_generator">जनरेटर खोलें</string>
+    <string name="scrobble_generate_similar">मिलते-जुलते बनाएं</string>
+    <string name="scrobble_move_up">ऊपर ले जाएं</string>
+    <string name="scrobble_move_down">नीचे ले जाएं</string>
+    <string name="scrobble_locate">दिखाएं</string>
+    <string name="scrobble_change_cover">कवर बदलें</string>
+    <string name="scrobble_reset_cover">कवर रीसेट करें</string>
+    <string name="scrobble_export_playlist">प्लेलिस्ट निर्यात करें</string>
+    <string name="scrobble_remove_from_playlist">प्लेलिस्ट से हटाएं</string>
+    <string name="scrobble_open_settings">सेटिंग्स खोलें</string>
     <string name="scrobble_tracks_count">%1$d ट्रैक</string>
     <string name="scrobble_playlists_tracks_summary">%1$d प्लेलिस्ट · %2$d ट्रैक</string>
     <string name="scrobble_remove_device_message">%1$s इस डिवाइस से हटा दिया जाएगा। सुनने का इतिहास प्रभावित नहीं होगा।</string>
@@ -1655,4 +1648,4 @@
     <string name="scrobble_save_track_failed">ट्रैक सेव नहीं हो सका। फिर से कोशिश करें।</string>
     <string name="scrobble_choose_format">%1$s के लिए एक फ़ॉर्मेट चुनें।</string>
     <string name="scrobble_pinned">पिन किया गया</string>
-</resources>
+    </resources>

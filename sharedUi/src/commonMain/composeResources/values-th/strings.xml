@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="analysis_complete">วิเคราะห์แล้ว</string>
     <string name="analysis_in_progress">กำลังวิเคราะห์…</string>
@@ -209,7 +209,7 @@
     <string name="queue_add_all_to_playlist">เพิ่มทั้งหมดลงเพลย์ลิสต์</string>
     <string name="mixes_yours">มิกซ์ของคุณ</string>
     <string name="mixes_none">ยังไม่มีมิกซ์ ฟังต่อไปแล้ว YouTube Music จะสร้างมิกซ์ให้คุณ</string>
-    <string name="best_part">ช่วงที่ดีที่สุด</string>
+<string name="best_part">ช่วงที่ดีที่สุด</string>
     <string name="best_part_description">ข้ามไปยังช่วงที่ดีที่สุด</string>
     <string name="watch_output">นาฬิกา</string>
     <string name="watch_output_subtitle">เล่นผ่านลำโพงหรือหูฟังของนาฬิกา</string>
@@ -291,4 +291,4 @@
     <string name="mix_view_seconds">%1$d วินาที</string>
     <string name="mix_view_bpm">%1$d BPM</string>
     <string name="automix_overview_unavailable">ยังไม่มีการเปลี่ยนเพลงแบบ Automix ที่กำลังจะมาถึง</string>
-</resources>
+    </resources>

@@ -1,5 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Mylo</string>
+    <string name="app_name">BitChord</string>
     <string name="playback_channel_name">กำลังเล่น</string>
     <string name="download_channel_name">การดาวน์โหลด</string>
     <string name="download_channel_description">เพลงที่กำลังบันทึกลงในโฟลเดอร์เพลงของคุณ</string>
@@ -32,10 +33,6 @@
     <string name="audio_files_on_device">ไฟล์เสียงในอุปกรณ์</string>
     <string name="on_device">ในอุปกรณ์</string>
     <string name="playlists">เพลย์ลิสต์</string>
-    <string name="scrobble_tab_stats">สถิติ</string>
-    <string name="scrobble_title_stats">สถิติ</string>
-    <string name="scrobble_tab_generate">สร้าง</string>
-    <string name="scrobble_tab_playlists">เพลย์ลิสต์</string>
     <string name="new_playlist">เพลย์ลิสต์ใหม่</string>
     <string name="saved_to_youtube_music">บันทึกลง YouTube Music แล้ว</string>
     <string name="sign_in">ลงชื่อเข้าใช้</string>
@@ -110,10 +107,10 @@
     <string name="dolby_atmos_open_failed">เปิดการตั้งค่า Dolby Atmos ไม่ได้</string>
     <string name="update_available">มีอัปเดต: v%1$s</string>
     <string name="software_update">การอัปเดตซอฟต์แวร์</string>
-    <string name="update_available_body">mylo %1$s พร้อมให้ดาวน์โหลดแล้ว</string>
-    <string name="update_downloading_body">กำลังดาวน์โหลด mylo %1$s…</string>
-    <string name="update_ready_body">mylo %1$s พร้อมติดตั้งแล้ว</string>
-    <string name="update_failed_body">ดาวน์โหลด mylo %1$s ไม่สำเร็จ</string>
+    <string name="update_available_body">bitchord %1$s พร้อมให้ดาวน์โหลดแล้ว</string>
+    <string name="update_downloading_body">กำลังดาวน์โหลด bitchord %1$s…</string>
+    <string name="update_ready_body">bitchord %1$s พร้อมติดตั้งแล้ว</string>
+    <string name="update_failed_body">ดาวน์โหลด bitchord %1$s ไม่สำเร็จ</string>
     <string name="download_now">ดาวน์โหลดตอนนี้</string>
     <string name="install_now">ติดตั้งตอนนี้</string>
     <string name="later">ภายหลัง</string>
@@ -145,7 +142,7 @@
     <string name="widget_previous">ก่อนหน้า</string>
     <string name="widget_artwork">ปกอัลบั้ม</string>
     <string name="widget_nothing_played">ยังไม่มีการเล่นเพลง</string>
-    <string name="widget_open_bitchord">เปิด Mylo</string>
+    <string name="widget_open_bitchord">เปิด BitChord</string>
     <string name="widget_preview_title">ชื่อเพลง</string>
     <string name="widget_preview_artist">ศิลปิน</string>
     <string name="widget_pill_label">กำลังเล่น 4×1</string>
@@ -176,7 +173,7 @@
     <string name="cancel_all">ยกเลิกทั้งหมด</string>
     <string name="language">ภาษา</string>
     <string name="app_language">ภาษาแอป</string>
-    <string name="app_language_description">เลือกภาษาที่ใช้ใน Mylo</string>
+    <string name="app_language_description">เลือกภาษาที่ใช้ใน BitChord</string>
     <string name="english">อังกฤษ</string>
     <string name="spanish">สเปน</string>
     <string name="french">ฝรั่งเศส</string>
@@ -285,10 +282,10 @@
     <string name="beta">เบต้า</string>
     <string name="refresh_rate">อัตรารีเฟรช</string>
     <string name="high_performance_before_enabling">ก่อนเปิดใช้งาน</string>
-    <string name="high_performance_battery_warning">ตั้งค่าการใช้แบตเตอรี่ของ Mylo เป็นไม่จำกัดก่อน อัตรารีเฟรชที่สูงขึ้นใช้แบตเตอรี่ CPU และ GPU มากขึ้น และอาจทำให้อุปกรณ์ร้อนขึ้น</string>
+    <string name="high_performance_battery_warning">ตั้งค่าการใช้แบตเตอรี่ของ BitChord เป็นไม่จำกัดก่อน อัตรารีเฟรชที่สูงขึ้นใช้แบตเตอรี่ CPU และ GPU มากขึ้น และอาจทำให้อุปกรณ์ร้อนขึ้น</string>
     <string name="open_battery_settings">เปิดการตั้งค่าแบตเตอรี่</string>
     <string name="enable_high_performance_title">เปิดใช้งานโหมดประสิทธิภาพสูงหรือไม่</string>
-    <string name="enable_high_performance_confirmation">เปิดใช้งานเฉพาะเมื่อการใช้แบตเตอรี่ของ Mylo ตั้งเป็นไม่จำกัด Android ยังสามารถจำกัดอัตรารีเฟรชเมื่ออุปกรณ์ร้อนหรือแบตเตอรี่ต่ำ</string>
+    <string name="enable_high_performance_confirmation">เปิดใช้งานเฉพาะเมื่อการใช้แบตเตอรี่ของ BitChord ตั้งเป็นไม่จำกัด Android ยังสามารถจำกัดอัตรารีเฟรชเมื่ออุปกรณ์ร้อนหรือแบตเตอรี่ต่ำ</string>
     <string name="enable">เปิดใช้งาน</string>
     <string name="not_yet">ยังไม่ใช่ตอนนี้</string>
     <string name="activity">กิจกรรม</string>
@@ -323,7 +320,7 @@
     <string name="discord_presence_footer">การ์ดจะอัปเดตเมื่อแทร็ก ตำแหน่ง หรือสถานะการเล่นเปลี่ยนไป และจะล้างเมื่อหยุดเล่น</string>
     <string name="discord_show_audio_quality">แสดงคุณภาพเสียง</string>
     <string name="discord_show_audio_quality_subtitle">ข้อมูล Hi-Res, Lossless และ Dolby บนการ์ดสถานะ</string>
-    <string name="discord_sign_in_footer">การลงชื่อเข้าใช้จะเปิดหน้าเข้าสู่ระบบของ Discord ไม่มีการพิมพ์สิ่งใดลงใน Mylo</string>
+    <string name="discord_sign_in_footer">การลงชื่อเข้าใช้จะเปิดหน้าเข้าสู่ระบบของ Discord ไม่มีการพิมพ์สิ่งใดลงใน BitChord</string>
     <string name="discord_token">โทเคน Discord</string>
     <string name="discord_token_description">วางโทเคนบัญชี Discord ของคุณ โทเคนจะถูกเข้ารหัสไว้ในอุปกรณ์นี้และส่งไปยัง Discord เท่านั้น</string>
     <string name="discord_token_rejected">Discord ปฏิเสธโทเคนนั้น</string>
@@ -359,7 +356,6 @@
     <string name="downloading_progress">กำลังดาวน์โหลด · %1$d%%</string>
     <string name="starting">กำลังเริ่ม</string>
     <string name="start_radio">เริ่มวิทยุ</string>
-    <string name="start_mix_with_song">เริ่มมิกซ์จากเพลงนี้</string>
     <string name="radio_started">เริ่มวิทยุ %1$s แล้ว</string>
     <string name="saved_to_bitchord_folder">บันทึกลง Music/BitChord แล้ว</string>
     <string name="nothing_downloading">ไม่มีการดาวน์โหลด</string>
@@ -482,7 +478,7 @@
     <string name="sleep_timer_custom">กำหนดเอง</string>
     <string name="start_sleep_timer">เริ่มตั้งเวลา</string>
     <string name="sources_no_lossless">ไม่มีแหล่งข้อมูลที่เปิดใช้งานสามารถให้เสียงแบบไม่สูญเสียคุณภาพได้ เพิ่มแอดออนเพื่อเล่นไฟล์ไม่สูญเสียคุณภาพโดยไม่ต้องแปลงไฟล์</string>
-    <string name="sources_order_footer">หากแหล่งข้อมูลหนึ่งไม่มีแทร็กหรือเชื่อมต่อไม่ได้ Mylo จะลองแหล่งถัดไป แหล่งข้อมูลที่อยู่เหนือ YouTube สามารถแทนที่การบันทึกของ YouTube ได้เมื่อให้เวอร์ชันที่ดีกว่า</string>
+    <string name="sources_order_footer">หากแหล่งข้อมูลหนึ่งไม่มีแทร็กหรือเชื่อมต่อไม่ได้ BitChord จะลองแหล่งถัดไป แหล่งข้อมูลที่อยู่เหนือ YouTube สามารถแทนที่การบันทึกของ YouTube ได้เมื่อให้เวอร์ชันที่ดีกว่า</string>
     <string name="sources_order_header">แหล่งข้อมูล เรียงตามลำดับที่ลอง</string>
     <string name="sources_quality_capped">การเชื่อมต่อนี้ตั้งไว้ต่ำกว่าคุณภาพสูง สตรีมจึงถูกแปลงให้พอดีกับขีดจำกัดนั้น การดาวน์โหลดไม่ได้รับผลกระทบ</string>
     <string name="jiosaavn_mismatch_warning">อาจจับคู่กับเพลงผิดเวอร์ชัน เปิดใช้โดยยอมรับความเสี่ยงเอง</string>
@@ -543,7 +539,7 @@
     <string name="lyrics_share_image">รูปภาพ</string>
     <string name="lyrics_share_saving">กำลังบันทึก…</string>
     <string name="lyrics_share_gradient">ไล่สี</string>
-    <string name="lyrics_share_show_logo">แสดงโลโก้ Mylo</string>
+    <string name="lyrics_share_show_logo">แสดงโลโก้ BitChord</string>
     <string name="listening_shape">รูปแบบการฟังของคุณ</string>
     <string name="member_since">สมาชิกตั้งแต่</string>
     <string name="member_since_value">เป็นสมาชิกตั้งแต่ %1$s</string>
@@ -563,7 +559,7 @@
     <string name="replay_artist_end"> คือคนที่คุณกลับมาฟังซ้ำแล้วซ้ำอีก</string>
     <string name="replay_artist_focus">หนึ่งศิลปิน</string>
     <string name="replay_artist_start">ตลอดทั้งเดือน </string>
-    <string name="replay_empty_description">ฟังเพลงเพิ่มอีกนิด แล้ว Mylo จะเปลี่ยนประวัติการฟังของคุณให้เป็น Replay</string>
+    <string name="replay_empty_description">ฟังเพลงเพิ่มอีกนิด แล้ว BitChord จะเปลี่ยนประวัติการฟังของคุณให้เป็น Replay</string>
     <string name="replay_genre_end"> หล่อหลอมสไตล์เสียงเพลงของคุณ</string>
     <string name="replay_genre_focus">แนวเพลงของคุณ</string>
     <string name="replay_genre_start">รวมกันแล้ว </string>
@@ -624,7 +620,7 @@
     <string name="webdav_subtitle">เพลงบนเซิร์ฟเวอร์ของคุณ</string>
     <string name="webdav_not_configured">เชื่อมต่อเซิร์ฟเวอร์ในส่วนแหล่งข้อมูล</string>
     <string name="webdav_empty">ไม่พบไฟล์เสียงบนเซิร์ฟเวอร์ WebDAV ตรวจสอบ URL ในการตั้งค่า</string>
-    <string name="webdav_description">เชื่อม Mylo กับโฟลเดอร์เพลง WebDAV — ไดเรกทอรีเพลงใน Nextcloud ของคุณหรือเซิร์ฟเวอร์ใดก็ได้ที่รองรับ WebDAV</string>
+    <string name="webdav_description">เชื่อม BitChord กับโฟลเดอร์เพลง WebDAV — ไดเรกทอรีเพลงใน Nextcloud ของคุณหรือเซิร์ฟเวอร์ใดก็ได้ที่รองรับ WebDAV</string>
     <string name="webdav_server_url">URL ของเซิร์ฟเวอร์</string>
     <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
     <string name="webdav_disconnect">ยกเลิกการเชื่อมต่อ</string>
@@ -641,7 +637,7 @@
     <string name="smb_subtitle">เพลงในโฟลเดอร์ที่แชร์</string>
     <string name="smb_not_configured">เชื่อมต่อโฟลเดอร์แชร์ในส่วนแหล่งข้อมูล</string>
     <string name="smb_empty">ไม่พบไฟล์เสียงในโฟลเดอร์แชร์ SMB ตรวจสอบเซิร์ฟเวอร์ในส่วนแหล่งข้อมูล</string>
-    <string name="smb_description">เชื่อม Mylo กับโฟลเดอร์เพลงที่แชร์ — NAS หรือโฟลเดอร์แชร์ของ Windows ผ่าน SMB</string>
+    <string name="smb_description">เชื่อม BitChord กับโฟลเดอร์เพลงที่แชร์ — NAS หรือโฟลเดอร์แชร์ของ Windows ผ่าน SMB</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="smb_share_hint">ชื่อแชร์ เช่น Music</string>
     <string name="smb_folder_hint">โฟลเดอร์ (ไม่บังคับ)</string>
@@ -698,7 +694,7 @@
     </plurals>
     <string name="no_local_albums">ยังไม่มีอะไรที่นี่เป็นของอัลบั้มหรือเพลย์ลิสต์ ดาวน์โหลดอัลบั้มหรือเพลย์ลิสต์ทั้งชุดแล้วจะปรากฏที่นี่</string>
     <string name="play_your_replay">เล่น Replay ของคุณ</string>
-    <string name="counted_on_device_with_bitchord">นับบนอุปกรณ์นี้ด้วย Mylo</string>
+    <string name="counted_on_device_with_bitchord">นับบนอุปกรณ์นี้ด้วย BitChord</string>
     <string name="this_month">เดือนนี้</string>
     <string name="this_year">ปีนี้</string>
     <string name="all_time">ตลอดเวลา</string>
@@ -766,7 +762,7 @@
     <string name="listen_together_code">รหัสปาร์ตี้</string>
     <string name="listen_together_code_footer">อ่านออกเสียงหรือส่งให้ก็ได้ ไม่ใช้ตัว O และ I ดังนั้น “โอ” คือเลขศูนย์เสมอ</string>
     <string name="copy_code">คัดลอกรหัส</string>
-    <string name="listen_together_share_text">มาฟังกับฉันใน Mylo — รหัสปาร์ตี้ %1$s</string>
+    <string name="listen_together_share_text">มาฟังกับฉันใน BitChord — รหัสปาร์ตี้ %1$s</string>
     <string name="listen_together_now_playing">กำลังเล่น</string>
     <string name="listen_together_nothing_playing">ยังไม่มีอะไรเล่น</string>
     <string name="listen_together_listening">กำลังฟัง · %1$d จาก %2$d</string>
@@ -803,7 +799,7 @@
     <string name="listen_together_custom_server_dialog_message">ปาร์ตี้นี้โฮสต์อยู่บนเซิร์ฟเวอร์ภายนอก:\n\n%1$s\n\nต้องการเปลี่ยนเซิร์ฟเวอร์ปาร์ตี้และเข้าร่วมปาร์ตี้ %2$s หรือไม่</string>
     <string name="listen_together_custom_server_switch_and_join">เปลี่ยนและเข้าร่วม</string>
     <string name="listen_together_official_server_dialog_title">เปลี่ยนเป็นเซิร์ฟเวอร์ทางการไหม</string>
-    <string name="listen_together_official_server_dialog_message">ปาร์ตี้นี้โฮสต์อยู่บนเซิร์ฟเวอร์เริ่มต้นของ Listen Together\n\nต้องการกลับไปใช้เซิร์ฟเวอร์เริ่มต้นและเข้าร่วมปาร์ตี้ %1$s หรือไม่</string>
+    <string name="listen_together_official_server_dialog_message">ปาร์ตี้นี้โฮสต์อยู่บนเซิร์ฟเวอร์ทางการของ BitChord\n\nต้องการกลับไปใช้เซิร์ฟเวอร์ทางการและเข้าร่วมปาร์ตี้ %1$s หรือไม่</string>
     <string name="listen_together_switch_failed_stayed_in_party">เข้าร่วมปาร์ตี้ไม่ได้: %1$s ยังอยู่ในปาร์ตี้ %2$s</string>
     <string name="listen_together_switch_failed">เข้าร่วมปาร์ตี้ไม่ได้: %1$s</string>
     <string name="listen_together_ping">%1$d ms</string>
@@ -822,55 +818,55 @@
     <string name="listen_together_status_all_offline">ทั้งเซิร์ฟเวอร์ที่กำหนดเองและเซิร์ฟเวอร์เริ่มต้นออฟไลน์อยู่</string>
     <string name="listen_together_top_bar_fallback">สำรอง · %1$s</string>
 
-    <string name="lyrics_offset">การปรับเวลาเนื้อเพลง</string>
+    <string name="lyrics_offset">Lyrics offset</string>
 
 
 
 
 
-    <string name="auto_quick_picks">เลือกด่วน</string>
+    <string name="auto_quick_picks">Quick picks</string>
 
-    <string name="auto_recents">ล่าสุด</string>
+    <string name="auto_recents">Recent</string>
 
-    <string name="auto_liked">เพลงที่ถูกใจ</string>
+    <string name="auto_liked">Liked songs</string>
 
-    <string name="auto_login_title">ลงชื่อเข้าใช้ YouTube บนโทรศัพท์ของคุณ</string>
+    <string name="auto_login_title">Sign in to YouTube on your phone</string>
 
-    <string name="auto_login_subtitle">เปิด Mylo บนโทรศัพท์ของคุณเพื่อลงชื่อเข้าใช้</string>
+    <string name="auto_login_subtitle">Open BitChord on your phone to sign in</string>
 
-    <string name="auto_empty_recents_title">ไม่มีเพลงล่าสุด</string>
+    <string name="auto_empty_recents_title">No recent songs</string>
 
-    <string name="auto_empty_recents_subtitle">เพลงที่คุณเล่นจะปรากฏที่นี่</string>
+    <string name="auto_empty_recents_subtitle">Songs you play will appear here</string>
 
-    <string name="auto_empty_quick_picks_title">ไม่มีคำแนะนำ</string>
+    <string name="auto_empty_quick_picks_title">No suggestions</string>
 
-    <string name="auto_empty_quick_picks_subtitle">ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="auto_empty_quick_picks_subtitle">Check your connection and try again</string>
 
-    <string name="auto_empty_playlists_title">ไม่มีเพลย์ลิสต์ที่ใช้งานได้</string>
+    <string name="auto_empty_playlists_title">No playlists available</string>
 
-    <string name="auto_empty_playlists_subtitle">ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="auto_empty_playlists_subtitle">Check your connection and try again</string>
 
-    <string name="auto_empty_liked_title">ไม่มีเพลงที่ถูกใจ</string>
+    <string name="auto_empty_liked_title">No liked songs</string>
 
-    <string name="auto_empty_liked_subtitle">แตะไอคอนหัวใจบนเพลงเพื่อบันทึกไว้ที่นี่</string>
+    <string name="auto_empty_liked_subtitle">Tap the heart on a song to save it here</string>
 
-    <string name="auto_empty_offline_title">ไม่มีเพลงออฟไลน์</string>
+    <string name="auto_empty_offline_title">No offline songs</string>
 
-    <string name="auto_empty_offline_subtitle">ดาวน์โหลดเพลงลงโทรศัพท์เพื่อฟังที่นี่</string>
+    <string name="auto_empty_offline_subtitle">Download songs on your phone to listen here</string>
 
-    <string name="auto_unavailable_title">ไม่สามารถใช้เนื้อหานี้ได้</string>
+    <string name="auto_unavailable_title">Content unavailable</string>
 
-    <string name="auto_unavailable_subtitle">เปิดโฟลเดอร์อีกครั้งแล้วลองใหม่</string>
+    <string name="auto_unavailable_subtitle">Reopen the folder and try again</string>
 
     <string name="subscribe">Subscribe</string>
 
     <string name="unsubscribe">Unsubscribe</string>
 
-    <string name="settings_search_hint">ค้นหาการตั้งค่า</string>
+    <string name="settings_search_hint">Search settings</string>
 
-    <string name="settings_search_empty">ไม่มีการตั้งค่าที่ตรงกับ “%1$s”</string>
+    <string name="settings_search_empty">No settings match “%1$s”</string>
 
-    <string name="source_unrecognised">Mylo could not tell what that link is</string>
+    <string name="source_unrecognised">BitChord could not tell what that link is</string>
 
     <string name="source_already_added">Already added as %1$s</string>
 
@@ -885,97 +881,97 @@
     <string name="dolby_atmos_unavailable">This device can\'t play Atmos, so these songs play in their usual version</string>
 
 
-    <string name="content_preferences">ค่ากำหนดเนื้อหา</string>
-    <string name="hide_recents">ซ่อนรายการล่าสุด</string>
-    <string name="hide_home_videos">ซ่อนวิดีโอจากหน้าหลัก</string>
-    <string name="hide_home_videos_subtitle">ส่วนที่มีแต่วิดีโอจะถูกซ่อนด้วย การค้นหา ศิลปิน และเพลย์ลิสต์ยังคงแสดงอยู่</string>
-    <string name="hide_top_picks">ซ่อนเพลงแนะนำสำหรับคุณ</string>
-    <string name="hide_home_moods">ซ่อนค้นหาอารมณ์ของคุณ</string>
-    <string name="square_video_thumbnails">ภาพขนาดย่อวิดีโอแบบสี่เหลี่ยมจัตุรัส</string>
-    <string name="square_video_thumbnails_subtitle">แสดงมิวสิกวิดีโอเป็นสี่เหลี่ยมจัตุรัสทุกที่ รวมถึงเครื่องเล่น</string>
-    <string name="prefer_music_only">เลือกเวอร์ชันที่มีเฉพาะเพลง</string>
-    <string name="prefer_music_only_subtitle">มิวสิกวิดีโอจะเล่นเป็นเวอร์ชันเสียง และเพลงถัดไปในคิวจะถูกแปลงล่วงหน้า เพื่อให้ AutoMix และเฟดข้ามทำงานได้</string>
+    <string name="content_preferences">Content Preferences</string>
+    <string name="hide_recents">Hide Recents</string>
+    <string name="hide_home_videos">Hide videos from Home</string>
+    <string name="hide_home_videos_subtitle">Shelves of only videos go too. Search, artists and playlists still show them</string>
+    <string name="hide_top_picks">Hide Top Picks for You</string>
+    <string name="hide_home_moods">Hide Find Your Mood</string>
+    <string name="square_video_thumbnails">Square video thumbnails</string>
+    <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
+    <string name="prefer_music_only">Prefer music-only version</string>
+    <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
     <string name="smart_version_alignment">จัดตำแหน่งเสียงอัจฉริยะ</string>
     <string name="smart_version_alignment_subtitle">วิเคราะห์รูปคลื่นเสียงเพื่อหาจุดเล่นที่ตรงกันพอดี</string>
 
-    <string name="equalizer_footer">ปรับแต่งเสียงภายใน Mylo ก่อนส่งไปยังระบบ</string>
+    <string name="equalizer_footer">Shapes the sound inside BitChord, before it reaches the system.</string>
 
-    <string name="equalizer_dynamic">ไดนามิก</string>
+    <string name="equalizer_dynamic">Dynamic</string>
 
-    <string name="equalizer_manual">กำหนดเอง</string>
+    <string name="equalizer_manual">Manual</string>
 
-    <string name="equalizer_tone">โทน</string>
+    <string name="equalizer_tone">Tone</string>
 
-    <string name="equalizer_tilt">ความลาดเอียง</string>
+    <string name="equalizer_tilt">Tilt</string>
 
-    <string name="equalizer_contour">คอนทัวร์</string>
+    <string name="equalizer_contour">Contour</string>
 
-    <string name="equalizer_broad">กว้าง</string>
+    <string name="equalizer_broad">Broad</string>
 
-    <string name="equalizer_focused">เฉพาะจุด</string>
+    <string name="equalizer_focused">Focused</string>
 
     <string name="equalizer_broad_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
 
     <string name="equalizer_focused_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Focused works on narrower stretches, so it changes less around what it moves.</string>
 
-    <string name="equalizer_preset">ค่าที่ตั้งไว้</string>
+    <string name="equalizer_preset">Preset</string>
 
-    <string name="equalizer_bands">แถบความถี่</string>
+    <string name="equalizer_bands">Bands</string>
 
-    <string name="equalizer_bands_footer">เมื่อขยับแถบความถี่ ค่าที่ตั้งไว้จะถูกยกเลิกและเส้นโค้งจะเป็นของคุณเอง</string>
+    <string name="equalizer_bands_footer">Moving a band leaves the preset behind and the curve becomes your own.</string>
 
-    <string name="equalizer_reset">รีเซ็ตแถบความถี่ทั้งหมด</string>
+    <string name="equalizer_reset">Reset all bands</string>
 
-    <string name="equalizer_balance">สมดุล</string>
+    <string name="equalizer_balance">Balance</string>
 
-    <string name="equalizer_balance_left">ซ้าย</string>
+    <string name="equalizer_balance_left">L</string>
 
-    <string name="equalizer_balance_right">ขวา</string>
+    <string name="equalizer_balance_right">R</string>
 
-    <string name="equalizer_balance_footer">เลื่อนเสียงไปทางหูข้างหนึ่งโดยลดเสียงอีกข้างลง</string>
+    <string name="equalizer_balance_footer">Shifts the sound towards one ear by quietening the other.</string>
     <string name="equalizer_bitstream_title">ไม่ได้ทำงานในขณะนี้</string>
     <string name="equalizer_bitstream_subtitle">แทร็กนี้ถูกส่งไปยังเอาต์พุตโดยไม่ถอดรหัส</string>
     <string name="equalizer_bitstream_footer">อีควอไลเซอร์ทำงานกับเสียงที่ถอดรหัสแล้ว แทร็กนี้ถูกส่งผ่านเป็นบิตสตรีมให้อุปกรณ์ของคุณถอดรหัสเอง จึงไม่มีตัวอย่างเสียงให้กรองที่นี่</string>
 
-    <string name="system_equalizer">ตัวปรับเสียงของระบบ</string>
+    <string name="system_equalizer">System equalizer</string>
 
-    <string name="system_equalizer_subtitle">แผงควบคุมของอุปกรณ์คุณเอง</string>
+    <string name="system_equalizer_subtitle">Your device\'s own panel</string>
 
-    <string name="system_equalizer_footer">ทำงานหลังของ Mylo บนเซสชันเสียงทั้งหมด หากใช้ทั้งสองอย่าง ทั้งสองจะถูกนำไปใช้</string>
+    <string name="system_equalizer_footer">Runs after BitChord\'s, on the whole audio session. Using both applies both.</string>
 
-    <string name="eq_preset_flat">ราบเรียบ</string>
+    <string name="eq_preset_flat">Flat</string>
 
-    <string name="eq_preset_acoustic">อะคูสติก</string>
+    <string name="eq_preset_acoustic">Acoustic</string>
 
-    <string name="eq_preset_bass_boost">เพิ่มเบส</string>
+    <string name="eq_preset_bass_boost">Bass boost</string>
 
-    <string name="eq_preset_bass_cut">ลดเบส</string>
+    <string name="eq_preset_bass_cut">Bass cut</string>
 
-    <string name="eq_preset_vocal">เสียงร้อง</string>
+    <string name="eq_preset_vocal">Vocal</string>
 
-    <string name="eq_preset_treble_boost">เพิ่มแหลม</string>
+    <string name="eq_preset_treble_boost">Treble boost</string>
 
-    <string name="eq_preset_treble_cut">ลดแหลม</string>
+    <string name="eq_preset_treble_cut">Treble cut</string>
 
-    <string name="eq_preset_loudness">ความดัง</string>
+    <string name="eq_preset_loudness">Loudness</string>
 
-    <string name="eq_preset_spoken_word">เสียงพูด</string>
+    <string name="eq_preset_spoken_word">Spoken word</string>
 
-    <string name="eq_preset_electronic">อิเล็กทรอนิกส์</string>
+    <string name="eq_preset_electronic">Electronic</string>
 
-    <string name="eq_preset_rock">ร็อก</string>
+    <string name="eq_preset_rock">Rock</string>
 
-    <string name="eq_preset_hip_hop">ฮิปฮอป</string>
+    <string name="eq_preset_hip_hop">Hip-hop</string>
 
-    <string name="eq_preset_jazz">แจ๊ซ</string>
+    <string name="eq_preset_jazz">Jazz</string>
 
-    <string name="eq_preset_classical">คลาสสิก</string>
+    <string name="eq_preset_classical">Classical</string>
 
-    <string name="eq_preset_small_speakers">ลำโพงขนาดเล็ก</string>
+    <string name="eq_preset_small_speakers">Small speakers</string>
 
-    <string name="eq_preset_late_night">ดึกดื่น</string>
+    <string name="eq_preset_late_night">Late night</string>
 
-    <string name="eq_preset_custom">กำหนดเอง</string>
+    <string name="eq_preset_custom">Custom</string>
 
     <string name="player_theme">ธีมเครื่องเล่น</string>
     <string name="player_theme_default">ค่าเริ่มต้น</string>
@@ -988,85 +984,85 @@
 
     <string name="add_addon">Add an addon</string>
 
-    <string name="add_addon_detail">Point Mylo at an addon server you host or were given a link to</string>
+    <string name="add_addon_detail">Point BitChord at an addon server you host or were given a link to</string>
 
-    <string name="translation_language">ภาษาสำหรับการแปล</string>
+    <string name="translation_language">Translation language</string>
 
-    <string name="translation_language_description">ภาษาที่ปุ่มแปลจะแปลเนื้อเพลงเป็น</string>
+    <string name="translation_language_description">The language the translate button turns lyrics into.</string>
 
-    <string name="translation_language_app_default">ภาษาของแอป</string>
+    <string name="translation_language_app_default">App language</string>
 
-    <string name="translation_language_subtitle">ทำตามภาษาของแอป</string>
+    <string name="translation_language_subtitle">Follows the app language</string>
 
-    <string name="search_languages">ค้นหาภาษา</string>
+    <string name="search_languages">Search languages</string>
 
-    <string name="no_languages_match">ไม่มีภาษาที่ตรงกัน</string>
+    <string name="no_languages_match">No languages match</string>
 
 
 
-    <string name="audio_pipeline">ไปป์ไลน์เสียง</string>
-    <string name="cast_dialog_title">แคสต์</string>
-    <string name="cast_dialog_subtitle">เล่นบน Chromecast หรือลำโพง Google Cast</string>
-    <string name="cast_searching">กำลังค้นหาอุปกรณ์…</string>
-    <string name="cast_searching_hint">โทรศัพท์และตัวรับสัญญาณต้องอยู่ในเครือข่าย Wi-Fi เดียวกัน</string>
-    <string name="cast_device_connecting">กำลังเชื่อมต่อ…</string>
-    <string name="cast_device_connected">กำลังแคสต์</string>
-    <string name="cast_stop">หยุดแคสต์</string>
-    <string name="cast_track_unsupported">ไม่สามารถแคสต์เพลงนี้ได้</string>
-    <string name="cast_connect_failed">ไม่สามารถเชื่อมต่อกับตัวรับสัญญาณได้</string>
+    <string name="audio_pipeline">Audio Pipeline</string>
+    <string name="cast_dialog_title">Cast</string>
+    <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
+    <string name="cast_searching">Looking for devices…</string>
+    <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
+    <string name="cast_device_connecting">Connecting…</string>
+    <string name="cast_device_connected">Casting</string>
+    <string name="cast_stop">Stop casting</string>
+    <string name="cast_track_unsupported">This track can\'t be cast</string>
+    <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
     <string name="audio_pipeline_subtitle">เส้นทางสัญญาณแบบเรียลไทม์ จากตัวถอดรหัสถึงเอาต์พุต</string>
 
-    <string name="pipeline_track_info">ข้อมูลเพลง</string>
+    <string name="pipeline_track_info">Track Info</string>
 
-    <string name="pipeline_decoder">ตัวถอดรหัส</string>
+    <string name="pipeline_decoder">Decoder</string>
 
-    <string name="pipeline_resampler">ตัวปรับอัตราตัวอย่าง</string>
+    <string name="pipeline_resampler">Resampler</string>
 
     <string name="pipeline_dsp">DSP</string>
 
-    <string name="pipeline_output_device">อุปกรณ์เอาต์พุต</string>
+    <string name="pipeline_output_device">Output Device</string>
 
-    <string name="pipeline_source">แหล่งที่มา</string>
+    <string name="pipeline_source">Source</string>
 
-    <string name="pipeline_format">รูปแบบ</string>
+    <string name="pipeline_format">Format</string>
 
-    <string name="pipeline_bit_depth">ความลึกบิต</string>
+    <string name="pipeline_bit_depth">Bit Depth</string>
 
-    <string name="pipeline_sample_rate">อัตราตัวอย่าง</string>
+    <string name="pipeline_sample_rate">Sample Rate</string>
 
-    <string name="pipeline_bitrate">บิตเรต</string>
+    <string name="pipeline_bitrate">Bitrate</string>
 
-    <string name="pipeline_channels">ช่องสัญญาณ</string>
+    <string name="pipeline_channels">Channels</string>
 
-    <string name="pipeline_decoder_name">ชื่อตัวถอดรหัส</string>
+    <string name="pipeline_decoder_name">Decoder Name</string>
 
-    <string name="pipeline_io_rate">อัตรา I/O</string>
+    <string name="pipeline_io_rate">I/O Rate</string>
 
-    <string name="pipeline_type">ประเภท</string>
+    <string name="pipeline_type">Type</string>
 
-    <string name="pipeline_cutoff">ความถี่ตัด</string>
+    <string name="pipeline_cutoff">Cutoff</string>
 
-    <string name="pipeline_quality">คุณภาพ</string>
+    <string name="pipeline_quality">Quality</string>
 
-    <string name="pipeline_pcm_format">รูปแบบ PCM</string>
+    <string name="pipeline_pcm_format">PCM Format</string>
 
-    <string name="pipeline_eq_preset">ค่าที่ตั้งไว้ของ EQ</string>
+    <string name="pipeline_eq_preset">EQ Preset</string>
 
-    <string name="pipeline_stereo_expand">การขยายสเตอริโอ</string>
+    <string name="pipeline_stereo_expand">Stereo Expand</string>
 
-    <string name="pipeline_buffers">บัฟเฟอร์</string>
+    <string name="pipeline_buffers">Buffers</string>
 
-    <string name="pipeline_output_api">API เอาต์พุต</string>
+    <string name="pipeline_output_api">Output API</string>
 
-    <string name="pipeline_device_name">ชื่ออุปกรณ์</string>
+    <string name="pipeline_device_name">Device Name</string>
 
 
 
-    <string name="shared_link">ลิงก์ที่แชร์</string>
+    <string name="shared_link">Shared link</string>
 
-    <string name="song_will_play_next">เพลงจะเล่นถัดไป</string>
+    <string name="song_will_play_next">Song will play next</string>
 
-    <string name="song_added_to_queue">เพิ่มเพลงลงในคิวแล้ว</string>
+    <string name="song_added_to_queue">Song added to queue</string>
     <string name="song_added_to_playlist">เพิ่มลงในเพลย์ลิสต์แล้ว</string>
     <string name="song_already_in_playlist">อยู่ในเพลย์ลิสต์แล้ว</string>
     <plurals name="add_to_playlists_count">
@@ -1077,20 +1073,14 @@
     </plurals>
     <string name="party_queue_full">คิวเต็มแล้ว (ปาร์ตี้มีได้สูงสุด %d เพลง)</string>
 
-    <string name="paxsenix_api_key">คีย์ API ของ PaxSenix</string>
-
-    <string name="paxsenix_api_key_configured">คีย์ API ของ PaxSenix — ตั้งค่าแล้ว</string>
-
-    <string name="paxsenix_api_key_missing">คีย์ API ของ PaxSenix — ไม่บังคับ ยังไม่ได้ตั้งค่า</string>
-
-    <string name="addon_url_description">Paste the addon’s URL — either its root or its manifest.json. Mylo reads what it can search and stream, then asks it for tracks over plain HTTP.</string>
+    <string name="addon_url_description">Paste the addon’s URL — either its root or its manifest.json. BitChord reads what it can search and stream, then asks it for tracks over plain HTTP.</string>
 
     <string name="sort_date_added_oldest">Date added (oldest first)</string>
 
     <string name="sort_date_added_toggle">Date added</string>
 
     <string name="sort_default">Default order</string>
-    <string name="sort_track_number">หมายเลขเพลง</string>
+    <string name="sort_track_number">Track number</string>
 
     <string name="sort_library">Sort</string>
 
@@ -1210,7 +1200,7 @@
     <string name="shelf_focus">Focus</string>
 
 
-    <string name="shelf_relax">ผ่อนคลาย</string>
+    <string name="shelf_relax">Relax</string>
 
 
     <string name="shelf_sleep">Sleep</string>
@@ -1219,7 +1209,7 @@
     <string name="shelf_party">Party</string>
 
 
-    <string name="shelf_romance">โรแมนติก</string>
+    <string name="shelf_romance">Romance</string>
 
 
     <string name="shelf_sad">Sad</string>
@@ -1247,7 +1237,7 @@
     <string name="shelf_shorts">Shorts</string>
 
 
-    <string name="shelf_single">ซิงเกิล</string>
+    <string name="shelf_single">Single</string>
 
 
     <string name="shelf_chart">Chart</string>
@@ -1353,7 +1343,7 @@
     <string name="replay_period_monthly">รายเดือน</string>
     <string name="replay_period_yearly">รายปี</string>
     <string name="replay_period_lifetime">ตลอดกาล</string>
-    <string name="onboarding_title">เพลงนับล้าน สตรีมบน Mylo</string>
+    <string name="onboarding_title">เพลงนับล้าน สตรีมบน BitChord</string>
     <string name="onboarding_name_prompt">ให้เราเรียกคุณว่าอะไรดี</string>
     <string name="onboarding_name_hint">ชื่อของคุณ</string>
     <string name="onboarding_name_footer">เพื่อน ๆ จะเห็นชื่อนี้เมื่อคุณฟังด้วยกัน คุณเปลี่ยนได้ภายหลังในการตั้งค่า</string>
@@ -1363,7 +1353,7 @@
     <string name="onboarding_sign_in_google">ลงชื่อเข้าใช้ด้วย Google</string>
     <string name="onboarding_skip_sign_in">ข้ามการลงชื่อเข้าใช้</string>
     <string name="onboarding_back">กลับ</string>
-    <string name="wear_os_section">Mylo สำหรับ Wear OS</string>
+    <string name="wear_os_section">BitChord สำหรับ Wear OS</string>
     <string name="wear_os_page_title">Wear OS</string>
     <string name="wear_os_your_watches">นาฬิกาของคุณ</string>
     <string name="wear_os_value_none">ไม่มีนาฬิกา</string>
@@ -1373,7 +1363,7 @@
     <string name="wear_os_no_watch">ไม่มีนาฬิกาที่เชื่อมต่อ</string>
     <string name="wear_os_no_watch_subtitle">ให้จับคู่นาฬิกา Wear OS กับโทรศัพท์เครื่องนี้ในแอปคู่หูของนาฬิกาก่อน</string>
     <string name="wear_os_checking">กำลังตรวจสอบ…</string>
-    <string name="wear_os_not_installed">Mylo ยังไม่ได้ติดตั้งบนนาฬิกาเครื่องนี้</string>
+    <string name="wear_os_not_installed">BitChord ยังไม่ได้ติดตั้งบนนาฬิกาเครื่องนี้</string>
     <string name="wear_os_up_to_date">เป็นเวอร์ชันล่าสุด · %1$s</string>
     <string name="wear_os_update_available">มีอัปเดต</string>
     <string name="wear_os_unknown">ติดตั้งแล้ว · ตรวจสอบเวอร์ชันไม่ได้</string>
@@ -1390,7 +1380,7 @@
     <string name="wear_os_searching">กำลังค้นหานาฬิกาของคุณบน Wi-Fi…</string>
     <string name="wear_os_found">พบนาฬิกาของคุณแล้ว</string>
     <string name="wear_os_pairing">กำลังจับคู่…</string>
-    <string name="wear_os_installing">กำลังติดตั้ง Mylo บนนาฬิกาของคุณ…</string>
+    <string name="wear_os_installing">กำลังติดตั้ง BitChord บนนาฬิกาของคุณ…</string>
     <string name="wear_os_installed">ติดตั้งแล้ว คุณปิดการแก้ไขข้อบกพร่องผ่านเครือข่ายไร้สายได้แล้ว</string>
     <string name="wear_os_failed">ไม่สำเร็จ (%1$s) ตรวจสอบรหัสแล้วลองอีกครั้ง</string>
     <string name="wear_os_unsupported">การติดตั้งบนนาฬิกาต้องใช้ Android 11 ขึ้นไปบนโทรศัพท์เครื่องนี้</string>
@@ -1406,9 +1396,9 @@
     <string name="song_info_unavailable">ไม่มีข้อมูล</string>
     <string name="song_info_error">ไม่สามารถโหลดข้อมูลบางส่วนได้</string>
     <string name="song_info_retry">ลองอีกครั้ง</string>
-    <string name="no_audio_version">ไม่พบเวอร์ชันเสียงสำหรับวิดีโอนี้</string>
-    <string name="no_video_version">ไม่พบเวอร์ชันวิดีโอสำหรับเพลงนี้</string>
-    <string name="version_switch_in_party">ทุกคนใน ฟังด้วยกัน จะได้ยินเวอร์ชันเดียวกัน</string>
+    <string name="no_audio_version">No audio version found for this video</string>
+    <string name="no_video_version">No video version found for this song</string>
+    <string name="version_switch_in_party">Everyone in Listen Together hears the same version</string>
     <string name="opened_file">ไฟล์ที่เปิด</string>
     <string name="folders">โฟลเดอร์</string>
     <string name="folder">โฟลเดอร์</string>
@@ -1439,8 +1429,8 @@
     <string name="font_footer">แบบเดิมจะนำตัวอักษรที่หนาและชิดกว่าซึ่งแอปเคยใช้ก่อนปรับให้เข้ากับ Apple Music กลับมา</string>
     <string name="bit_perfect_output">เอาต์พุต Bit-perfect</string>
     <string name="bit_perfect_bypassed_footer">เอาต์พุต Bit-perfect พร้อมแล้ว การตั้งค่าที่จางจึงถูกข้ามและจะไม่ขอเวอร์ชัน Dolby Atmos การตั้งค่าเหล่านี้จะกลับมาทำงานเมื่อถอด DAC หรือปิดโหมดนี้</string>
-    <string name="bit_perfect_sheet_warning">ส่งแทร็กไปยัง DAC โดยไม่เปลี่ยนแปลง อีควอไลเซอร์ การปรับระดับความดัง ครอสเฟด Automix ความเร็วในการเล่น และระดับเสียงของ Mylo จะถูกข้าม</string>
-    <string name="bit_perfect_mode_off_subtitle">เสียงจะผ่านมิกเซอร์ของ Android และเอฟเฟกต์ของ Mylo</string>
+    <string name="bit_perfect_sheet_warning">ส่งแทร็กไปยัง DAC โดยไม่เปลี่ยนแปลง อีควอไลเซอร์ การปรับระดับความดัง ครอสเฟด Automix ความเร็วในการเล่น และระดับเสียงของ BitChord จะถูกข้าม</string>
+    <string name="bit_perfect_mode_off_subtitle">เสียงจะผ่านมิกเซอร์ของ Android และเอฟเฟกต์ของ BitChord</string>
     <string name="bit_perfect_mode_usb_android">USB DAC</string>
     <string name="bit_perfect_mode_usb_android_subtitle">Android 14 เปิด DAC ที่อัตราและความลึกบิตของแต่ละแทร็ก โดยไม่มิกซ์หรือรีแซมเปิล</string>
     <string name="bit_perfect_requires_android_14">ต้องใช้ Android 14 ขึ้นไป</string>
@@ -1448,13 +1438,13 @@
     <string name="bit_perfect_mode_dap_exclusive_subtitle">สำหรับเครื่องเล่นเพลงที่มี DAC ของตัวเอง เปิดเอาต์พุตหูฟังหรือไลน์แบบเอกสิทธิ์ที่อัตราของแต่ละแทร็ก บางอุปกรณ์อาจไม่อนุญาตโหมดเอกสิทธิ์</string>
     <string name="bit_perfect_requires_android_8_1">ต้องใช้ Android 8.1 ขึ้นไป</string>
     <string name="bit_perfect_mode_usb_direct">USB DAC (ไดรเวอร์โดยตรง)</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">Mylo ควบคุม DAC เองบน Android ทุกเวอร์ชัน และตั้งระดับเสียงที่ DAC ต้องขอสิทธิ์ USB เสียงอาจดังกว่าเอาต์พุตปกติมาก</string>
+    <string name="bit_perfect_mode_usb_direct_subtitle">BitChord ควบคุม DAC เองบน Android ทุกเวอร์ชัน และตั้งระดับเสียงที่ DAC ต้องขอสิทธิ์ USB เสียงอาจดังกว่าเอาต์พุตปกติมาก</string>
     <string name="dac_volume">ระดับเสียงของ DAC</string>
     <string name="dac_volume_subtitle">ตั้งที่ตัว DAC เอง เพลงจะไม่ถูกปรับสเกล</string>
     <string name="usb_allow_fixed_volume">อนุญาต DAC ที่ไม่มีการควบคุมระดับเสียง</string>
     <string name="usb_allow_fixed_volume_subtitle">มิฉะนั้น DAC ดังกล่าวจะเล่นผ่านเอาต์พุตปกติ</string>
     <string name="usb_allow_fixed_volume_confirm_title">เล่นที่ระดับเต็มสเกลไหม</string>
-    <string name="usb_allow_fixed_volume_confirm_message">Mylo ตั้งระดับเสียงของ DAC ประเภทนี้ไม่ได้ จึงเล่นที่ระดับเต็มสเกล และมีเพียงปุ่มหมุนของ DAC เอง (หากมี) ที่ควบคุมความดังได้ เสียงอาจดังจนเป็นอันตรายกับหูฟังที่มีความไวสูง</string>
+    <string name="usb_allow_fixed_volume_confirm_message">BitChord ตั้งระดับเสียงของ DAC ประเภทนี้ไม่ได้ จึงเล่นที่ระดับเต็มสเกล และมีเพียงปุ่มหมุนของ DAC เอง (หากมี) ที่ควบคุมความดังได้ เสียงอาจดังจนเป็นอันตรายกับหูฟังที่มีความไวสูง</string>
     <string name="convert_for_limited_dac">แปลงสำหรับ DAC สเปกต่ำ</string>
     <string name="convert_for_limited_dac_subtitle">แปลงแทร็กที่เกินขีดจำกัดของ DAC เป็นฟอร์แมตสูงสุดของ DAC แทร็กอาจเริ่มเล่นช้าลงและจะไม่เป็น Bit-perfect เมื่อเทียบกับต้นฉบับ</string>
     <string name="bit_perfect_confirm_title">เปิดเอาต์พุต Bit-perfect ไหม</string>
@@ -1464,20 +1454,6 @@
     <string name="bit_perfect_status_inexact">%1$s · ไม่ตรงทุกบิต: แหล่งนี้ไม่ใช่ PCM แบบไม่สูญเสียคุณภาพ</string>
     <string name="bit_perfect_status_waiting">กำลังรอแทร็กแบบไม่สูญเสียคุณภาพบนเอาต์พุตที่รองรับ</string>
     <string name="bit_perfect_status_unavailable">ไม่พร้อมใช้งานสำหรับแทร็กนี้ (%1$s)</string>
-    <string name="scrobble_building_mix">กำลังสร้างมิกซ์ของคุณ</string>
-    <string name="scrobble_dismiss">ปิด</string>
-    <string name="scrobble_no_tracks_found">ไม่พบเพลง</string>
-    <string name="scrobble_mixes_subtitle">มิกซ์ที่สร้างและบันทึกไว้</string>
-    <string name="scrobble_open_generator">เปิดเครื่องสร้าง</string>
-    <string name="scrobble_generate_similar">สร้างเพลงที่คล้ายกัน</string>
-    <string name="scrobble_move_up">เลื่อนขึ้น</string>
-    <string name="scrobble_move_down">เลื่อนลง</string>
-    <string name="scrobble_locate">ค้นหาตำแหน่ง</string>
-    <string name="scrobble_change_cover">เปลี่ยนปก</string>
-    <string name="scrobble_reset_cover">รีเซ็ตปก</string>
-    <string name="scrobble_export_playlist">ส่งออกเพลย์ลิสต์</string>
-    <string name="scrobble_remove_from_playlist">นำออกจากเพลย์ลิสต์</string>
-    <string name="scrobble_open_settings">เปิดการตั้งค่า</string>
     <string name="find_a_playlist">ค้นหาเพลย์ลิสต์</string>
     <string name="no_playlists_match">ไม่มีเพลย์ลิสต์ที่ตรงกับ “%1$s”</string>
     <string name="hide_lyrics_preview">ซ่อนเนื้อเพลง</string>
@@ -1561,73 +1537,85 @@
     <string name="drive_backup_row_subtitle">สำรองและซิงค์ Replay ในทุกอุปกรณ์ของคุณ</string>
     <string name="drive_over_cellular">ซิงค์ผ่านอินเทอร์เน็ตมือถือ</string>
     <string name="drive_over_cellular_subtitle">เมื่อปิด การซิงค์อัตโนมัติจะรอ Wi-Fi</string>
-
-    <!-- Not translated yet: English until a translator adds these. -->
     <string name="automix_art_transition">การเปลี่ยนภาพปก</string>
-    <string name="automix_art_transition_subtitle">เปลี่ยนภาพปกระหว่างเพลงอย่างนุ่มนวลในระหว่าง AutoMix</string>
+    <string name="automix_art_transition_subtitle">ผสานภาพปกระหว่างเพลงอย่างนุ่มนวลระหว่าง AutoMix</string>
     <string name="automix_mini_art_transition">การเปลี่ยนภาพปกในมินิเพลเยอร์</string>
     <string name="automix_mini_art_transition_subtitle">แสดงการเปลี่ยนภาพปกในมินิเพลเยอร์ระหว่าง AutoMix</string>
-    <string name="show_best_part">ปุ่ม “ช่วงที่ดีที่สุด”</string>
-    <string name="show_best_part_subtitle">ปุ่มบนภาพปกที่ข้ามไปยังช่วงของเพลงที่คนฟังซ้ำมากที่สุด</string>
+    <string name="show_best_part">ปุ่มท่อนที่ดีที่สุด</string>
+    <string name="show_best_part_subtitle">ปุ่มบนภาพปกที่ข้ามไปยังท่อนของเพลงที่คนเปิดซ้ำมากที่สุด</string>
     <string name="replay_year_open">เปิด Replay %1$s ของคุณ</string>
     <string name="replay_year_building">กำลังสร้างปีของคุณ…</string>
     <string name="replay_year_opener_start">ปี</string>
-    <string name="replay_year_opener_end">ของคุณใน Mylo</string>
-    <string name="replay_year_opener_detail">มาย้อนดูสิ่งที่คุณเล่นกันเถอะ</string>
+    <string name="replay_year_opener_end">ของคุณใน BitChord</string>
+    <string name="replay_year_opener_detail">มาย้อนดูสิ่งที่คุณฟังกัน</string>
     <string name="replay_year_minutes_start">ปีนี้คุณฟังเพลงไปทั้งหมด</string>
     <plurals name="replay_year_minutes_word">
-        <item quantity="one">minute</item>
-        <item quantity="other">minutes</item>
+        <item quantity="other">นาที</item>
     </plurals>
-    <string name="replay_year_minutes_days_start">นั่นคือ</string>
+    <string name="replay_year_minutes_days_start">เท่ากับ</string>
     <string name="replay_year_minutes_days_value">%1$s วัน</string>
     <string name="replay_year_minutes_hours_value">%1$s ชั่วโมง</string>
-    <string name="replay_year_minutes_days_end">ของดนตรี</string>
-    <string name="replay_year_busiest_start">วันที่คุณฟังเพลงมากที่สุดคือ</string>
+    <string name="replay_year_minutes_days_end">ของเสียงเพลง</string>
+    <string name="replay_year_busiest_start">วันที่คุณฟังมากที่สุดคือ</string>
     <string name="replay_year_busiest_minutes">ฟังเพลง %1$s นาทีในวันเดียว</string>
-    <string name="replay_year_busiest_song">ส่วนใหญ่เป็น %1$s</string>
-    <string name="replay_year_clock_start">คุณคึกคักที่สุดราวๆ</string>
-    <string name="replay_year_night_owl">นกฮูกกลางคืน</string>
+    <string name="replay_year_busiest_song">ส่วนใหญ่คือ %1$s</string>
+    <string name="replay_year_clock_start">คุณกระตือรือร้นที่สุดราว</string>
+    <string name="replay_year_night_owl">นกฮูกยามดึก</string>
     <string name="replay_year_night_owl_detail">การฟังส่วนใหญ่ของคุณเกิดขึ้นหลัง 22:00 น.</string>
     <string name="replay_year_early_bird">คนตื่นเช้า</string>
     <string name="replay_year_early_bird_detail">วันของคุณเริ่มต้นด้วยเพลงก่อน 10:00 น.</string>
-    <string name="replay_year_golden_hour">ชั่วโมงทอง</string>
-    <string name="replay_year_golden_hour_detail">เพลงมักจะปรากฏในช่วงเย็น</string>
-    <string name="replay_year_daytime">นักท่องเที่ยวกลางวัน</string>
-    <string name="replay_year_daytime_detail">คุณเปิดเพลงฟังตลอดทั้งวัน</string>
+    <string name="replay_year_golden_hour">ช่วงเวลาทอง</string>
+    <string name="replay_year_golden_hour_detail">ช่วงเย็นคือเวลาของเสียงเพลง</string>
+    <string name="replay_year_daytime">นักฝันยามกลางวัน</string>
+    <string name="replay_year_daytime_detail">คุณเปิดเพลงไว้ตลอดทั้งวัน</string>
     <string name="replay_year_all_day">ตลอด 24 ชั่วโมง</string>
-    <string name="replay_year_all_day_detail">ไม่ว่าจะเช้า เที่ยง หรือกลางคืน มีเพลงเปิดอยู่เสมอ</string>
+    <string name="replay_year_all_day_detail">ไม่ว่าเช้า กลางวัน หรือกลางคืน ก็มีเพลงเล่นอยู่เสมอ</string>
     <string name="replay_year_genres_start">เสียงของคุณในปีนี้</string>
-    <string name="replay_year_artist_start">ศิลปินที่คุณฟังมากที่สุดในปีนี้คือ…</string>
+    <string name="replay_year_artist_start">ศิลปินอันดับหนึ่งของคุณในปีนี้คือ…</string>
     <string name="replay_year_minutes_together">อยู่ด้วยกัน %1$s นาที</string>
-    <string name="replay_year_top_artists">ศิลปินที่คุณฟังมากที่สุด</string>
-    <string name="replay_year_song_start">และเพลงแห่งปีของคุณคือ…</string>
+    <string name="replay_year_top_artists">ศิลปินยอดนิยมของคุณ</string>
+    <string name="replay_year_song_start">และเพลงแห่งปีของคุณ…</string>
     <plurals name="replay_year_played_times">
-        <item quantity="one">Played %1$s time</item>
-        <item quantity="other">Played %1$s times</item>
+        <item quantity="other">เล่น %1$s ครั้ง</item>
     </plurals>
     <string name="replay_year_top_songs">เพลงยอดนิยมอื่นๆ ของคุณ</string>
-    <string name="replay_year_albums">อัลบั้มที่คุณใช้ชีวิตอยู่ด้วย</string>
+    <string name="replay_year_albums">อัลบั้มที่คุณฟังวนอยู่</string>
     <string name="replay_year_months">ปีของคุณ เดือนต่อเดือน</string>
     <string name="replay_year_discovery_start">ปีนี้คุณได้สำรวจ</string>
     <plurals name="replay_year_songs_word">
-        <item quantity="one">song</item>
-        <item quantity="other">songs</item>
+        <item quantity="other">เพลง</item>
     </plurals>
     <plurals name="replay_year_artists_word">
-        <item quantity="one">artist</item>
-        <item quantity="other">artists</item>
+        <item quantity="other">ศิลปิน</item>
     </plurals>
     <plurals name="replay_year_albums_word">
-        <item quantity="one">album</item>
-        <item quantity="other">albums</item>
+        <item quantity="other">อัลบั้ม</item>
     </plurals>
     <string name="replay_year_summary_title">%1$s ของคุณ</string>
     <string name="replay_year_summary_artists">ศิลปินยอดนิยม</string>
     <string name="replay_year_summary_songs">เพลงยอดนิยม</string>
-    <string name="replay_year_summary_minutes">นาทีที่ฟัง</string>
-    <string name="replay_year_mute">ปิดเสียงเรื่องราว</string>
-    <string name="replay_year_unmute">เปิดเสียงเรื่องราว</string>
+    <string name="replay_year_summary_minutes">จำนวนนาทีที่ฟัง</string>
+    <string name="replay_year_mute">ปิดเสียงสตอรี่</string>
+    <string name="replay_year_unmute">เปิดเสียงสตอรี่</string>
+<string name="scrobble_tab_stats">สถิติ</string>
+    <string name="scrobble_title_stats">สถิติ</string>
+    <string name="scrobble_tab_generate">สร้าง</string>
+    <string name="scrobble_tab_playlists">เพลย์ลิสต์</string>
+    <string name="start_mix_with_song">เริ่มมิกซ์จากเพลงนี้</string>
+    <string name="scrobble_building_mix">กำลังสร้างมิกซ์ของคุณ</string>
+    <string name="scrobble_dismiss">ปิด</string>
+    <string name="scrobble_no_tracks_found">ไม่พบเพลง</string>
+    <string name="scrobble_mixes_subtitle">มิกซ์ที่สร้างและบันทึกไว้</string>
+    <string name="scrobble_open_generator">เปิดเครื่องสร้าง</string>
+    <string name="scrobble_generate_similar">สร้างเพลงที่คล้ายกัน</string>
+    <string name="scrobble_move_up">เลื่อนขึ้น</string>
+    <string name="scrobble_move_down">เลื่อนลง</string>
+    <string name="scrobble_locate">ค้นหาตำแหน่ง</string>
+    <string name="scrobble_change_cover">เปลี่ยนปก</string>
+    <string name="scrobble_reset_cover">รีเซ็ตปก</string>
+    <string name="scrobble_export_playlist">ส่งออกเพลย์ลิสต์</string>
+    <string name="scrobble_remove_from_playlist">นำออกจากเพลย์ลิสต์</string>
+    <string name="scrobble_open_settings">เปิดการตั้งค่า</string>
     <string name="scrobble_tracks_count">%1$d เพลง</string>
     <string name="scrobble_playlists_tracks_summary">%1$d เพลย์ลิสต์ · %2$d เพลง</string>
     <string name="scrobble_remove_device_message">%1$s จะถูกลบออกจากอุปกรณ์นี้ ประวัติการฟังจะไม่ได้รับผลกระทบ</string>
@@ -1637,4 +1625,4 @@
     <string name="scrobble_save_track_failed">บันทึกเพลงไม่สำเร็จ ลองอีกครั้ง</string>
     <string name="scrobble_choose_format">เลือกรูปแบบสำหรับ %1$s</string>
     <string name="scrobble_pinned">ปักหมุดแล้ว</string>
-</resources>
+    </resources>

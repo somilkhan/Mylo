@@ -62,4 +62,13 @@ class ScrobbleTimingTest {
     fun shortTrackNeverCounts() {
         assertEquals(false, ScrobbleTiming.isListenCountable(30_000L, 30))
     }
+
+    @Test
+    fun finishedListenRequiresTheCountabilityThresholdBeforeQueueing() {
+        assertFalse(ScrobbleTiming.isFinishedListenCountable(0L, 89_999L, 180_000L))
+        assertTrue(ScrobbleTiming.isFinishedListenCountable(0L, 90_000L, 180_000L))
+        assertFalse(ScrobbleTiming.isFinishedListenCountable(0L, 179_999L, null))
+        assertTrue(ScrobbleTiming.isFinishedListenCountable(0L, 180_000L, null))
+        assertFalse(ScrobbleTiming.isFinishedListenCountable(90_000L, 89_999L, 180_000L))
+    }
 }

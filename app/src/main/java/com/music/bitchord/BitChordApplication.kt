@@ -37,6 +37,7 @@ import com.music.bitchord.data.innertube.AndroidStreamHooks
 import com.music.bitchord.data.listentogether.ListenTogether
 import com.music.bitchord.data.scrobbling.LastFM
 import com.music.bitchord.data.scrobbling.LastFmScrobbleQueue
+import com.music.bitchord.data.scrobbling.ScrobbleRetry
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.SearchHistory
 import com.music.bitchord.data.sources.SourceRegistry
@@ -151,11 +152,16 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
             CoroutineScope(Dispatchers.IO).launch { Innertube.ensureSessionScope() }
         }
         AppSettings.init(this, authStore)
-        // Last.fm scrobbles are queued here; without this call every scrobble is silently dropped.
+        // Keep both durable queues ready: legacy Last.fm submissions still use
+        // LastFmScrobbleQueue while the retry outbox handles new provider paths.
         LastFmScrobbleQueue.init(this)
+        ScrobbleRetry.install(this)
         // After AppSettings: fetches Automix's models as soon as Automix is on,
         // rather than waiting for the first song it would mix.
         com.music.bitchord.playback.smart.AutomixModels.install(this)
+        // Restores the addon token, so the first search after a process restart
+        // doesn't have to attest the device again.
+        com.music.bitchord.data.sources.addon.AddonAuth.init(this)
         // Before anything resolves a track: an addon with `checkValidLossless`
         // is gated on this, and the gate reads "no" until it has looked.
         com.music.bitchord.playback.audio.LosslessOutput.init(this)
@@ -172,14 +178,11 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
         // by [Song.toMediaItem], so it has to be open before the restart
         // snapshot below is turned back into queue items.
         OriginalVersion.init(this)
-        // What's already saved to Downloads, so the song menu can say so
-        // without a media-store query per row.
-        Downloads.init(this)
-        // After both of the things a check reads: the setting and the record.
-        PlaylistSync.init(this)
-        // Before anything could run a scheduled backup: its worker reads the
-        // account and the schedule this loads.
-        com.music.bitchord.data.backup.DriveBackup.init(this)
+        // Decode the potentially large download record away from the startup
+        // thread; join before consumers or orphan reclamation use it.
+        val recordInit = thread(name = "startup-records") {
+            Downloads.init(this)
+        }
         // The device's own listening record. Opened here rather than in
         // PlaybackService because the Replay page reads it from the UI side and
         // both live in this process — one owner, one directory.
@@ -210,11 +213,35 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
                 loader.diskCache?.clear()
             }
         }
+        recordInit.join()
+        // Deliberately still on the main thread: init registers a lifecycle
+        // observer, and Android refuses addObserver off it. The join above is
+        // what lets it read a record that is already loaded rather than racing
+        // the decode.
+        PlaylistSync.init(this)
+        // Before anything could run a scheduled backup: its worker reads the
+        // account and the schedule this loads.
+        com.music.bitchord.data.backup.DriveBackup.init(this)
         // Initialize LastFM with saved settings if available
         initLastfm()
         // The public "apps open right now" count; see Presence.
         com.music.bitchord.data.presence.AndroidPresence.install(this)
         backgroundInit.join()
+        // Offline packages no record points at are reclaimed away from the
+        // startup path: a save interrupted by process death, or a re-download
+        // whose directory moved, leaves the whole package — segments, lyrics
+        // and cover — with nothing that will ever read it. Deliberately after
+        // [Downloads.init] (the record is the reference) and off the joined
+        // thread, because deleting files is not something the first frame should
+        // wait for, and the age guard means nothing in flight can match.
+        CoroutineScope(Dispatchers.IO).launch {
+            Downloads.reclaimOrphanedPackages(this@BitChordApplication)
+            Downloads.reclaimOrphanedArtwork(this@BitChordApplication)
+        }
+        // Listens queued before the app was killed go out now rather than
+        // waiting for the next play to trigger a flush. Off the joined thread:
+        // a service that is slow to answer must not delay the first frame.
+        ScrobbleRetry.flushAsync()
     }
 
     /**

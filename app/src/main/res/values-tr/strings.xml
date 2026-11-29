@@ -1,5 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Mylo</string>
+    <string name="app_name">BitChord</string>
     <string name="playback_channel_name">Şu an çalıyor</string>
     <string name="download_channel_name">İndirmeler</string>
     <string name="download_channel_description">Müzik klasörüne kaydedilen şarkılar</string>
@@ -33,10 +34,6 @@
     <string name="audio_files_on_device">Cihazdaki ses dosyaları</string>
     <string name="on_device">Cihazda</string>
     <string name="playlists">Çalma listeleri</string>
-    <string name="scrobble_tab_stats">İstatistikler</string>
-    <string name="scrobble_title_stats">İstatistikler</string>
-    <string name="scrobble_tab_generate">Oluştur</string>
-    <string name="scrobble_tab_playlists">Çalma listeleri</string>
     <string name="new_playlist">Yeni çalma listesi</string>
     <string name="saved_to_youtube_music">YouTube Music\'e kaydedildi</string>
     <string name="sign_in">Giriş yap</string>
@@ -116,10 +113,10 @@
     <string name="dolby_atmos_open_failed">Dolby Atmos ayarları açılamadı</string>
     <string name="update_available">Güncelleme mevcut: v%1$s</string>
     <string name="software_update">Yazılım Güncellemesi</string>
-    <string name="update_available_body">mylo %1$s indirilmeye hazır.</string>
-    <string name="update_downloading_body">mylo %1$s indiriliyor…</string>
-    <string name="update_ready_body">mylo %1$s yüklenmeye hazır.</string>
-    <string name="update_failed_body">mylo %1$s indirilemedi.</string>
+    <string name="update_available_body">bitchord %1$s indirilmeye hazır.</string>
+    <string name="update_downloading_body">bitchord %1$s indiriliyor…</string>
+    <string name="update_ready_body">bitchord %1$s yüklenmeye hazır.</string>
+    <string name="update_failed_body">bitchord %1$s indirilemedi.</string>
     <string name="download_now">Şimdi İndir</string>
     <string name="install_now">Şimdi Yükle</string>
     <string name="later">Daha sonra</string>
@@ -151,7 +148,7 @@
     <string name="widget_previous">Önceki</string>
     <string name="widget_artwork">Albüm kapağı</string>
     <string name="widget_nothing_played">Henüz bir şey çalınmadı</string>
-    <string name="widget_open_bitchord">Mylo\'u Aç</string>
+    <string name="widget_open_bitchord">BitChord\'u Aç</string>
     <string name="widget_preview_title">Şarkı adı</string>
     <string name="widget_preview_artist">Sanatçı</string>
     <string name="widget_pill_label">Şu an çalıyor 4×1</string>
@@ -182,7 +179,7 @@
     <string name="cancel_all">Tümünü iptal et</string>
     <string name="language">Dil</string>
     <string name="app_language">Uygulama dili</string>
-    <string name="app_language_description">Mylo tarafından kullanılan dili seçin.</string>
+    <string name="app_language_description">BitChord tarafından kullanılan dili seçin.</string>
     <string name="english">İngilizce</string>
     <string name="spanish">İspanyolca</string>
     <string name="french">Fransızca</string>
@@ -291,10 +288,10 @@
     <string name="beta">Beta</string>
     <string name="refresh_rate">Yenileme hızı</string>
     <string name="high_performance_before_enabling">Etkinleştirmeden önce</string>
-    <string name="high_performance_battery_warning">Önce Mylo\'un pil kullanımını Sınırsız olarak ayarlayın. Daha yüksek yenileme hızları daha fazla pil, CPU ve GPU kullanır ve cihazınızı ısıtabilir.</string>
+    <string name="high_performance_battery_warning">Önce BitChord\'un pil kullanımını Sınırsız olarak ayarlayın. Daha yüksek yenileme hızları daha fazla pil, CPU ve GPU kullanır ve cihazınızı ısıtabilir.</string>
     <string name="open_battery_settings">Pil ayarlarını aç</string>
     <string name="enable_high_performance_title">Yüksek performans modu etkinleştirilsin mi?</string>
-    <string name="enable_high_performance_confirmation">Yalnızca Mylo\'un pil kullanımı Sınırsız olarak ayarlıysa etkinleştirin. Cihaz ısındığında veya pil azaldığında Android yine de yenileme hızını sınırlayabilir.</string>
+    <string name="enable_high_performance_confirmation">Yalnızca BitChord\'un pil kullanımı Sınırsız olarak ayarlıysa etkinleştirin. Cihaz ısındığında veya pil azaldığında Android yine de yenileme hızını sınırlayabilir.</string>
     <string name="enable">Etkinleştir</string>
     <string name="not_yet">Henüz değil</string>
     <string name="activity">Etkinlik</string>
@@ -329,7 +326,7 @@
     <string name="discord_presence_footer">Parça, konum veya çalma durumu değiştiğinde kart güncellenir. Çalma durduğunda temizlenir.</string>
     <string name="discord_show_audio_quality">Ses kalitesini göster</string>
     <string name="discord_show_audio_quality_subtitle">Durum kartında Hi-Res, kayıpsız ve Dolby bilgileri</string>
-    <string name="discord_sign_in_footer">Giriş yapmak Discord\'un giriş sayfasını açar. Mylo\'a hiçbir şey yazılmaz.</string>
+    <string name="discord_sign_in_footer">Giriş yapmak Discord\'un giriş sayfasını açar. BitChord\'a hiçbir şey yazılmaz.</string>
     <string name="discord_token">Discord belirteci</string>
     <string name="discord_token_description">Discord hesap belirtecinizi yapıştırın. Bu cihazda şifreli kalır ve yalnızca Discord\'a gönderilir.</string>
     <string name="discord_token_rejected">Discord bu belirteci reddetti.</string>
@@ -365,7 +362,6 @@
     <string name="downloading_progress">İndiriliyor · %1$d%%</string>
     <string name="starting">Başlatılıyor</string>
     <string name="start_radio">Radyoyu başlat</string>
-    <string name="start_mix_with_song">Bu Şarkıyla Mix Başlat</string>
     <string name="radio_started">%1$s radyosu başlatıldı</string>
     <string name="saved_to_bitchord_folder">Müzik/BitChord klasörüne kaydedildi</string>
     <string name="nothing_downloading">İndirilen bir şey yok</string>
@@ -497,7 +493,7 @@
     <string name="sleep_timer_custom">Özel</string>
     <string name="start_sleep_timer">Zamanlayıcıyı başlat</string>
     <string name="sources_no_lossless">Etkin hiçbir kaynak kayıpsız ses sağlayamıyor. Yeniden kodlama yapmadan mevcut kayıpsız dosyaları çalmak için özel bir modül ekleyin.</string>
-    <string name="sources_order_footer">Bir kaynakta parça yoksa veya ulaşılamıyorsa Mylo bir sonrakini dener. YouTube üzerindeki kaynaklar daha iyi bir sürüm döndürdüklerinde onun kaydının yerini alabilir.</string>
+    <string name="sources_order_footer">Bir kaynakta parça yoksa veya ulaşılamıyorsa BitChord bir sonrakini dener. YouTube üzerindeki kaynaklar daha iyi bir sürüm döndürdüklerinde onun kaydının yerini alabilir.</string>
     <string name="sources_order_header">Kaynaklar, bu sırayla denenir</string>
     <string name="sources_quality_capped">Bu bağlantı Yüksek kalitenin altına ayarlandığından, akışlar bu sınıra uyacak şekilde yeniden kodlanır. İndirmeler etkilenmez.</string>
     <string name="jiosaavn_mismatch_warning">Bir şarkının yanlış sürümünü eşleştirebilir. Riski sana ait olmak üzere etkinleştir.</string>
@@ -559,7 +555,7 @@
     <string name="lyrics_share_image">Görsel</string>
     <string name="lyrics_share_saving">Kaydediliyor…</string>
     <string name="lyrics_share_gradient">Gradyan</string>
-    <string name="lyrics_share_show_logo">Mylo logosunu göster</string>
+    <string name="lyrics_share_show_logo">BitChord logosunu göster</string>
     <string name="listening_shape">Dinleme örüntün</string>
     <string name="member_since">Üyelik başlangıcı</string>
     <string name="member_since_value">%1$s tarihinden beri üye</string>
@@ -579,7 +575,7 @@
     <string name="replay_artist_end"> tekrar tekrar dinlendi.</string>
     <string name="replay_artist_focus">Bir sanatçı</string>
     <string name="replay_artist_start">Ay boyunca, </string>
-    <string name="replay_empty_description">Biraz daha dinle, Mylo geçmişini bir Replay\'e dönüştürsün.</string>
+    <string name="replay_empty_description">Biraz daha dinle, BitChord geçmişini bir Replay\'e dönüştürsün.</string>
     <string name="replay_genre_end"> tarzını şekillendirdi.</string>
     <string name="replay_genre_focus">Türlerin</string>
     <string name="replay_genre_start">Birlikte, </string>
@@ -644,7 +640,7 @@
     <string name="webdav_subtitle">Sunucundaki müzikler</string>
     <string name="webdav_not_configured">Kaynaklar bölümünden bir sunucu bağla</string>
     <string name="webdav_empty">WebDAV sunucusunda ses dosyası bulunamadı. Ayarlar\'daki URL\'yi kontrol et.</string>
-    <string name="webdav_description">Mylo\'u bir WebDAV müzik klasörüne yönlendir — Nextcloud müzik dizinin ya da WebDAV destekleyen herhangi bir sunucu.</string>
+    <string name="webdav_description">BitChord\'u bir WebDAV müzik klasörüne yönlendir — Nextcloud müzik dizinin ya da WebDAV destekleyen herhangi bir sunucu.</string>
     <string name="webdav_server_url">Sunucu URL\'si</string>
     <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
     <string name="webdav_disconnect">Bağlantıyı kes</string>
@@ -661,7 +657,7 @@
     <string name="smb_subtitle">Paylaşılan klasördeki müzikler</string>
     <string name="smb_not_configured">Kaynaklar bölümünden bir paylaşım bağla</string>
     <string name="smb_empty">SMB paylaşımında ses dosyası bulunamadı. Kaynaklar\'daki sunucuyu kontrol et.</string>
-    <string name="smb_description">Mylo\'u paylaşılan bir müzik klasörüne yönlendir — SMB kullanan bir NAS ya da Windows paylaşımı.</string>
+    <string name="smb_description">BitChord\'u paylaşılan bir müzik klasörüne yönlendir — SMB kullanan bir NAS ya da Windows paylaşımı.</string>
     <string name="smb_server_hint">nas.local veya 192.168.1.10:4445</string>
     <string name="smb_share_hint">Paylaşım adı, ör. Music</string>
     <string name="smb_folder_hint">Klasör (isteğe bağlı)</string>
@@ -719,7 +715,7 @@
     </plurals>
     <string name="no_local_albums">Burada henüz bir albüme veya çalma listesine ait bir şey yok. Tam bir albüm veya çalma listesi indir, burada görünecek.</string>
     <string name="play_your_replay">Replay\'ini çal</string>
-    <string name="counted_on_device_with_bitchord">Bu cihazda Mylo ile sayıldı</string>
+    <string name="counted_on_device_with_bitchord">Bu cihazda BitChord ile sayıldı</string>
     <string name="this_month">Bu ay</string>
     <string name="this_year">Bu yıl</string>
     <string name="all_time">Tüm zamanlar</string>
@@ -787,7 +783,7 @@
     <string name="listen_together_code">Parti kodu</string>
     <string name="listen_together_code_footer">Yüksek sesle oku ya da gönder. O ve I harfleri kullanılmaz, yani bir “o” her zaman sıfırdır.</string>
     <string name="copy_code">Kodu kopyala</string>
-    <string name="listen_together_share_text">Mylo’da benimle dinle — parti kodu %1$s</string>
+    <string name="listen_together_share_text">BitChord’da benimle dinle — parti kodu %1$s</string>
     <string name="listen_together_now_playing">Şu an çalıyor</string>
     <string name="listen_together_nothing_playing">Henüz bir şey çalmıyor</string>
     <string name="listen_together_listening">Dinliyor · %1$d / %2$d</string>
@@ -824,7 +820,7 @@
     <string name="listen_together_custom_server_dialog_message">Bu parti harici bir sunucuda barındırılıyor:\n\n%1$s\n\nParti sunucunu değiştirip %2$s partisine katılmak istiyor musun?</string>
     <string name="listen_together_custom_server_switch_and_join">Değiştir ve katıl</string>
     <string name="listen_together_official_server_dialog_title">Resmi sunucuya geçilsin mi?</string>
-    <string name="listen_together_official_server_dialog_message">Bu parti varsayılan Listen Together sunucusunda barındırılıyor.\n\nVarsayılan sunucuya geri dönüp %1$s partisine katılmak istiyor musun?</string>
+    <string name="listen_together_official_server_dialog_message">Bu parti resmi BitChord sunucusunda barındırılıyor.\n\nResmi sunucuya geri dönüp %1$s partisine katılmak istiyor musun?</string>
     <string name="listen_together_switch_failed_stayed_in_party">Partiye katılınamadı: %1$s. %2$s partisinde kalmaya devam ediyorsun.</string>
     <string name="listen_together_switch_failed">Partiye katılınamadı: %1$s.</string>
     <string name="listen_together_ping">%1$d ms</string>
@@ -850,9 +846,9 @@
 
     <string name="add_addon">Eklenti ekle</string>
 
-    <string name="add_addon_detail">Mylo\'u barındırdığınız veya bağlantısını aldığınız bir eklenti sunucusuna yönlendirin</string>
+    <string name="add_addon_detail">BitChord\'u barındırdığınız veya bağlantısını aldığınız bir eklenti sunucusuna yönlendirin</string>
 
-    <string name="addon_url_description">Eklentinin URL\'sini yapıştırın — kök dizin veya manifest.json. Mylo arama ve oynatma yeteneklerini okur.</string>
+    <string name="addon_url_description">Eklentinin URL\'sini yapıştırın — kök dizin veya manifest.json. BitChord arama ve oynatma yeteneklerini okur.</string>
 
 
     <string name="blur_unfocused_lyrics">Odaklanmamış şarkı sözlerini bulanıklaştır</string>
@@ -991,7 +987,7 @@
 
     <string name="sort_library">Sırala</string>
 
-    <string name="source_unrecognised">Mylo bu bağlantıyı tanıyamadı</string>
+    <string name="source_unrecognised">BitChord bu bağlantıyı tanıyamadı</string>
 
     <string name="source_skipped_by_quality">%1$s üzerinde kullanılmıyor · kalite %2$s olarak ayarlandı</string>
 
@@ -1025,7 +1021,7 @@
 
     <string name="auto_login_title">Telefonunuzda YouTube\'a giriş yapın</string>
 
-    <string name="auto_login_subtitle">Giriş yapmak için telefonunuzda Mylo\'u açın</string>
+    <string name="auto_login_subtitle">Giriş yapmak için telefonunuzda BitChord\'u açın</string>
 
     <string name="auto_empty_recents_title">Son çalınan şarkı yok</string>
 
@@ -1056,20 +1052,20 @@
     <string name="settings_search_empty">“%1$s” ile eşleşen ayar yok</string>
 
 
-    <string name="content_preferences">İçerik tercihleri</string>
-    <string name="hide_recents">Son çalınanları gizle</string>
-    <string name="hide_home_videos">Ana sayfadaki videoları gizle</string>
-    <string name="hide_home_videos_subtitle">Yalnızca video içeren bölümler de gizlenir. Arama, sanatçılar ve çalma listeleri yine de gösterir</string>
-    <string name="hide_top_picks">Sizin İçin En İyiler’i gizle</string>
-    <string name="hide_home_moods">Ruh halini bul bölümünü gizle</string>
-    <string name="square_video_thumbnails">Kare video küçük resimleri</string>
-    <string name="square_video_thumbnails_subtitle">Müzik videolarını her yerde, oynatıcı dahil kare olarak göster</string>
-    <string name="prefer_music_only">Yalnızca müzik sürümünü tercih et</string>
-    <string name="prefer_music_only_subtitle">Müzik videoları ses sürümüyle çalınır ve kuyruktaki sonraki parça önceden dönüştürülür, böylece AutoMix ve çapraz geçiş çalışır</string>
+    <string name="content_preferences">Content Preferences</string>
+    <string name="hide_recents">Hide Recents</string>
+    <string name="hide_home_videos">Hide videos from Home</string>
+    <string name="hide_home_videos_subtitle">Shelves of only videos go too. Search, artists and playlists still show them</string>
+    <string name="hide_top_picks">Hide Top Picks for You</string>
+    <string name="hide_home_moods">Hide Find Your Mood</string>
+    <string name="square_video_thumbnails">Square video thumbnails</string>
+    <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
+    <string name="prefer_music_only">Prefer music-only version</string>
+    <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
     <string name="smart_version_alignment">Akıllı ses hizalama</string>
     <string name="smart_version_alignment_subtitle">Tam karşılık gelen çalma anını bulmak için ses dalga biçimlerini analiz eder</string>
 
-    <string name="equalizer_footer">Mylo içindeki sesi, sisteme ulaşmadan önce şekillendirir.</string>
+    <string name="equalizer_footer">BitChord içindeki sesi, sisteme ulaşmadan önce şekillendirir.</string>
 
     <string name="equalizer_dynamic">Dinamik</string>
 
@@ -1099,9 +1095,9 @@
 
     <string name="equalizer_balance">Denge</string>
 
-    <string name="equalizer_balance_left">S</string>
+    <string name="equalizer_balance_left">L</string>
 
-    <string name="equalizer_balance_right">S</string>
+    <string name="equalizer_balance_right">R</string>
 
     <string name="equalizer_balance_footer">Diğer kulağı kısarak sesi bir kulağa doğru kaydırır.</string>
     <string name="equalizer_bitstream_title">Şu anda çalışmıyor</string>
@@ -1112,7 +1108,7 @@
 
     <string name="system_equalizer_subtitle">Cihazınızın kendi paneli</string>
 
-    <string name="system_equalizer_footer">Mylo\'unkinden sonra, tüm ses oturumunda çalışır. İkisini birden kullanmak ikisini de uygular.</string>
+    <string name="system_equalizer_footer">BitChord\'unkinden sonra, tüm ses oturumunda çalışır. İkisini birden kullanmak ikisini de uygular.</string>
 
     <string name="eq_preset_flat">Düz</string>
 
@@ -1128,7 +1124,7 @@
 
     <string name="eq_preset_treble_cut">Tiz kısma</string>
 
-    <string name="eq_preset_loudness">Yükseklik</string>
+    <string name="eq_preset_loudness">Loudness</string>
 
     <string name="eq_preset_spoken_word">Konuşma</string>
 
@@ -1165,15 +1161,15 @@
 
 
     <string name="audio_pipeline">Ses Hattı</string>
-    <string name="cast_dialog_title">Yayınla</string>
-    <string name="cast_dialog_subtitle">Bir Chromecast veya Google Cast hoparlöründe çal</string>
-    <string name="cast_searching">Cihazlar aranıyor…</string>
-    <string name="cast_searching_hint">Telefonunuz ve alıcı aynı Wi-Fi ağında olmalı.</string>
-    <string name="cast_device_connecting">Bağlanıyor…</string>
-    <string name="cast_device_connected">Yayınlanıyor</string>
-    <string name="cast_stop">Yayını durdur</string>
-    <string name="cast_track_unsupported">Bu parça yayınlanamaz</string>
-    <string name="cast_connect_failed">Alıcıya bağlanılamadı</string>
+    <string name="cast_dialog_title">Cast</string>
+    <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
+    <string name="cast_searching">Looking for devices…</string>
+    <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
+    <string name="cast_device_connecting">Connecting…</string>
+    <string name="cast_device_connected">Casting</string>
+    <string name="cast_stop">Stop casting</string>
+    <string name="cast_track_unsupported">This track can\'t be cast</string>
+    <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
     <string name="audio_pipeline_subtitle">Kod çözücüden çıkışa canlı sinyal yolu</string>
 
     <string name="pipeline_track_info">Parça Bilgisi</string>
@@ -1238,12 +1234,6 @@
         <item quantity="other">%1$d çalma listesine eklendi</item>
     </plurals>
     <string name="party_queue_full">Sıra dolu (partide en fazla %d şarkı)</string>
-
-    <string name="paxsenix_api_key">PaxSenix API anahtarı</string>
-
-    <string name="paxsenix_api_key_configured">PaxSenix API anahtarı — yapılandırıldı</string>
-
-    <string name="paxsenix_api_key_missing">PaxSenix API anahtarı — isteğe bağlı, yapılandırılmadı</string>
 
 
 
@@ -1336,7 +1326,7 @@
     <string name="replay_period_monthly">Aylık</string>
     <string name="replay_period_yearly">Yıllık</string>
     <string name="replay_period_lifetime">Tüm zamanlar</string>
-    <string name="onboarding_title">Milyonlarca şarkı, Mylo’da akışta</string>
+    <string name="onboarding_title">Milyonlarca şarkı, BitChord’da akışta</string>
     <string name="onboarding_name_prompt">Size nasıl hitap edelim?</string>
     <string name="onboarding_name_hint">Adınız</string>
     <string name="onboarding_name_footer">Birlikte Dinle’yi kullandığınızda arkadaşlarınız bunu görür. Daha sonra Ayarlar’dan değiştirebilirsiniz.</string>
@@ -1346,7 +1336,7 @@
     <string name="onboarding_sign_in_google">Google ile giriş yap</string>
     <string name="onboarding_skip_sign_in">Girişi atla</string>
     <string name="onboarding_back">Geri</string>
-    <string name="wear_os_section">Wear OS için Mylo</string>
+    <string name="wear_os_section">Wear OS için BitChord</string>
     <string name="wear_os_page_title">Wear OS</string>
     <string name="wear_os_your_watches">Saatleriniz</string>
     <string name="wear_os_value_none">Saat yok</string>
@@ -1356,7 +1346,7 @@
     <string name="wear_os_no_watch">Bağlı saat yok</string>
     <string name="wear_os_no_watch_subtitle">Önce bir Wear OS saati, eşlik eden uygulamasından bu telefonla eşleştirin.</string>
     <string name="wear_os_checking">Denetleniyor…</string>
-    <string name="wear_os_not_installed">Mylo bu saatte yüklü değil</string>
+    <string name="wear_os_not_installed">BitChord bu saatte yüklü değil</string>
     <string name="wear_os_up_to_date">Güncel · %1$s</string>
     <string name="wear_os_update_available">Güncelleme var</string>
     <string name="wear_os_unknown">Yüklü · sürüm denetlenemedi</string>
@@ -1373,16 +1363,16 @@
     <string name="wear_os_searching">Saatiniz Wi-Fi üzerinde aranıyor…</string>
     <string name="wear_os_found">Saatiniz bulundu</string>
     <string name="wear_os_pairing">Eşleniyor…</string>
-    <string name="wear_os_installing">Mylo saatinize yükleniyor…</string>
+    <string name="wear_os_installing">BitChord saatinize yükleniyor…</string>
     <string name="wear_os_installed">Yüklendi. Kablosuz hata ayıklamayı tekrar kapatabilirsiniz.</string>
     <string name="wear_os_failed">Olmadı (%1$s). Kodu denetleyip tekrar deneyin.</string>
     <string name="wear_os_unsupported">Bir saate yüklemek için bu telefonda Android 11 veya üzeri gerekir.</string>
     <string name="wear_os_code_hint">Eşleme kodu</string>
     <string name="wear_os_done">Bitti</string>
     <string name="signed_by">%1$s tarafından imzalandı</string>
-    <string name="no_audio_version">Bu video için ses sürümü bulunamadı</string>
-    <string name="no_video_version">Bu şarkı için video sürümü bulunamadı</string>
-    <string name="version_switch_in_party">Birlikte Dinle’deki herkes aynı sürümü duyar</string>
+    <string name="no_audio_version">No audio version found for this video</string>
+    <string name="no_video_version">No video version found for this song</string>
+    <string name="version_switch_in_party">Everyone in Listen Together hears the same version</string>
     <string name="opened_file">Açılan dosya</string>
     <string name="folders">Klasörler</string>
     <string name="folder">Klasör</string>
@@ -1413,8 +1403,8 @@
     <string name="font_footer">Eski, uygulamanın Apple Music\'e uyarlanmadan önce kullandığı daha kalın ve sıkı yazı tipini geri getirir.</string>
     <string name="bit_perfect_output">Bit-perfect çıkış</string>
     <string name="bit_perfect_bypassed_footer">Bit-perfect çıkış hazır, bu nedenle soluk ayarlar atlanır ve Dolby Atmos sürümleri istenmez. DAC çıkarıldığında veya mod kapatıldığında yeniden çalışırlar.</string>
-    <string name="bit_perfect_sheet_warning">Parçayı DAC\'a değiştirmeden gönderir. Ekolayzır, ses yüksekliği normalleştirme, çapraz geçiş, Automix, çalma hızı ve Mylo\'un ses düzeyi atlanır.</string>
-    <string name="bit_perfect_mode_off_subtitle">Ses, Android\'in mikseri ve Mylo\'un efektlerinden geçer.</string>
+    <string name="bit_perfect_sheet_warning">Parçayı DAC\'a değiştirmeden gönderir. Ekolayzır, ses yüksekliği normalleştirme, çapraz geçiş, Automix, çalma hızı ve BitChord\'un ses düzeyi atlanır.</string>
+    <string name="bit_perfect_mode_off_subtitle">Ses, Android\'in mikseri ve BitChord\'un efektlerinden geçer.</string>
     <string name="bit_perfect_mode_usb_android">USB DAC</string>
     <string name="bit_perfect_mode_usb_android_subtitle">Android 14, DAC\'ı her parçanın kendi hızında ve bit derinliğinde, miksleme veya yeniden örnekleme olmadan açar.</string>
     <string name="bit_perfect_requires_android_14">Android 14 veya üstü gerekir</string>
@@ -1422,13 +1412,13 @@
     <string name="bit_perfect_mode_dap_exclusive_subtitle">Kendi DAC\'ı olan müzik çalarlar için. Kulaklık veya hat çıkışını her parçanın kendi hızında özel olarak açar. Her cihaz özel moda izin vermez.</string>
     <string name="bit_perfect_requires_android_8_1">Android 8.1 veya üstü gerekir</string>
     <string name="bit_perfect_mode_usb_direct">USB DAC (doğrudan sürücü)</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">Mylo, DAC\'ı her Android sürümünde kendisi yönetir ve ses düzeyini DAC üzerinde ayarlar. USB izni ister. Normal çıkıştan çok daha yüksek ses verebilir.</string>
+    <string name="bit_perfect_mode_usb_direct_subtitle">BitChord, DAC\'ı her Android sürümünde kendisi yönetir ve ses düzeyini DAC üzerinde ayarlar. USB izni ister. Normal çıkıştan çok daha yüksek ses verebilir.</string>
     <string name="dac_volume">DAC ses düzeyi</string>
     <string name="dac_volume_subtitle">DAC\'ın kendisinde ayarlanır; müzik ölçeklenmez</string>
     <string name="usb_allow_fixed_volume">Ses kontrolü olmayan DAC\'lara izin ver</string>
     <string name="usb_allow_fixed_volume_subtitle">Aksi takdirde böyle bir DAC normal çıkıştan çalar</string>
     <string name="usb_allow_fixed_volume_confirm_title">Tam ölçekte çalınsın mı?</string>
-    <string name="usb_allow_fixed_volume_confirm_message">Mylo bu tür bir DAC\'ın ses düzeyini ayarlayamaz, bu yüzden tam ölçekte çalar ve yalnızca varsa DAC\'ın kendi düğmesi ses düzeyini denetler. Hassas kulaklıklarla tehlikeli derecede yüksek olabilir.</string>
+    <string name="usb_allow_fixed_volume_confirm_message">BitChord bu tür bir DAC\'ın ses düzeyini ayarlayamaz, bu yüzden tam ölçekte çalar ve yalnızca varsa DAC\'ın kendi düğmesi ses düzeyini denetler. Hassas kulaklıklarla tehlikeli derecede yüksek olabilir.</string>
     <string name="convert_for_limited_dac">Düşük özellikli DAC\'lar için dönüştür</string>
     <string name="convert_for_limited_dac_subtitle">DAC\'ınızın sınırını aşan parçaları en yüksek biçimine dönüştürür. Parçaların başlaması daha uzun sürebilir ve özgün kayda göre bit-perfect olmaz.</string>
     <string name="bit_perfect_confirm_title">Bit-perfect çıkış açılsın mı?</string>
@@ -1438,20 +1428,6 @@
     <string name="bit_perfect_status_inexact">%1$s · tam değil: bu kaynak kayıpsız PCM değil</string>
     <string name="bit_perfect_status_waiting">Desteklenen bir çıkışta kayıpsız parça bekleniyor</string>
     <string name="bit_perfect_status_unavailable">Bu parça için kullanılamıyor (%1$s)</string>
-    <string name="scrobble_building_mix">Mix\'in hazırlanıyor</string>
-    <string name="scrobble_dismiss">Kapat</string>
-    <string name="scrobble_no_tracks_found">Parça bulunamadı</string>
-    <string name="scrobble_mixes_subtitle">Oluşturduğun ve kaydettiğin mixler</string>
-    <string name="scrobble_open_generator">Oluşturucuyu aç</string>
-    <string name="scrobble_generate_similar">Benzerlerini oluştur</string>
-    <string name="scrobble_move_up">Yukarı taşı</string>
-    <string name="scrobble_move_down">Aşağı taşı</string>
-    <string name="scrobble_locate">Konumu göster</string>
-    <string name="scrobble_change_cover">Kapağı değiştir</string>
-    <string name="scrobble_reset_cover">Kapağı sıfırla</string>
-    <string name="scrobble_export_playlist">Çalma listesini dışa aktar</string>
-    <string name="scrobble_remove_from_playlist">Çalma listesinden kaldır</string>
-    <string name="scrobble_open_settings">Ayarları aç</string>
     <string name="find_a_playlist">Çalma listesi bul</string>
     <string name="no_playlists_match">“%1$s” ile eşleşen çalma listesi yok</string>
     <string name="hide_lyrics_preview">Şarkı sözlerini gizle</string>
@@ -1536,73 +1512,90 @@
     <string name="drive_backup_row_subtitle">Replay\'i tüm cihazlarınızda yedekleyin ve eşitleyin</string>
     <string name="drive_over_cellular">Mobil veriyle eşitle</string>
     <string name="drive_over_cellular_subtitle">Kapalıyken otomatik eşitlemeler Wi-Fi\'ı bekler</string>
-
-    <!-- Not translated yet: English until a translator adds these. -->
     <string name="automix_art_transition">Kapak geçişi</string>
-    <string name="automix_art_transition_subtitle">AutoMix sırasında parçalar arasında kapak resimlerini yumuşak bir geçişle birleştirir.</string>
-    <string name="automix_mini_art_transition">Mini oynatıcıda kapak geçişi</string>
+    <string name="automix_art_transition_subtitle">AutoMix sırasında parçalar arasında kapakları yumuşakça geçiştirir.</string>
+    <string name="automix_mini_art_transition">Mini oynatıcı kapak geçişi</string>
     <string name="automix_mini_art_transition_subtitle">AutoMix sırasında mini oynatıcıda kapak geçişlerini gösterir.</string>
-    <string name="show_best_part">“En iyi bölüm” düğmesi</string>
-    <string name="show_best_part_subtitle">Kapak resminde, insanların en çok tekrar dinlediği bölüme atlayan bir düğme</string>
-    <string name="replay_year_open">Replay %1$s’nizi açın</string>
-    <string name="replay_year_building">Yılınız hazırlanıyor…</string>
-    <string name="replay_year_opener_start">Mylo’daki</string>
-    <string name="replay_year_opener_end">yılınız</string>
-    <string name="replay_year_opener_detail">Neler dinlediğinize birlikte bakalım.</string>
-    <string name="replay_year_minutes_start">Bu yıl şu kadar süre dinledin:</string>
+    <string name="show_best_part">En İyi Kısım düğmesi</string>
+    <string name="show_best_part_subtitle">Kapak üzerinde, şarkının en çok tekrar dinlenen kısmına atlayan bir düğme</string>
+    <string name="replay_year_open">%1$s Replay’ini aç</string>
+    <string name="replay_year_building">Yılın hazırlanıyor…</string>
+    <string name="replay_year_opener_start">BitChord’da</string>
+    <string name="replay_year_opener_end">yılın</string>
+    <string name="replay_year_opener_detail">Neler dinlediğine bir bakalım.</string>
+    <string name="replay_year_minutes_start">Bu yıl şu kadar müzik dinledin:</string>
     <plurals name="replay_year_minutes_word">
-        <item quantity="one">minute</item>
-        <item quantity="other">minutes</item>
+        <item quantity="one">dakika</item>
+        <item quantity="other">dakika</item>
     </plurals>
-    <string name="replay_year_minutes_days_start">Bu,</string>
+    <string name="replay_year_minutes_days_start">Bu</string>
     <string name="replay_year_minutes_days_value">%1$s gün</string>
     <string name="replay_year_minutes_hours_value">%1$s saat</string>
     <string name="replay_year_minutes_days_end">müzik demek.</string>
-    <string name="replay_year_busiest_start">En yoğun gününüz şuydu:</string>
-    <string name="replay_year_busiest_minutes">Tek bir günde %1$s dakika müzik</string>
+    <string name="replay_year_busiest_start">En yoğun günün</string>
+    <string name="replay_year_busiest_minutes">Bir günde %1$s dakika müzik</string>
     <string name="replay_year_busiest_song">Çoğunlukla %1$s</string>
-    <string name="replay_year_clock_start">En canlı olduğunuz saat civarı:</string>
+    <string name="replay_year_clock_start">En canlı olduğun saat</string>
     <string name="replay_year_night_owl">Gece Kuşu</string>
-    <string name="replay_year_night_owl_detail">Dinlemenizin büyük kısmı saat 22.00’den sonra oldu.</string>
-    <string name="replay_year_early_bird">Erken Kalkan</string>
-    <string name="replay_year_early_bird_detail">Gününüz saat 10.00’dan önce müzikle başladı.</string>
+    <string name="replay_year_night_owl_detail">Dinlemelerinin büyük kısmı saat 22.00’den sonraydı.</string>
+    <string name="replay_year_early_bird">Erkenci</string>
+    <string name="replay_year_early_bird_detail">Günlerin saat 10.00’dan önce müzikle başladı.</string>
     <string name="replay_year_golden_hour">Altın Saat</string>
-    <string name="replay_year_golden_hour_detail">Müzik en çok akşamları ortaya çıktı.</string>
+    <string name="replay_year_golden_hour_detail">Müzik akşamları ortaya çıktı.</string>
     <string name="replay_year_daytime">Gündüz Gezgini</string>
-    <string name="replay_year_daytime_detail">Müziği gün boyunca açık tuttunuz.</string>
-    <string name="replay_year_all_day">Gün Boyu</string>
-    <string name="replay_year_all_day_detail">Sabah, öğle ya da gece, bir şey hep çalıyordu.</string>
-    <string name="replay_year_genres_start">Bu yılki sesiniz</string>
-    <string name="replay_year_artist_start">Bu yılki en çok dinlediğiniz sanatçı…</string>
-    <string name="replay_year_minutes_together">%1$s dakika birlikte</string>
-    <string name="replay_year_top_artists">En çok dinlediğiniz sanatçılar</string>
-    <string name="replay_year_song_start">Yılın şarkınız ise…</string>
+    <string name="replay_year_daytime_detail">Müziği gün boyu açık tuttun.</string>
+    <string name="replay_year_all_day">Günün Her Saati</string>
+    <string name="replay_year_all_day_detail">Sabah, öğle ya da gece, hep bir şey çalıyordu.</string>
+    <string name="replay_year_genres_start">Bu yılki sound’un</string>
+    <string name="replay_year_artist_start">Bu yılki en çok dinlediğin sanatçı…</string>
+    <string name="replay_year_minutes_together">Birlikte %1$s dakika</string>
+    <string name="replay_year_top_artists">En çok dinlediğin sanatçılar</string>
+    <string name="replay_year_song_start">Ve yılın şarkın…</string>
     <plurals name="replay_year_played_times">
-        <item quantity="one">Played %1$s time</item>
-        <item quantity="other">Played %1$s times</item>
+        <item quantity="one">%1$s kez çalındı</item>
+        <item quantity="other">%1$s kez çalındı</item>
     </plurals>
-    <string name="replay_year_top_songs">En çok dinlediğiniz diğer şarkılar</string>
-    <string name="replay_year_albums">İçinde yaşadığınız albümler</string>
-    <string name="replay_year_months">Yılınız, ay ay</string>
-    <string name="replay_year_discovery_start">Bu yıl keşfettiniz:</string>
+    <string name="replay_year_top_songs">Diğer en çok dinlediğin şarkılar</string>
+    <string name="replay_year_albums">İçinde yaşadığın albümler</string>
+    <string name="replay_year_months">Ay ay yılın</string>
+    <string name="replay_year_discovery_start">Bu yıl keşfettiğin</string>
     <plurals name="replay_year_songs_word">
-        <item quantity="one">song</item>
-        <item quantity="other">songs</item>
+        <item quantity="one">şarkı</item>
+        <item quantity="other">şarkı</item>
     </plurals>
     <plurals name="replay_year_artists_word">
-        <item quantity="one">artist</item>
-        <item quantity="other">artists</item>
+        <item quantity="one">sanatçı</item>
+        <item quantity="other">sanatçı</item>
     </plurals>
     <plurals name="replay_year_albums_word">
-        <item quantity="one">album</item>
-        <item quantity="other">albums</item>
+        <item quantity="one">albüm</item>
+        <item quantity="other">albüm</item>
     </plurals>
-    <string name="replay_year_summary_title">%1$s’niz</string>
-    <string name="replay_year_summary_artists">En çok dinlenen sanatçılar</string>
-    <string name="replay_year_summary_songs">En çok dinlenen şarkılar</string>
+    <string name="replay_year_summary_title">%1$s yılın</string>
+    <string name="replay_year_summary_artists">En iyi sanatçılar</string>
+    <string name="replay_year_summary_songs">En iyi şarkılar</string>
     <string name="replay_year_summary_minutes">Dinlenen dakika</string>
-    <string name="replay_year_mute">Hikâyeyi sessize al</string>
+    <string name="replay_year_mute">Hikâyenin sesini kapat</string>
     <string name="replay_year_unmute">Hikâyenin sesini aç</string>
+<string name="scrobble_tab_stats">İstatistikler</string>
+    <string name="scrobble_title_stats">İstatistikler</string>
+    <string name="scrobble_tab_generate">Oluştur</string>
+    <string name="scrobble_tab_playlists">Çalma listeleri</string>
+    <string name="start_mix_with_song">Bu Şarkıyla Mix Başlat</string>
+    <string name="scrobble_building_mix">Mix\'in hazırlanıyor</string>
+    <string name="scrobble_dismiss">Kapat</string>
+    <string name="scrobble_no_tracks_found">Parça bulunamadı</string>
+    <string name="scrobble_mixes_subtitle">Oluşturduğun ve kaydettiğin mixler</string>
+    <string name="scrobble_open_generator">Oluşturucuyu aç</string>
+    <string name="scrobble_generate_similar">Benzerlerini oluştur</string>
+    <string name="scrobble_move_up">Yukarı taşı</string>
+    <string name="scrobble_move_down">Aşağı taşı</string>
+    <string name="scrobble_locate">Konumu göster</string>
+    <string name="scrobble_change_cover">Kapağı değiştir</string>
+    <string name="scrobble_reset_cover">Kapağı sıfırla</string>
+    <string name="scrobble_export_playlist">Çalma listesini dışa aktar</string>
+    <string name="scrobble_remove_from_playlist">Çalma listesinden kaldır</string>
+    <string name="scrobble_open_settings">Ayarları aç</string>
     <string name="scrobble_tracks_count">%1$d parça</string>
     <string name="scrobble_playlists_tracks_summary">%1$d çalma listesi · %2$d parça</string>
     <string name="scrobble_remove_device_message">%1$s bu cihazdan kaldırılacak. Dinleme geçmişi etkilenmeyecek.</string>
@@ -1612,4 +1605,4 @@
     <string name="scrobble_save_track_failed">Parça kaydedilemedi. Tekrar deneyin.</string>
     <string name="scrobble_choose_format">%1$s için bir biçim seçin.</string>
     <string name="scrobble_pinned">Sabitlendi</string>
-</resources>
+    </resources>

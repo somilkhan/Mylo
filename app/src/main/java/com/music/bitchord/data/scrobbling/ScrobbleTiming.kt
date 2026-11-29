@@ -44,6 +44,13 @@ internal object ScrobbleTiming {
         return playedMillis >= thresholdMillis(durationSeconds, percent, maxSeconds)
     }
 
+    /** Applies the finished-listen rule to playback timestamps and an optional media duration. */
+    fun isFinishedListenCountable(startMillis: Long, endMillis: Long, durationMillis: Long?): Boolean {
+        if (endMillis < startMillis) return false
+        val durationSeconds = durationMillis?.takeIf { it > 0L }?.div(1000L)?.toInt()
+        return isListenCountable(endMillis - startMillis, durationSeconds)
+    }
+
     const val DEFAULT_MIN_SECONDS = 30
     const val DEFAULT_PERCENT = 0.5f
     const val DEFAULT_MAX_SECONDS = 180

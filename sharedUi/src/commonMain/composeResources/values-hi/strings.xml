@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="analysis_complete">विश्लेषित</string>
     <string name="analysis_in_progress">विश्लेषण हो रहा है…</string>
@@ -209,7 +209,7 @@
     <string name="queue_add_all_to_playlist">सभी को प्लेलिस्ट में जोड़ें</string>
     <string name="mixes_yours">आपके मिक्स</string>
     <string name="mixes_none">अभी कोई मिक्स नहीं है। सुनते रहें, YouTube Music आपके लिए मिक्स बनाएगा।</string>
-    <string name="best_part">सबसे अच्छा हिस्सा</string>
+<string name="best_part">सबसे अच्छा हिस्सा</string>
     <string name="best_part_description">सबसे अच्छे हिस्से पर जाएँ</string>
     <string name="watch_output">वॉच</string>
     <string name="watch_output_subtitle">अपनी घड़ी के स्पीकर या हेडफ़ोन पर चलाएँ</string>
@@ -291,4 +291,4 @@
     <string name="mix_view_seconds">%1$d सेक</string>
     <string name="mix_view_bpm">%1$d BPM</string>
     <string name="automix_overview_unavailable">आने वाला कोई Automix ट्रांज़िशन नहीं है</string>
-</resources>
+    </resources>

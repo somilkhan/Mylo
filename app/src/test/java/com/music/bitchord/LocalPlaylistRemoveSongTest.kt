@@ -15,7 +15,6 @@ import org.junit.Test
  * have, so the playlist is seeded in memory and the removal is what's tested.
  */
 class LocalPlaylistRemoveSongTest {
-
     @After
     fun tearDown() = LocalPlaylistStore.setPlaylistsForTest(emptyList())
 
