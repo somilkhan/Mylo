@@ -3,7 +3,7 @@
 <br/>
 <br/>
 
-<img src="Logo.png" alt="Mylo app icon" width="200" />
+<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" alt="Mylo app icon" width="128" />
 
 # MYLO
 
@@ -35,7 +35,7 @@
 
 <div align="center">
 
-<img src="Banner.png" alt="Mylo banner" width="100%" />
+<img src="Mylo-Banner.jpg" alt="Mylo music player banner" width="100%" />
 
 <h1><a id="features"></a>Features</h1>
 
