@@ -2950,7 +2950,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             if (localPlaylist != null) {
                 name = localPlaylist.title
                 credit = getApplication<Application>().getString(R.string.local_playlist_subtitle, localPlaylist.songs.size)
-                artwork = localPlaylist.songs.firstOrNull { !it.thumbnailUrl.isNullOrBlank() }?.thumbnailUrl
+                artwork = localPlaylist.preferredArtworkUrl()
             }
             // Named by the store rather than by whatever opened it, which
             // may be a "Playing from" label from before a rename.

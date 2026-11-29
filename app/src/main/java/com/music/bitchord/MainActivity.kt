@@ -3322,8 +3322,7 @@ private fun BitChordApp(
                                         browseId = playlist.browseId,
                                         title = playlist.title,
                                         subtitle = context.getString(R.string.local_playlist_subtitle, playlist.songs.size),
-                                        thumbnailUrl = playlist.customCoverUri
-                                            ?: playlist.songs.firstOrNull { !it.thumbnailUrl.isNullOrBlank() }?.thumbnailUrl,
+                                        thumbnailUrl = playlist.preferredArtworkUrl(),
                                         type = BrowseType.PLAYLIST,
                                     )
                                 },
@@ -4672,7 +4671,8 @@ private fun BitChordApp(
                             open = scrobbleOpen,
                             onClick = {
                                 if (scrobbleOpen) {
-                                    navigator.pop()
+                                    navigator.popThrough(AppRoute.Scrobble)
+                                    scrobbleNativePlaylistId = null
                                 } else {
                                     scrobbleNavBarScroll.expand()
                                     navigator.push(AppRoute.Scrobble)

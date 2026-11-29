@@ -27,6 +27,10 @@ data class LocalPlaylist(
     val customCoverUri: String? = null,
 ) {
     val browseId: String get() = "local:playlist:$id"
+
+    /** The user's cover when set; otherwise the first available track thumbnail. */
+    fun preferredArtworkUrl(): String? = customCoverUri?.takeIf { it.isNotBlank() }
+        ?: songs.firstOrNull { !it.thumbnailUrl.isNullOrBlank() }?.thumbnailUrl
 }
 
 object LocalPlaylistStore {

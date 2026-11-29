@@ -92,8 +92,7 @@ internal val LocalPlaylistSortMode.labelRes: Int
         LocalPlaylistSortMode.CUSTOM -> R.string.scrobble_sort_custom
     }
 
-private fun LocalPlaylist.cover(): String? = customCoverUri?.takeIf { it.isNotBlank() }
-    ?: songs.firstOrNull { !it.thumbnailUrl.isNullOrBlank() }?.thumbnailUrl
+private fun LocalPlaylist.cover(): String? = preferredArtworkUrl()
 
 /** A persisted URI grant belongs to the app, not to an individual playlist. */
 private fun releaseUnusedCover(context: android.content.Context, savedUri: String?) {

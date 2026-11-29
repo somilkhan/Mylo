@@ -96,6 +96,19 @@ class AppNavigatorTest {
     }
 
     @Test
+    fun closingScrobbleAlsoClosesItsPlaylistDetailsButKeepsTheUnderlyingRelease() {
+        releases += "album-before-scrobble"
+        navigator.push(AppRoute.Scrobble)
+        releases += "local:playlist:mix"
+        releases += "artist-from-playlist"
+
+        assertTrue(navigator.popThrough(AppRoute.Scrobble))
+        assertTrue(navigator.entries.isEmpty())
+        assertEquals(listOf("album-before-scrobble"), releases)
+        assertFalse(navigator.popThrough(AppRoute.Scrobble))
+    }
+
+    @Test
     fun pushAllStartsFromWhicheverRouteIsShowing() {
         navigator.push(AppRoute.Settings)
         navigator.pushAll(AppRoute.Settings, AppRoute.ListenTogether)
