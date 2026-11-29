@@ -93,6 +93,25 @@ jobs:
           LISTEN_TOGETHER_SERVER: ${{ secrets.LISTEN_TOGETHER_SERVER }}
         run: ./gradlew --no-daemon --stacktrace :app:assembleProdRelease :tv:assembleProdRelease :wearos:assembleProdRelease
 
+      - name: Verify the production phone APK label
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          apks=(app/build/outputs/apk/prod/release/*.apk)
+          if [[ ${#apks[@]} -eq 0 ]]; then
+            echo "::error::No production phone APKs were produced."
+            exit 1
+          fi
+          aapt="$ANDROID_HOME/build-tools/36.0.0/aapt"
+          for apk in "${apks[@]}"; do
+            if ! "$aapt" dump badging "$apk" | grep -Fxq "application-label:'Mylo'"; then
+              echo "::error::Expected the production app label 'Mylo' in $apk."
+              exit 1
+            fi
+            echo "Verified production app label: Mylo ($apk)"
+          done
+
       - name: Name release APKs for the in-app updater
         shell: bash
         run: |

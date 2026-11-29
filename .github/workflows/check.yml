@@ -22,6 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Verify all production app-name locales
+        run: python3 .github/scripts/verify_app_name.py
+
       # InnerTubeX ships TokenProvider bytecode compiled for Java 21 (class
       # version 65). Robolectric loads it while BitChordApplication starts,
       # so the test JVM must be Java 21 even though app bytecode targets 17.
@@ -57,6 +60,9 @@ jobs:
 
       - name: Tests
         run: ./gradlew testDevDebugUnitTest
+
+      - name: Verify the production app display name
+        run: ./gradlew :app:testProdDebugUnitTest --tests com.music.bitchord.AppDisplayNameTest
 
       - name: Build the dev APK
         run: ./gradlew assembleDevDebug
