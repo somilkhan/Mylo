@@ -66,7 +66,22 @@ internal object ListenBrainzScrobbleQueue {
             file = File(context.applicationContext.filesDir, FILE_NAME),
             canFlush = ::canFlush,
             send = { entry ->
-                ListenBrainzManager.postFinished(AppSettings.listenBrainzToken.value, entry)
+                val code = ListenBrainzManager.submitListen(
+                    token = AppSettings.listenBrainzToken.value,
+                    artist = entry.artist,
+                    track = entry.track,
+                    album = entry.album,
+                    durationSeconds = entry.durationMs.takeIf { it > 0L }?.div(1_000L)?.toInt(),
+                    startMs = entry.startMs,
+                    endMs = entry.endMs,
+                    listenedAtSeconds = entry.listenedAt,
+                )
+                when {
+                    code in 200..299 -> Result.success(Unit)
+                    code == ListenBrainzManager.HTTP_TRANSPORT_FAILURE ->
+                        Result.failure(java.io.IOException("ListenBrainz transport failure"))
+                    else -> Result.failure(ListenBrainzHttpException(code))
+                }
             },
             log = { message, error ->
                 if (error == null) Log.w(TAG, message) else Log.w(TAG, message, error)
