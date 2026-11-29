@@ -47,6 +47,13 @@ class AddonPolicyTest {
     }
 
     @Test
+    fun `bitchord auth manifest flag is read and defaults off`() {
+        assertTrue(manifest(""","bitchordAuth":true""").requiresBitChordAuth)
+        assertFalse(manifest(""","bitchordAuth":"false""").requiresBitChordAuth)
+        assertFalse(manifest("").requiresBitChordAuth)
+    }
+
+    @Test
     fun `an unreadable value falls back to the default rather than flipping`() {
         val m = manifest(""","allowDownloads":"sometimes","checkValidLossless":null""")
         assertTrue(m.downloadsAllowed)
