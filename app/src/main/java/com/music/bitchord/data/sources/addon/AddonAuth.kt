@@ -147,6 +147,9 @@ object AddonAuth {
      */
     suspend fun headersFor(host: String, rejectedToken: String? = null): Map<String, String> {
         val normalized = normalizeHost(host)
+        // A recorded refusal is authoritative even in tests that otherwise
+        // stub successful headers; production sessions enforce the same pause.
+        refusal?.takeIf { it.untilMs > System.currentTimeMillis() }?.raise()
         testHeaders?.let { return it(normalized, rejectedToken) }
         repeat(2) {
             val current = session(rejectedToken)

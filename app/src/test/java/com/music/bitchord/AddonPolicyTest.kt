@@ -49,7 +49,7 @@ class AddonPolicyTest {
     @Test
     fun `bitchord auth manifest flag is read and defaults off`() {
         assertTrue(manifest(""","bitchordAuth":true""").requiresBitChordAuth)
-        assertFalse(manifest(""","bitchordAuth":"false""").requiresBitChordAuth)
+        assertFalse(manifest(""","bitchordAuth":false""").requiresBitChordAuth)
         assertFalse(manifest("").requiresBitChordAuth)
     }
 
