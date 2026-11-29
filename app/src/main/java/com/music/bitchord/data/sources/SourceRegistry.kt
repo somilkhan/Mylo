@@ -8,6 +8,7 @@ import com.music.bitchord.auth.EncryptedPrefs
 import com.music.bitchord.data.TrackLog
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.permits
+import com.music.bitchord.data.sources.addon.AddonAuth
 import com.music.bitchord.data.sources.addon.AddonClient
 import com.music.bitchord.data.sources.addon.AddonException
 import com.music.bitchord.data.sources.addon.AddonQualityOption
@@ -60,6 +61,8 @@ data class SourceConfig(
     val qualityOptions: List<AddonQualityOption> = emptyList(),
     /** Which of [qualityOptions] the user chose, or null for the first one listed. */
     val pickedQuality: String? = null,
+    /** The last known `bitchordAuth` manifest value; null until a manifest is read. */
+    val bitchordAuth: Boolean? = null,
 ) {
     /** The entry of [qualityOptions] in force: the pick while the addon still lists it, else its first. */
     val activeQuality: AddonQualityOption?
@@ -69,12 +72,17 @@ data class SourceConfig(
     val awaitsLosslessOutput: Boolean
         get() = checkValidLossless && !LosslessOutput.capable
 
+    /** True only when an addon is known to lack the current auth protocol. */
+    val needsAddonUpdate: Boolean
+        get() = kind == SourceKind.ADDON && bitchordAuth == false
+
     /** What the manifest last said, without the parts of the config the user set. */
     internal fun withPolicyOf(other: SourceConfig) =
         copy(
             allowDownloads = other.allowDownloads,
             checkValidLossless = other.checkValidLossless,
             qualityOptions = other.qualityOptions,
+            bitchordAuth = other.bitchordAuth,
         )
 
     /** What the sources screen and the player show. Never blank. */
@@ -201,11 +209,16 @@ object SourceRegistry {
      * apply no connection-quality ceiling — see [SourceResolver.forDownload].
      */
     fun active(): List<MusicSource> {
+        val unverified = AddonAuth.standingRefusal() != null
         return enabledConfigs(configs.value)
             // Not in the walk at all while it would be refused anyway: an addon
             // that asked for a lossless output costs nothing — not even a timed
             // out search — while there isn't one. See [SourceConfig.checkValidLossless].
             .filterNot { it.awaitsLosslessOutput }
+            // Avoid repeatedly sending requests to addons that already require
+            // credentials this device has been refused; they re-enter after the
+            // auth service's refusal backoff expires.
+            .filterNot { unverified && it.kind == SourceKind.ADDON && it.bitchordAuth == true }
             .sortedBy { it.kind.rank }
             .mapNotNull { instances[it.id] }
     }
@@ -259,18 +272,21 @@ object SourceRegistry {
         allowDownloads: Boolean,
         checkValidLossless: Boolean,
         qualityOptions: List<AddonQualityOption>,
+        bitchordAuth: Boolean,
     ) {
         val current = config(configId) ?: return
         if (current.allowDownloads == allowDownloads &&
             current.checkValidLossless == checkValidLossless &&
-            current.qualityOptions == qualityOptions
+            current.qualityOptions == qualityOptions &&
+            current.bitchordAuth == bitchordAuth
         ) {
             return
         }
         TrackLog.d(
             TAG,
             "${current.displayName}: manifest now says allowDownloads=$allowDownloads " +
-                "checkValidLossless=$checkValidLossless qualityOptions=${qualityOptions.map { it.value }}",
+                "checkValidLossless=$checkValidLossless qualityOptions=${qualityOptions.map { it.value }} " +
+                "bitchordAuth=$bitchordAuth",
         )
         publish(
             configs.value.map {
@@ -279,12 +295,21 @@ object SourceRegistry {
                         allowDownloads = allowDownloads,
                         checkValidLossless = checkValidLossless,
                         qualityOptions = qualityOptions,
+                        bitchordAuth = bitchordAuth,
                     )
                 } else {
                     it
                 }
             },
         )
+    }
+
+    /** Records that a manifest cannot establish current auth support. */
+    fun markAddonOutdated(configId: String) {
+        val current = config(configId) ?: return
+        if (current.bitchordAuth == false) return
+        TrackLog.d(TAG, "${current.displayName}: no usable manifest, so it can't declare bitchordAuth")
+        publish(configs.value.map { if (it.id == configId) it.copy(bitchordAuth = false) else it })
     }
 
     /** The common eligibility gate used by playback and download source walks. */
@@ -469,6 +494,7 @@ object SourceRegistry {
                     allowDownloads = detected.manifest.downloadsAllowed,
                     checkValidLossless = detected.manifest.requiresLosslessOutput,
                     qualityOptions = detected.manifest.qualityOptions,
+                    bitchordAuth = detected.manifest.requiresBitChordAuth,
                     // The address may now name a different addon, whose list
                     // this pick was never on.
                     pickedQuality = existing?.pickedQuality?.takeIf { picked ->

@@ -107,6 +107,7 @@ class AddonSource(
             manifest.downloadsAllowed,
             manifest.requiresLosslessOutput,
             manifest.qualityOptions,
+            manifest.requiresBitChordAuth,
         )
 
     // ── Health ────────────────────────────────────────────────────────────
@@ -131,6 +132,14 @@ class AddonSource(
         client.manifest().fold(
             onSuccess = { manifest ->
                 recordPolicy(manifest)
+                if (manifest.requiresBitChordAuth) client.checkAuth().exceptionOrNull()?.let { failure ->
+                    val reason = failure.message ?: "BitChord couldn't verify this device"
+                    return@fold if (failure is AddonUnavailable) {
+                        SourceHealth.Unreachable(reason)
+                    } else {
+                        SourceHealth.Rejected(reason)
+                    }
+                }
                 SourceHealth.Ok(
                     listOfNotNull(
                         manifest.displayName.takeIf { it.isNotBlank() },
@@ -141,7 +150,8 @@ class AddonSource(
             onFailure = { failure ->
                 // No readable manifest is not the same as no addon: one that
                 // never published a manifest still answers a search, and is
-                // healthy the moment it does.
+                // healthy the moment it does. It cannot declare current auth support.
+                if (failure is AddonException) SourceRegistry.markAddonOutdated(config.id)
                 if (client.probeSearch().isSuccess) {
                     TrackLog.d(TAG, "${config.displayName}: no manifest, but search answers")
                     return@fold SourceHealth.Ok("No manifest · search works")
