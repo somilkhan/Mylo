@@ -253,7 +253,7 @@ private fun ExpandedDashboard(
             if (perDay != null) {
                 Metric(rememberRateFormat().format(perDay), stringResource(R.string.scrobble_stats_per_day))
             }
-            Metric(format.format(artists), stringResource(R.string.scrobble_stats_metric_artists), onOpenGenres)
+            Metric(format.format(artists), stringResource(R.string.scrobble_stats_metric_artists), onOpenGenres, "stats-artist-count-expanded")
             Metric(format.format(albums), stringResource(R.string.scrobble_stats_metric_albums))
             Metric(format.format(tracks), stringResource(R.string.scrobble_stats_metric_tracks))
         }
@@ -321,7 +321,7 @@ private fun CollapsedDashboard(
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth()) {
             if (perDay != null) Metric(rememberRateFormat().format(perDay), stringResource(R.string.scrobble_stats_per_day))
-            Metric(format.format(artists), stringResource(R.string.scrobble_stats_metric_artists), onOpenGenres)
+            Metric(format.format(artists), stringResource(R.string.scrobble_stats_metric_artists), onOpenGenres, "stats-artist-count-collapsed")
             Metric(format.format(albums), stringResource(R.string.scrobble_stats_metric_albums))
             Metric(format.format(tracks), stringResource(R.string.scrobble_stats_metric_tracks))
         }
@@ -381,14 +381,19 @@ private fun animatedCount(target: Long, reduceMotion: Boolean): Long {
 }
 
 @Composable
-private fun androidx.compose.foundation.layout.RowScope.Metric(value: String, label: String, onClick: (() -> Unit)? = null) {
+private fun androidx.compose.foundation.layout.RowScope.Metric(
+    value: String,
+    label: String,
+    onClick: (() -> Unit)? = null,
+    testTag: String = "stats-artist-count",
+) {
     val showGenres = stringResource(R.string.scrobble_stats_open_genres)
     Column(
         Modifier
             .weight(1f)
             .then(if (onClick != null) Modifier
                 .heightIn(min = 48.dp)
-                .testTag("stats-artist-count")
+                .testTag(testTag)
                 .clickable(role = Role.Button, onClickLabel = showGenres, onClick = onClick)
             else Modifier)
             .semantics(mergeDescendants = true) { contentDescription = "$value $label" },
