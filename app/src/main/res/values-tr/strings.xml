@@ -1607,6 +1607,6 @@
     <string name="scrobble_pinned">Sabitlendi</string>
     <string name="scrobble_stats_open_genres">En sevdiğin türleri keşfet</string>
     <string name="scrobble_stats_genres_title">Müzik zevkin</string>
-    <string name="scrobble_stats_genres_source">%1$s · Last.fm'deki en popüler sanatçılarına ve topluluk etiketlerine göre tahmin edilmiştir.</string>
+    <string name="scrobble_stats_genres_source">%1$s · Last.fm\'deki en popüler sanatçılarına ve topluluk etiketlerine göre tahmin edilmiştir.</string>
     <string name="scrobble_stats_genres_empty">Bu sanatçılar için henüz Last.fm tür etiketi yok. Sanatçı etiketleri yüklendiğinde görünecek.</string>
 </resources>
