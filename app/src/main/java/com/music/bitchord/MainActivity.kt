@@ -3336,6 +3336,7 @@ private fun BitChordApp(
                         } else if (pageRoute == AppRoute.Scrobble && scrobbleTab == 0) {
                             ScrobbleStatisticsContent(
                                 viewModel = scrobbleStatisticsViewModel,
+                                currentArtworkUrl = player.song?.thumbnailUrl,
                                 refreshing = scrobbleStatisticsState.isRefreshing,
                                 onRefresh = scrobbleStatisticsViewModel::refresh,
                                 pullState = scrobbleStatisticsPull,

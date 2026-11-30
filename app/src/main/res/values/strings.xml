@@ -1568,6 +1568,10 @@
     <string name="scrobble_stats_change_flat">About the same as the previous period</string>
     <string name="scrobble_stats_per_day">Per day</string>
     <string name="scrobble_stats_metric_artists">Artists</string>
+    <string name="scrobble_stats_open_genres">Explore your top genres</string>
+    <string name="scrobble_stats_genres_title">Your music taste</string>
+    <string name="scrobble_stats_genres_source">%1$s · estimated from your Last.fm top artists and their community tags.</string>
+    <string name="scrobble_stats_genres_empty">No Last.fm genre tags are available yet. They will appear as artist tags load.</string>
     <string name="scrobble_stats_metric_albums">Albums</string>
     <string name="scrobble_stats_metric_tracks">Tracks</string>
     <string name="scrobble_stats_open_profile">Open Last.fm profile</string>

@@ -18,6 +18,8 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import coil3.annotation.ExperimentalCoilApi
 import coil3.asImage
@@ -67,6 +69,30 @@ class ScrobbleStatisticsScreenshotTest {
 
     @Test fun loaded() = capture("stats_loaded", sampleState(), assertCompact = true)
     @Test fun expandedDashboard() = capture("stats_expanded", sampleState(), collapse = 0f)
+    @OptIn(ExperimentalCoilApi::class)
+    @Test fun artistCountOpensGenreTasteDialog() {
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            CompositionLocalProvider(
+                LocalInspectionMode provides true,
+                LocalAsyncImagePreviewHandler provides AsyncImagePreviewHandler { request -> cover(request.data.toString()) },
+            ) {
+                BitChordTheme {
+                    ScrobbleStatisticsScreen(
+                        state = sampleState(),
+                        actions = StatsActions({}, {}, {}, {}, {}, { _, _ -> }, { _, _ -> }),
+                        contentPadding = PaddingValues(top = 56.dp, bottom = 120.dp),
+                        nowMillis = now,
+                        initialCollapse = 0f,
+                    )
+                }
+            }
+        }
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("212 Artists").performClick()
+        compose.onNodeWithText(compose.activity.getString(R.string.scrobble_stats_genres_title)).assertIsDisplayed()
+    }
     @Test fun lightCompactDefault() = capture("stats_light_compact", sampleState(), darkTheme = false, assertCompact = true)
     @Test fun failedWithoutSavedData() = capture(
         "stats_failed", ScrobbleStatisticsUiState(connected = true, username = "somil", failed = true),

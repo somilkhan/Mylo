@@ -71,6 +71,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.scrobbling.LastFmStatsPeriod
 import com.music.bitchord.data.scrobbling.LastFmStatsSnapshot
+import com.music.bitchord.data.stats.ArtistFacts
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.ui.components.IosMenuPopover
 import com.music.bitchord.ui.components.backdrop.Backdrop
@@ -131,6 +132,7 @@ internal fun ScrobbleStatisticsContent(
     onRefresh: () -> Unit,
     pullState: PullToRefreshState,
     pageBackdrop: Backdrop? = null,
+    currentArtworkUrl: String? = null,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val lastFmEnabled by AppSettings.lastfmEnabled.collectAsStateWithLifecycle()
@@ -160,6 +162,7 @@ internal fun ScrobbleStatisticsContent(
             contentPadding = contentPadding,
             reduceMotion = reduceMotion,
             pageBackdrop = pageBackdrop,
+            currentArtworkUrl = currentArtworkUrl,
         )
     }
 }
@@ -187,6 +190,7 @@ internal fun ScrobbleStatisticsScreen(
     initialCollapse: Float = 1f,
     initialMenuOpen: Boolean = false,
     pageBackdrop: Backdrop? = null,
+    currentArtworkUrl: String? = null,
 ) {
     val effectiveReduceMotion = scrobbleReduceMotion(reduceMotion)
     val scope = rememberCoroutineScope()
@@ -215,6 +219,11 @@ internal fun ScrobbleStatisticsScreen(
     val fold = rememberDashboardFold(initialCollapse, effectiveReduceMotion)
     val dashboard = snapshot?.takeIf { state.connected }
     val hasDashboard = dashboard != null
+    var genreDialogOpen by remember { mutableStateOf(false) }
+    val artistFactsRevision by ArtistFacts.revision.collectAsStateWithLifecycle()
+    LaunchedEffect(genreDialogOpen, dashboard?.topArtists) {
+        if (genreDialogOpen) dashboard?.topArtists?.take(24)?.forEach { ArtistFacts.noticedForStats(it.name) }
+    }
     LaunchedEffect(hasDashboard) { if (!hasDashboard) fold.reset() }
 
     val pinned by remember {
@@ -265,6 +274,8 @@ internal fun ScrobbleStatisticsScreen(
                         nowMillis = nowMillis,
                         reduceMotion = effectiveReduceMotion,
                         fold = fold,
+                        currentArtworkUrl = currentArtworkUrl,
+                        onOpenGenres = { genreDialogOpen = true },
                         modifier = Modifier.alpha(contentAlpha),
                     )
                 }
@@ -346,6 +357,14 @@ internal fun ScrobbleStatisticsScreen(
                     )
                 }
                 }
+            }
+            if (genreDialogOpen && dashboard != null) {
+                GenreTasteDialog(
+                    artists = dashboard.topArtists,
+                    period = state.snapshotPeriod ?: state.period,
+                    revision = artistFactsRevision,
+                    onDismiss = { genreDialogOpen = false },
+                )
             }
         }
     }
@@ -458,6 +477,8 @@ private fun Dashboard(
     nowMillis: Long,
     reduceMotion: Boolean,
     fold: DashboardFold,
+    currentArtworkUrl: String?,
+    onOpenGenres: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val registered = snapshot.profile?.registeredAtEpochSeconds?.takeIf { it > 0L }
@@ -479,6 +500,8 @@ private fun Dashboard(
         albums = snapshot.albumCount,
         tracks = snapshot.trackCount,
         reduceMotion = reduceMotion,
+        currentArtworkUrl = currentArtworkUrl,
+        onOpenGenres = onOpenGenres,
         collapse = { fold.fraction },
         onExpand = fold::expand,
         onCollapse = fold::collapse,

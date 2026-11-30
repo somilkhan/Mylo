@@ -1,8 +1,10 @@
 package com.music.bitchord.ui.scrobble.stats
 
 import android.text.format.DateUtils
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -17,6 +19,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -45,6 +48,8 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
@@ -64,6 +69,7 @@ import com.music.bitchord.data.scrobbling.LastFmActivityBucket
 import com.music.bitchord.data.scrobbling.LastFmStatsPeriod
 import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.icons.SfIcons
+import com.music.bitchord.ui.player.rememberArtworkColors
 import java.text.NumberFormat
 import java.time.Instant
 import java.time.LocalDate
@@ -105,8 +111,17 @@ internal fun StatsDashboard(
     onExpand: () -> Unit = {},
     onCollapse: () -> Unit = {},
     onFoldDistance: (Float) -> Unit = {},
+    onOpenGenres: () -> Unit = {},
+    currentArtworkUrl: String? = null,
 ) {
     val colors = MaterialTheme.colorScheme
+    val palette = if (currentArtworkUrl.isNullOrBlank()) null else rememberArtworkColors(currentArtworkUrl)
+    val sampledAccent = palette?.colors?.firstOrNull()
+    val artworkAccent by animateColorAsState(
+        targetValue = sampledAccent ?: Color.Transparent,
+        animationSpec = if (reduceMotion) snap() else tween(500, easing = FastOutSlowInEasing),
+        label = "current track stats accent",
+    )
     val density = LocalDensity.current
     val lift = if (reduceMotion) 0f else with(density) { 20.dp.toPx() }
     val counted = animatedCount(scrobbles, reduceMotion)
@@ -117,6 +132,7 @@ internal fun StatsDashboard(
             .fillMaxWidth()
             .clip(CardShape)
             .background(colors.surfaceVariant.copy(alpha = 0.55f))
+            .background(Brush.horizontalGradient(listOf(artworkAccent.copy(alpha = 0.14f), Color.Transparent)))
             .border(0.5.dp, colors.onSurface.copy(alpha = 0.07f), CardShape),
         content = {
             Box(
@@ -128,7 +144,7 @@ internal fun StatsDashboard(
             ) {
                 ExpandedDashboard(
                     period, scrobbles, counted, window, previousScrobbles,
-                    activity, perDay, artists, albums, tracks, reduceMotion, onCollapse,
+                    activity, perDay, artists, albums, tracks, reduceMotion, onCollapse, onOpenGenres,
                 )
             }
             Box(
@@ -138,7 +154,7 @@ internal fun StatsDashboard(
                     translationY = lift * 0.5f * (1f - f)
                 },
             ) {
-                CollapsedDashboard(period, scrobbles, counted, window, previousScrobbles, activity, perDay, artists, albums, tracks, onExpand)
+                CollapsedDashboard(period, scrobbles, counted, window, previousScrobbles, activity, perDay, artists, albums, tracks, onExpand, onOpenGenres)
             }
         },
     ) { measurables, constraints ->
@@ -171,6 +187,7 @@ private fun ExpandedDashboard(
     tracks: Long,
     reduceMotion: Boolean,
     onCollapse: () -> Unit,
+    onOpenGenres: () -> Unit,
 ) {
     val format = rememberCountFormat()
     val colors = MaterialTheme.colorScheme
@@ -235,7 +252,7 @@ private fun ExpandedDashboard(
             if (perDay != null) {
                 Metric(rememberRateFormat().format(perDay), stringResource(R.string.scrobble_stats_per_day))
             }
-            Metric(format.format(artists), stringResource(R.string.scrobble_stats_metric_artists))
+            Metric(format.format(artists), stringResource(R.string.scrobble_stats_metric_artists), onOpenGenres)
             Metric(format.format(albums), stringResource(R.string.scrobble_stats_metric_albums))
             Metric(format.format(tracks), stringResource(R.string.scrobble_stats_metric_tracks))
         }
@@ -256,6 +273,7 @@ private fun CollapsedDashboard(
     albums: Long,
     tracks: Long,
     onExpand: () -> Unit,
+    onOpenGenres: () -> Unit,
 ) {
     val format = rememberCountFormat()
     val colors = MaterialTheme.colorScheme
@@ -302,7 +320,7 @@ private fun CollapsedDashboard(
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth()) {
             if (perDay != null) Metric(rememberRateFormat().format(perDay), stringResource(R.string.scrobble_stats_per_day))
-            Metric(format.format(artists), stringResource(R.string.scrobble_stats_metric_artists))
+            Metric(format.format(artists), stringResource(R.string.scrobble_stats_metric_artists), onOpenGenres)
             Metric(format.format(albums), stringResource(R.string.scrobble_stats_metric_albums))
             Metric(format.format(tracks), stringResource(R.string.scrobble_stats_metric_tracks))
         }
@@ -362,10 +380,16 @@ private fun animatedCount(target: Long, reduceMotion: Boolean): Long {
 }
 
 @Composable
-private fun androidx.compose.foundation.layout.RowScope.Metric(value: String, label: String) {
+private fun androidx.compose.foundation.layout.RowScope.Metric(value: String, label: String, onClick: (() -> Unit)? = null) {
+    val showGenres = stringResource(R.string.scrobble_stats_open_genres)
     Column(
         Modifier
             .weight(1f)
+            .then(if (onClick != null) Modifier.heightIn(min = 48.dp).clickable(
+                role = Role.Button,
+                onClickLabel = showGenres,
+                onClick = onClick,
+            ) else Modifier)
             .semantics(mergeDescendants = true) { contentDescription = "$value $label" },
     ) {
         Text(
