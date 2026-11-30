@@ -1619,4 +1619,8 @@
     <string name="scrobble_save_track_failed">無法儲存歌曲，請再試一次。</string>
     <string name="scrobble_choose_format">為 %1$s 選擇格式。</string>
     <string name="scrobble_pinned">已釘選</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">探索你的熱門曲風</string>
+    <string name="scrobble_stats_genres_title">你的音樂品味</string>
+    <string name="scrobble_stats_genres_source">%1$s · 根據你在 Last.fm 的熱門藝人及其社群標籤估算。</string>
+    <string name="scrobble_stats_genres_empty">這些藝人目前沒有 Last.fm 曲風標籤。藝人標籤載入後就會顯示。</string>
+</resources>

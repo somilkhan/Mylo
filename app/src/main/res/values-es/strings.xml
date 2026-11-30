@@ -1625,4 +1625,8 @@
     <string name="scrobble_save_track_failed">No se pudo guardar la pista. Inténtalo de nuevo.</string>
     <string name="scrobble_choose_format">Elige un formato para %1$s.</string>
     <string name="scrobble_pinned">Fijada</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">Explorar tus géneros principales</string>
+    <string name="scrobble_stats_genres_title">Tu gusto musical</string>
+    <string name="scrobble_stats_genres_source">%1$s · estimado a partir de tus artistas más escuchados en Last.fm y sus etiquetas de la comunidad.</string>
+    <string name="scrobble_stats_genres_empty">Aún no hay etiquetas de género de Last.fm para estos artistas. Aparecerán cuando se carguen las etiquetas de los artistas.</string>
+</resources>

@@ -1648,4 +1648,8 @@
     <string name="scrobble_save_track_failed">Titel konnte nicht gespeichert werden. Versuch es erneut.</string>
     <string name="scrobble_choose_format">Format für %1$s wählen.</string>
     <string name="scrobble_pinned">Angeheftet</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">Top-Genres entdecken</string>
+    <string name="scrobble_stats_genres_title">Dein Musikgeschmack</string>
+    <string name="scrobble_stats_genres_source">%1$s · geschätzt anhand deiner meistgehörten Last.fm-Künstler und ihrer Community-Tags.</string>
+    <string name="scrobble_stats_genres_empty">Für diese Künstler sind noch keine Last.fm-Genre-Tags verfügbar. Sie erscheinen, sobald die Künstler-Tags geladen wurden.</string>
+</resources>

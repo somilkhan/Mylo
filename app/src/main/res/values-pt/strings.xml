@@ -1657,4 +1657,8 @@
     <string name="scrobble_save_track_failed">Não foi possível salvar a faixa. Tente novamente.</string>
     <string name="scrobble_choose_format">Escolha um formato para %1$s.</string>
     <string name="scrobble_pinned">Fixada</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">Explorar seus gêneros principais</string>
+    <string name="scrobble_stats_genres_title">Seu gosto musical</string>
+    <string name="scrobble_stats_genres_source">%1$s · estimado com base nos seus artistas mais ouvidos no Last.fm e nas tags da comunidade.</string>
+    <string name="scrobble_stats_genres_empty">Ainda não há tags de gênero do Last.fm para estes artistas. Elas aparecerão quando as tags dos artistas forem carregadas.</string>
+</resources>

@@ -1619,4 +1619,8 @@
     <string name="scrobble_save_track_failed">Gagal menyimpan lagu. Coba lagi.</string>
     <string name="scrobble_choose_format">Pilih format untuk %1$s.</string>
     <string name="scrobble_pinned">Disematkan</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">Jelajahi genre teratasmu</string>
+    <string name="scrobble_stats_genres_title">Selera musikmu</string>
+    <string name="scrobble_stats_genres_source">%1$s · perkiraan berdasarkan artis teratas Last.fm dan tag komunitas mereka.</string>
+    <string name="scrobble_stats_genres_empty">Tag genre Last.fm untuk artis ini belum tersedia. Tag akan muncul setelah dimuat.</string>
+</resources>

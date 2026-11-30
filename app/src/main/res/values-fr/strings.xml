@@ -1654,4 +1654,8 @@
     <string name="scrobble_save_track_failed">Impossible d\'enregistrer la piste. Réessayez.</string>
     <string name="scrobble_choose_format">Choisissez un format pour %1$s.</string>
     <string name="scrobble_pinned">Épinglée</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">Découvrir vos genres préférés</string>
+    <string name="scrobble_stats_genres_title">Vos goûts musicaux</string>
+    <string name="scrobble_stats_genres_source">%1$s · estimé à partir de vos artistes les plus écoutés sur Last.fm et de leurs tags communautaires.</string>
+    <string name="scrobble_stats_genres_empty">Aucun tag de genre Last.fm n’est encore disponible pour ces artistes. Ils apparaîtront une fois les tags chargés.</string>
+</resources>

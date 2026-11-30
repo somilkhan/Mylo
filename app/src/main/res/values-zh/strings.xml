@@ -1619,4 +1619,8 @@
     <string name="scrobble_save_track_failed">无法保存歌曲，请重试。</string>
     <string name="scrobble_choose_format">为 %1$s 选择格式。</string>
     <string name="scrobble_pinned">已置顶</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">探索你的热门流派</string>
+    <string name="scrobble_stats_genres_title">你的音乐品味</string>
+    <string name="scrobble_stats_genres_source">%1$s · 根据你在 Last.fm 的热门艺人及其社区标签估算。</string>
+    <string name="scrobble_stats_genres_empty">这些艺人暂时没有 Last.fm 流派标签。艺人标签加载后便会显示。</string>
+</resources>

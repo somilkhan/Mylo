@@ -45,6 +45,7 @@ internal fun rankLastFmGenreTaste(
         }
     }
     return totals.entries
+        .filter { it.value > 0L }
         .map { GenreTasteEntry(it.key, it.value) }
         .sortedWith(compareByDescending<GenreTasteEntry> { it.artistPlays }.thenBy { it.genre.lowercase() })
 }

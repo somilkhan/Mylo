@@ -1620,4 +1620,8 @@
     <string name="scrobble_save_track_failed">トラックを保存できませんでした。もう一度お試しください。</string>
     <string name="scrobble_choose_format">%1$s の形式を選択してください。</string>
     <string name="scrobble_pinned">ピン留め中</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">よく聴くジャンルを見る</string>
+    <string name="scrobble_stats_genres_title">あなたの音楽の好み</string>
+    <string name="scrobble_stats_genres_source">%1$s · Last.fm のトップアーティストとコミュニティタグからの推定です。</string>
+    <string name="scrobble_stats_genres_empty">これらのアーティストの Last.fm ジャンルタグはまだありません。アーティストタグの読み込み後に表示されます。</string>
+</resources>

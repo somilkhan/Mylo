@@ -1648,4 +1648,8 @@
     <string name="scrobble_save_track_failed">ट्रैक सेव नहीं हो सका। फिर से कोशिश करें।</string>
     <string name="scrobble_choose_format">%1$s के लिए एक फ़ॉर्मेट चुनें।</string>
     <string name="scrobble_pinned">पिन किया गया</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">अपने शीर्ष शैलियों को देखें</string>
+    <string name="scrobble_stats_genres_title">आपकी संगीत पसंद</string>
+    <string name="scrobble_stats_genres_source">%1$s · आपके Last.fm के शीर्ष कलाकारों और उनके सामुदायिक टैग के आधार पर अनुमानित।</string>
+    <string name="scrobble_stats_genres_empty">इन कलाकारों के लिए अभी Last.fm शैली टैग उपलब्ध नहीं हैं। कलाकार टैग लोड होने पर वे दिखाई देंगे।</string>
+</resources>

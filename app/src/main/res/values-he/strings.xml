@@ -1657,4 +1657,8 @@
     <string name="scrobble_save_track_failed">לא ניתן לשמור את הרצועה. נסה שוב.</string>
     <string name="scrobble_choose_format">בחר פורמט עבור %1$s.</string>
     <string name="scrobble_pinned">מוצמד</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">גילוי הז׳אנרים המובילים שלך</string>
+    <string name="scrobble_stats_genres_title">הטעם המוזיקלי שלך</string>
+    <string name="scrobble_stats_genres_source">%1$s · הערכה לפי האמנים המובילים שלך ב-Last.fm והתגיות הקהילתיות שלהם.</string>
+    <string name="scrobble_stats_genres_empty">עדיין אין תגיות ז׳אנר של Last.fm לאמנים האלה. הן יופיעו לאחר טעינת תגיות האמנים.</string>
+</resources>

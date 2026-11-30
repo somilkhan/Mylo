@@ -1592,4 +1592,8 @@
     <string name="scrobble_save_track_failed">Impossibile salvare il brano. Riprova.</string>
     <string name="scrobble_choose_format">Scegli un formato per %1$s.</string>
     <string name="scrobble_pinned">Fissata</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">Scopri i tuoi generi preferiti</string>
+    <string name="scrobble_stats_genres_title">I tuoi gusti musicali</string>
+    <string name="scrobble_stats_genres_source">%1$s · stimato in base ai tuoi artisti più ascoltati su Last.fm e ai loro tag della community.</string>
+    <string name="scrobble_stats_genres_empty">Non sono ancora disponibili tag di genere Last.fm per questi artisti. Appariranno quando i tag saranno caricati.</string>
+</resources>

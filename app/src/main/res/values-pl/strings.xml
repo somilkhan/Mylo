@@ -1699,4 +1699,8 @@
     <string name="scrobble_save_track_failed">Nie udało się zapisać utworu. Spróbuj ponownie.</string>
     <string name="scrobble_choose_format">Wybierz format dla: %1$s.</string>
     <string name="scrobble_pinned">Przypięta</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">Poznaj swoje najpopularniejsze gatunki</string>
+    <string name="scrobble_stats_genres_title">Twój gust muzyczny</string>
+    <string name="scrobble_stats_genres_source">%1$s · szacunek na podstawie najpopularniejszych wykonawców z Last.fm i ich tagów społeczności.</string>
+    <string name="scrobble_stats_genres_empty">Brak jeszcze tagów gatunków Last.fm dla tych wykonawców. Pojawią się po załadowaniu tagów wykonawców.</string>
+</resources>

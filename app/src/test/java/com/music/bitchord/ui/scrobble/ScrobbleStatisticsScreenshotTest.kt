@@ -17,8 +17,8 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import coil3.annotation.ExperimentalCoilApi
@@ -90,7 +90,7 @@ class ScrobbleStatisticsScreenshotTest {
         }
         compose.mainClock.advanceTimeBy(1_000)
         compose.waitForIdle()
-        compose.onNodeWithContentDescription("212 Artists").performClick()
+        compose.onNodeWithTag("stats-artist-count").performClick()
         compose.onNodeWithText(compose.activity.getString(R.string.scrobble_stats_genres_title)).assertIsDisplayed()
     }
     @Test fun lightCompactDefault() = capture("stats_light_compact", sampleState(), darkTheme = false, assertCompact = true)

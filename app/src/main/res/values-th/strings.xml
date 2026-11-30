@@ -1625,4 +1625,8 @@
     <string name="scrobble_save_track_failed">บันทึกเพลงไม่สำเร็จ ลองอีกครั้ง</string>
     <string name="scrobble_choose_format">เลือกรูปแบบสำหรับ %1$s</string>
     <string name="scrobble_pinned">ปักหมุดแล้ว</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">สำรวจแนวเพลงยอดนิยมของคุณ</string>
+    <string name="scrobble_stats_genres_title">รสนิยมทางดนตรีของคุณ</string>
+    <string name="scrobble_stats_genres_source">%1$s · ประมาณจากศิลปินยอดนิยมบน Last.fm และแท็กชุมชนของศิลปินเหล่านั้น</string>
+    <string name="scrobble_stats_genres_empty">ยังไม่มีแท็กแนวเพลง Last.fm สำหรับศิลปินเหล่านี้ แท็กจะแสดงเมื่อโหลดข้อมูลศิลปินแล้ว</string>
+</resources>

@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -385,11 +386,11 @@ private fun androidx.compose.foundation.layout.RowScope.Metric(value: String, la
     Column(
         Modifier
             .weight(1f)
-            .then(if (onClick != null) Modifier.heightIn(min = 48.dp).clickable(
-                role = Role.Button,
-                onClickLabel = showGenres,
-                onClick = onClick,
-            ) else Modifier)
+            .then(if (onClick != null) Modifier
+                .heightIn(min = 48.dp)
+                .testTag("stats-artist-count")
+                .clickable(role = Role.Button, onClickLabel = showGenres, onClick = onClick)
+            else Modifier)
             .semantics(mergeDescendants = true) { contentDescription = "$value $label" },
     ) {
         Text(

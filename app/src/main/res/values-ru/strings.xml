@@ -1692,4 +1692,8 @@
     <string name="scrobble_save_track_failed">Не удалось сохранить трек. Попробуйте ещё раз.</string>
     <string name="scrobble_choose_format">Выберите формат для «%1$s».</string>
     <string name="scrobble_pinned">Закреплён</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">Ваши популярные жанры</string>
+    <string name="scrobble_stats_genres_title">Ваш музыкальный вкус</string>
+    <string name="scrobble_stats_genres_source">%1$s · оценка по популярным артистам Last.fm и их тегам сообщества.</string>
+    <string name="scrobble_stats_genres_empty">Для этих артистов пока нет жанровых тегов Last.fm. Они появятся после загрузки тегов артистов.</string>
+</resources>
