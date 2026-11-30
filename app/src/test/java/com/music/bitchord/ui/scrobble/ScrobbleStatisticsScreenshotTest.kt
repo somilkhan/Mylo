@@ -91,6 +91,8 @@ class ScrobbleStatisticsScreenshotTest {
         compose.mainClock.advanceTimeBy(1_000)
         compose.waitForIdle()
         compose.onAllNodesWithTag("stats-artist-count").get(0).performClick()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
         compose.onNodeWithText(compose.activity.getString(R.string.scrobble_stats_genres_title)).assertIsDisplayed()
     }
     @Test fun lightCompactDefault() = capture("stats_light_compact", sampleState(), darkTheme = false, assertCompact = true)
