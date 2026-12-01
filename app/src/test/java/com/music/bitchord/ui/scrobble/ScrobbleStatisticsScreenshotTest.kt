@@ -17,7 +17,6 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -96,7 +95,7 @@ class ScrobbleStatisticsScreenshotTest {
         compose.waitForIdle()
         // Dialog content is hosted in a separate window; Robolectric composes
         // it but reports its bounds as not displayed in the activity window.
-        compose.onNodeWithText(compose.activity.getString(R.string.scrobble_stats_genres_title)).assertExists()
+        compose.onNodeWithText(compose.activity.getString(R.string.scrobble_stats_genres_title)).fetchSemanticsNode()
     }
     @Test fun lightCompactDefault() = capture("stats_light_compact", sampleState(), darkTheme = false, assertCompact = true)
     @Test fun failedWithoutSavedData() = capture(
