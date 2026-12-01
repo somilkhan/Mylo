@@ -56,6 +56,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -256,7 +257,11 @@ internal fun ScrobbleStatisticsScreen(
         color = MaterialTheme.colorScheme.background,
         contentColor = MaterialTheme.colorScheme.onBackground,
     ) {
-        Box(Modifier.fillMaxSize()) {
+        Box(
+            Modifier.fillMaxSize().then(
+                if (genreDialogOpen) Modifier.testTag("stats-genre-dialog-open") else Modifier
+            ),
+        ) {
             Column(Modifier.fillMaxSize().nestedScroll(fold.connection)) {
                 StatsHeader(
                     topPadding = contentPadding.calculateTopPadding(),
