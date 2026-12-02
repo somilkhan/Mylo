@@ -58,4 +58,32 @@ class ListenBrainzManagerTest {
     fun malformedJsonIsReportedByPureParser() {
         ListenBrainzParser.recentListens("not-json")
     }
+
+    @Test
+    fun statsUsernameIsEncodedAsOnePathSegment() {
+        val url = ListenBrainzManager.apiUrl(
+            listOf("1", "stats", "user", "alice/music", "artists"),
+            mapOf("range" to "all_time"),
+        )
+
+        assertEquals("/1/stats/user/alice%2Fmusic/artists", url.encodedPath)
+        assertEquals("all_time", url.queryParameter("range"))
+    }
+
+    @Test
+    fun htmlVerificationPageIsReportedAsUpstreamApiFailureNotMalformedJson() {
+        val error = ListenBrainzManager.nonJsonResponseError(
+            200,
+            "text/html; charset=utf-8",
+            "<!DOCTYPE html><html><head></head></html>",
+        )
+
+        assertEquals(true, error?.contains("HTML verification/error page") == true)
+        assertEquals(true, error?.contains("retry later") == true)
+    }
+
+    @Test
+    fun jsonContentIsNotMistakenForAnHtmlError() {
+        assertEquals(null, ListenBrainzManager.nonJsonResponseError(200, "application/json", "{\"payload\":{}}"))
+    }
 }

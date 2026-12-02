@@ -176,12 +176,12 @@ object ListenBrainzManager {
     /** Resolve the public account name from the saved user token. */
     suspend fun validateToken(token: String): ListenBrainzResult<String> {
         if (token.isBlank()) return ListenBrainzResult(null, 401, "ListenBrainz token is missing")
-        return get("/1/validate-token", emptyMap(), ListenBrainzParser::validatedUsername, token)
+        return get(listOf("1", "validate-token"), emptyMap(), ListenBrainzParser::validatedUsername, token)
     }
 
     /** Recent history API; the endpoint limits count to 1000. */
     suspend fun getRecentListens(username: String, count: Int = 100): ListenBrainzResult<List<ListenBrainzListen>> =
-        get("/1/user/${encodePath(username)}/listens", mapOf("count" to count.coerceIn(1, 1000).toString()), ListenBrainzParser::recentListens)
+        get(listOf("1", "user", username, "listens"), mapOf("count" to count.coerceIn(1, 1000).toString()), ListenBrainzParser::recentListens)
 
     suspend fun getArtists(username: String, count: Int = 25, offset: Int = 0, range: String? = null): ListenBrainzResult<List<ListenBrainzArtistStat>> =
         getStats(username, "artists", count, offset, range, ListenBrainzParser::artists)
@@ -197,28 +197,57 @@ object ListenBrainzManager {
     private suspend fun <T> getStats(username: String, endpoint: String, count: Int, offset: Int, range: String?, parse: (String) -> T): ListenBrainzResult<T> {
         val args = mutableMapOf("count" to count.coerceAtLeast(1).toString(), "offset" to offset.coerceAtLeast(0).toString())
         range?.takeIf(String::isNotBlank)?.let { args["range"] = it }
-        return get("/1/stats/user/${encodePath(username)}/$endpoint", args, parse)
+        return get(listOf("1", "stats", "user", username, endpoint), args, parse)
     }
 
-    private suspend fun <T> get(path: String, params: Map<String, String>, parse: (String) -> T, token: String? = null): ListenBrainzResult<T> = withContext(Dispatchers.IO) {
+    private suspend fun <T> get(pathSegments: List<String>, params: Map<String, String>, parse: (String) -> T, token: String? = null): ListenBrainzResult<T> = withContext(Dispatchers.IO) {
         try {
             awaitRequestSlot()
-            val url = okhttp3.HttpUrl.Builder().scheme("https").host("api.listenbrainz.org").addPathSegments(path.removePrefix("/")).apply {
-                params.forEach { (k, v) -> addQueryParameter(k, v) }
-            }.build()
-            val request = Request.Builder().url(url).get().header("User-Agent", USER_AGENT)
+            val url = apiUrl(pathSegments, params)
+            val request = Request.Builder().url(url).get()
+                .header("Accept", "application/json")
+                .header("User-Agent", USER_AGENT)
             token?.let { request.header("Authorization", "Token $it") }
             val req = request.build()
             Http.client.newCall(req).execute().use { response ->
                 captureReset(response.header("X-RateLimit-Reset-In"))
                 val text = response.body?.string().orEmpty()
-                if (!response.isSuccessful) ListenBrainzResult(null, response.code, "ListenBrainz HTTP ${response.code}")
-                else try { ListenBrainzResult(parse(if (response.code == 204) "{}" else text), response.code) }
-                catch (e: Exception) { ListenBrainzResult(null, response.code, "Invalid ListenBrainz response: ${e.message}") }
+                if (!response.isSuccessful) {
+                    ListenBrainzResult(null, response.code, "ListenBrainz HTTP ${response.code}")
+                } else {
+                    val bodyError = if (response.code == 204) null
+                    else nonJsonResponseError(response.code, response.header("Content-Type"), text)
+                    if (bodyError != null) {
+                        ListenBrainzResult(null, response.code, bodyError)
+                    } else try {
+                        ListenBrainzResult(parse(if (response.code == 204) "{}" else text), response.code)
+                    } catch (e: Exception) {
+                        ListenBrainzResult(null, response.code, "Invalid ListenBrainz JSON response: ${e.message?.substringBefore(" JSON input:") ?: "malformed JSON"}")
+                    }
+                }
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (e: Exception) { ListenBrainzResult(null, null, e.message ?: "ListenBrainz request failed") }
+    }
+
+    internal fun apiUrl(pathSegments: List<String>, params: Map<String, String>): okhttp3.HttpUrl =
+        okhttp3.HttpUrl.Builder().scheme("https").host("api.listenbrainz.org").apply {
+            pathSegments.forEach { addPathSegment(it) }
+            params.forEach { (key, value) -> addQueryParameter(key, value) }
+        }.build()
+
+    internal fun nonJsonResponseError(statusCode: Int, contentType: String?, body: String): String? {
+        val trimmed = body.trimStart()
+        if (trimmed.startsWith("{") || trimmed.startsWith("[")) return null
+        val isHtml = contentType?.contains("text/html", ignoreCase = true) == true ||
+            trimmed.startsWith("<!doctype html", ignoreCase = true) ||
+            trimmed.startsWith("<html", ignoreCase = true)
+        return if (isHtml) {
+            "ListenBrainz returned an HTML verification/error page (HTTP $statusCode) instead of API JSON. The API endpoint is temporarily unavailable; retry later."
+        } else {
+            "ListenBrainz returned a non-JSON response (HTTP $statusCode${contentType?.let { ", $it" }.orEmpty()})."
+        }
     }
 
     private suspend fun awaitRequestSlot() = requestMutex.withLock {
@@ -233,8 +262,6 @@ object ListenBrainzManager {
         val seconds = value?.trim()?.toLongOrNull()?.coerceAtLeast(0L) ?: return
         serverResetAt.set(System.nanoTime() / 1_000_000L + seconds * 1_000L)
     }
-    private fun encodePath(value: String): String = java.net.URLEncoder.encode(value, Charsets.UTF_8.name()).replace("+", "%20")
-
     private fun parseDurationMs(text: String?): Long {
         if (text == null) return 0L
         val parts = text.split(":")

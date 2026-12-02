@@ -28,4 +28,20 @@ class LibreFMTest {
         assertFalse(result.isSuccess)
         assertTrue(result.exceptionOrNull() is IllegalArgumentException)
     }
+
+    @Test
+    fun nestedGnuFmErrorRetainsItsActualCodeAndMessage() {
+        val error = LibreFM.parseApiError("""{"error":{"#text":"Invalid resource specified","code":"7"}}""")
+
+        assertEquals(7, error?.code)
+        assertEquals("Invalid resource specified", error?.message)
+    }
+
+    @Test
+    fun flatLastFmStyleErrorRemainsSupported() {
+        val error = LibreFM.parseApiError("""{"error":16,"message":"Temporary backend error"}""")
+
+        assertEquals(16, error?.code)
+        assertEquals("Temporary backend error", error?.message)
+    }
 }

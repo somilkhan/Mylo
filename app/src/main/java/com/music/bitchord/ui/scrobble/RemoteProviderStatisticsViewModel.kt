@@ -91,18 +91,28 @@ internal class RemoteProviderStatisticsViewModel : ViewModel() {
 
     private suspend fun loadLibre(username: String, period: com.music.bitchord.data.scrobbling.LastFmStatsPeriod): RemoteProviderStatsUiState {
         val periodArg = period.apiValue
-        val profile = LibreFM.getUserStats(username).getOrThrow()
-        val artists = LibreFM.getTopArtistsChart(username, periodArg, 25).getOrThrow().items
-        val tracks = LibreFM.getTopTracksChart(username, periodArg, 25).getOrThrow().items
-        val recent = LibreFM.getRecentTracks(username, limit = 50, page = 1).getOrThrow().items
+        val errors = mutableListOf<String>()
+        val profile = capture("Profile totals", errors) { LibreFM.getUserStats(username).getOrThrow() }
+        val artists = capture("Top artists", errors) {
+            LibreFM.getTopArtistsChart(username, periodArg, 25).getOrThrow().items
+        }.orEmpty()
+        val tracks = capture("Top tracks", errors) {
+            LibreFM.getTopTracksChart(username, periodArg, 25).getOrThrow().items
+        }.orEmpty()
+        val recent = capture("Recent listens", errors) {
+            LibreFM.getRecentTracks(username, limit = 50, page = 1).getOrThrow().items
+        }.orEmpty()
+        val hasData = profile != null || artists.isNotEmpty() || tracks.isNotEmpty() || recent.isNotEmpty()
         return RemoteProviderStatsUiState(
             provider = StatsProvider.LIBRE_FM,
             connected = true,
             username = username,
+            failed = !hasData && errors.isNotEmpty(),
             profile = profile,
             recent = recent,
             topArtists = artists,
             topTracks = tracks,
+            error = errors.takeIf { it.isNotEmpty() }?.joinToString("\n"),
         )
     }
 
@@ -120,14 +130,25 @@ internal class RemoteProviderStatisticsViewModel : ViewModel() {
             com.music.bitchord.data.scrobbling.LastFmStatsPeriod.YEAR -> "year"
             com.music.bitchord.data.scrobbling.LastFmStatsPeriod.OVERALL -> "all_time"
         }
-        val artists = ListenBrainzManager.getArtists(username, count = 25, range = range).required()
-        val recordings = ListenBrainzManager.getRecordings(username, count = 25, range = range).required()
-        val releases = ListenBrainzManager.getReleases(username, count = 25, range = range).required()
-        val listens = ListenBrainzManager.getRecentListens(username, count = 50).required()
+        val errors = mutableListOf<String>()
+        val listens = capture("Recent listens", errors) {
+            ListenBrainzManager.getRecentListens(username, count = 50).required()
+        }.orEmpty()
+        val artists = capture("Top artists", errors) {
+            ListenBrainzManager.getArtists(username, count = 25, range = range).required()
+        }.orEmpty()
+        val recordings = capture("Top tracks", errors) {
+            ListenBrainzManager.getRecordings(username, count = 25, range = range).required()
+        }.orEmpty()
+        val releases = capture("Top releases", errors) {
+            ListenBrainzManager.getReleases(username, count = 25, range = range).required()
+        }.orEmpty()
+        val hasData = listens.isNotEmpty() || artists.isNotEmpty() || recordings.isNotEmpty() || releases.isNotEmpty()
         return RemoteProviderStatsUiState(
             provider = StatsProvider.LISTEN_BRAINZ,
             connected = true,
             username = username,
+            failed = !hasData && errors.isNotEmpty(),
             recent = listens.mapNotNull { listen ->
                 val at = listen.listenedAt?.div(1_000L) ?: return@mapNotNull null
                 LastFM.RecentTrack(listen.track, listen.artist, null, at, album = listen.release)
@@ -135,8 +156,19 @@ internal class RemoteProviderStatisticsViewModel : ViewModel() {
             topArtists = artists.map { LastFM.RankedArtist(it.name, it.listenCount, null) },
             topTracks = recordings.map { LastFM.RankedTrack(it.name, "", it.listenCount, null) },
             topAlbums = releases.map { LastFM.RankedAlbum(it.name, "", it.listenCount, null) },
+            error = errors.takeIf { it.isNotEmpty() }?.joinToString("\n"),
         )
     }
+
+    private suspend fun <T> capture(label: String, errors: MutableList<String>, block: suspend () -> T): T? =
+        try {
+            block()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            errors += "$label: ${error.message ?: "request failed"}"
+            null
+        }
 
     private fun <T> com.music.bitchord.data.scrobbling.ListenBrainzResult<T>.required(): T {
         val response = this

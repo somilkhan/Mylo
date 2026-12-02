@@ -563,6 +563,17 @@ private fun LazyListScope.remoteProviderStats(
             )
         }
         else -> {
+            if (!state.error.isNullOrBlank()) {
+                item(key = "provider-partial-warning") {
+                    StatsMessage(
+                        icon = SfIcons.ErrorOutline,
+                        title = stringResource(R.string.scrobble_stats_provider_partial_title, state.provider.label),
+                        body = state.error,
+                        action = stringResource(R.string.retry),
+                        onAction = onRetry,
+                    )
+                }
+            }
             item(key = "provider-account") {
                 Column(Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER, vertical = 12.dp)) {
                     Text(state.provider.label, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)

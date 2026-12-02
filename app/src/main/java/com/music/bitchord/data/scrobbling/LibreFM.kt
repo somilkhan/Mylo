@@ -13,6 +13,7 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.isSuccess
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -143,7 +144,7 @@ object LibreFM {
     /** GNU FM currently implements `user.getinfo`; returns remote Libre.fm totals only. */
     suspend fun getUserStats(username: String): Result<LastFM.UserStats> = result {
         val user = requireUsername(username)
-        parseLastFmUserStats(postAndRead("user.getinfo", extra = mapOf("user" to user)))
+        parseLastFmUserStats(postStatsAndRead("user.getinfo", extra = mapOf("user" to user)))
             ?: error("Libre.fm returned an invalid user profile")
     }
 
@@ -156,7 +157,7 @@ object LibreFM {
     ): Result<LastFM.PagedResult<LastFM.RankedArtist>> = result {
         requirePeriod(period)
         parseLastFmTopArtistsPage(
-            postAndRead("user.gettopartists", extra = chartParams(username, period, limit, page)),
+            postStatsAndRead("user.gettopartists", extra = chartParams(username, period, limit, page)),
         )
     }
 
@@ -168,7 +169,7 @@ object LibreFM {
     ): Result<LastFM.PagedResult<LastFM.RankedTrack>> = result {
         requirePeriod(period)
         parseLastFmTopTracksPage(
-            postAndRead("user.gettoptracks", extra = chartParams(username, period, limit, page)),
+            postStatsAndRead("user.gettoptracks", extra = chartParams(username, period, limit, page)),
         )
     }
 
@@ -181,7 +182,7 @@ object LibreFM {
     ): Result<LastFM.PagedResult<LastFM.RecentTrack>> = result {
         requireUsername(username)
         require(limit in 1..200 && page >= 1) { "Invalid Libre.fm history page" }
-        val response = postAndRead(
+        val response = postStatsAndRead(
             "user.getrecenttracks",
             extra = buildMap {
                 put("user", username.trim())
@@ -192,6 +193,36 @@ object LibreFM {
             },
         )
         parseLastFmRecentTracksPage(response)
+    }
+
+    /** GNU FM exposes API errors as {"error":{"code":"…","#text":"…"}}. */
+    internal fun parseApiError(body: String): LibreFmException? {
+        val root = runCatching { json.parseToJsonElement(body) as? JsonObject }.getOrNull() ?: return null
+        val error = root["error"] ?: return null
+        val errorObject = error as? JsonObject
+        val code = errorObject?.get("code")?.stringValue()?.toIntOrNull()
+            ?: runCatching { error.jsonPrimitive.content.toInt() }.getOrNull()
+            ?: 16
+        val message = errorObject?.get("#text")?.stringValue()
+            ?: root["message"]?.stringValue()
+            ?: "Libre.fm API error $code"
+        return LibreFmException(code, message)
+    }
+
+    private fun kotlinx.serialization.json.JsonElement.stringValue(): String? =
+        runCatching { jsonPrimitive.contentOrNull }.getOrNull()
+
+    /** Code 16 is a transient API-side error. Read-only Stats methods are safe to retry once. */
+    private suspend fun postStatsAndRead(method: String, extra: Map<String, String>): String {
+        repeat(2) { attempt ->
+            try {
+                return postAndRead(method, extra = extra)
+            } catch (error: LibreFmException) {
+                if (error.code != 16 || attempt == 1) throw error
+                delay(750L)
+            }
+        }
+        error("Libre.fm Stats request failed")
     }
 
     private fun chartParams(username: String, period: String, limit: Int, page: Int): Map<String, String> {
@@ -241,12 +272,7 @@ object LibreFM {
         }
         val body = response.bodyAsText()
         if (!response.status.isSuccess()) throw LibreFmException(response.status.value, response.status.description)
-        val root = runCatching { json.parseToJsonElement(body) as? JsonObject }.getOrNull()
-        root?.get("error")?.let { errorElement ->
-            val code = runCatching { errorElement.jsonPrimitive.content.toInt() }.getOrDefault(16)
-            val message = root["message"]?.jsonPrimitive?.contentOrNull ?: "Libre.fm API error $code"
-            throw LibreFmException(code, message)
-        }
+        parseApiError(body)?.let { throw it }
         return body
     }
 

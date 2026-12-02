@@ -1558,6 +1558,7 @@
     <string name="scrobble_stats_connect_provider_body">Connect %1$s in Account &amp; Scrobbling to view its remote listening history and statistics.</string>
     <string name="scrobble_stats_provider_failed_title">Statistics unavailable from %1$s</string>
     <string name="scrobble_stats_provider_failed_body">The remote service could not return statistics right now.</string>
+    <string name="scrobble_stats_provider_partial_title">Some %1$s data could not be loaded</string>
     <string name="scrobble_stats_remote_totals">%1$s remote scrobbles · %2$s artists · %3$s tracks</string>
     <string name="scrobble_stats_remote_empty">No remote listening history or statistics are available for this period.</string>
     <string name="scrobble_stats_top_releases">Top releases</string>
