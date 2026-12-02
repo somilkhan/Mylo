@@ -76,7 +76,7 @@ class ScrobbleTimingTest {
     fun listenBrainzUsesHalfTrackOrFourMinutesWithoutLastFmMinimum() {
         assertFalse(ScrobbleTiming.isListenBrainzCountable(9_999L, 20))
         assertTrue(ScrobbleTiming.isListenBrainzCountable(10_000L, 20))
-        assertTrue(ScrobbleTiming.isListenBrainzCountable(120_000L, 600))
+        assertFalse(ScrobbleTiming.isListenBrainzCountable(120_000L, 600))
         assertFalse(ScrobbleTiming.isListenBrainzCountable(239_999L, 1_200))
         assertTrue(ScrobbleTiming.isListenBrainzCountable(240_000L, 1_200))
         assertFalse(ScrobbleTiming.isListenBrainzCountable(239_999L, null))

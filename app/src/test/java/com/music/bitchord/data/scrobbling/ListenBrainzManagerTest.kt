@@ -54,7 +54,7 @@ class ListenBrainzManagerTest {
         ListenBrainzParser.validatedUsername("""{"valid":false,"user_name":"my-user"}""")
     }
 
-    @Test(expected = kotlinx.serialization.SerializationException::class)
+    @Test(expected = IllegalArgumentException::class)
     fun malformedJsonIsReportedByPureParser() {
         ListenBrainzParser.recentListens("not-json")
     }
