@@ -22,4 +22,30 @@ class ListenBrainzManagerTest {
     fun plainTextIsUnchanged() {
         assertEquals("Hello World", ListenBrainzManager.escapeJson("Hello World"))
     }
+
+    @Test
+    fun parsesRecentListensAndSkipsEntriesMissingRequiredMetadata() {
+        val body = """{"payload":{"listens":[{"listened_at":123,"track_metadata":{"artist_name":"A","track_name":"T","release_name":"R","additional_info":{"recording_msid":"id"}}},{"track_metadata":{"track_name":"missing artist"}}]}}"""
+        val result = ListenBrainzParser.recentListens(body)
+        assertEquals(1, result.size)
+        assertEquals("A", result.single().artist)
+        assertEquals("T", result.single().track)
+        assertEquals("R", result.single().release)
+        assertEquals("id", result.single().recordingMsid)
+        assertEquals(123_000L, result.single().listenedAt)
+    }
+
+    @Test
+    fun parsesStatsWithAbsentOptionalFieldsAndEmptyResponse() {
+        assertEquals(0, ListenBrainzParser.artists("{}\n").size)
+        val result = ListenBrainzParser.artists("""{"payload":{"data":{"artists":[{"artist_name":"A","listen_count":8}]}}}""")
+        assertEquals("A", result.single().name)
+        assertEquals(8L, result.single().listenCount)
+        assertEquals(null, result.single().artistMbid)
+    }
+
+    @Test(expected = kotlinx.serialization.SerializationException::class)
+    fun malformedJsonIsReportedByPureParser() {
+        ListenBrainzParser.recentListens("not-json")
+    }
 }

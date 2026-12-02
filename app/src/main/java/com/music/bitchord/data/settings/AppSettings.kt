@@ -813,6 +813,12 @@ object AppSettings {
     val listenBrainzEnabled = MutableStateFlow(false)
     val listenBrainzToken = MutableStateFlow("")
     val listenBrainzPrimaryArtistOnly = MutableStateFlow(false)
+    val libreFmEnabled = MutableStateFlow(false)
+    val libreFmUsername = MutableStateFlow("")
+    val libreFmSessionKey = MutableStateFlow("")
+    val libreFmScrobbleEnabled = MutableStateFlow(false)
+    val libreFmNowPlaying = MutableStateFlow(false)
+    val libreFmPrimaryArtistOnly = MutableStateFlow(false)
     val spotifySpdcToken = MutableStateFlow("")
 
     // ── Discord Rich Presence ───────────────────────────────────────────
@@ -1188,6 +1194,12 @@ object AppSettings {
         listenBrainzEnabled.value = prefs.getBoolean(KEY_LISTENBRAINZ_ENABLED, false)
         listenBrainzToken.value = secret(KEY_LISTENBRAINZ_TOKEN)
         listenBrainzPrimaryArtistOnly.value = prefs.getBoolean(KEY_LISTENBRAINZ_PRIMARY_ARTIST_ONLY, false)
+        libreFmEnabled.value = prefs.getBoolean(KEY_LIBREFM_ENABLED, false)
+        libreFmUsername.value = prefs.getString(KEY_LIBREFM_USERNAME, "").orEmpty()
+        libreFmSessionKey.value = secret(KEY_LIBREFM_SESSION_KEY)
+        libreFmScrobbleEnabled.value = prefs.getBoolean(KEY_LIBREFM_SCROBBLE_ENABLED, false)
+        libreFmNowPlaying.value = prefs.getBoolean(KEY_LIBREFM_NOW_PLAYING, false)
+        libreFmPrimaryArtistOnly.value = prefs.getBoolean(KEY_LIBREFM_PRIMARY_ARTIST_ONLY, false)
         spotifySpdcToken.value = secret(KEY_SPOTIFY_SPDC_TOKEN)
         replayGenres.value = prefs.getBoolean(KEY_REPLAY_GENRES, true)
         filterNonMusicAudio.value = prefs.getBoolean(KEY_FILTER_NON_MUSIC_AUDIO, true)
@@ -2032,6 +2044,46 @@ object AppSettings {
         prefs.edit().putBoolean(KEY_LISTENBRAINZ_PRIMARY_ARTIST_ONLY, value).apply()
     }
 
+    fun setLibreFmEnabled(value: Boolean) {
+        libreFmEnabled.value = value
+        prefs.edit().putBoolean(KEY_LIBREFM_ENABLED, value).apply()
+    }
+
+    fun setLibreFmUsername(value: String) {
+        val normalized = value.trim()
+        if (libreFmUsername.value.isNotBlank() && !libreFmUsername.value.equals(normalized, ignoreCase = true)) {
+            ScrobbleRetry.clearLibreFm()
+        }
+        libreFmUsername.value = normalized
+        prefs.edit().putString(KEY_LIBREFM_USERNAME, normalized).apply()
+    }
+
+    fun setLibreFmSessionKey(value: String) {
+        libreFmSessionKey.value = value
+        putSecret(KEY_LIBREFM_SESSION_KEY, value)
+        if (value.isBlank()) {
+            setLibreFmEnabled(false)
+            setLibreFmScrobbleEnabled(false)
+            setLibreFmNowPlaying(false)
+            ScrobbleRetry.clearLibreFm()
+        }
+    }
+
+    fun setLibreFmScrobbleEnabled(value: Boolean) {
+        libreFmScrobbleEnabled.value = value
+        prefs.edit().putBoolean(KEY_LIBREFM_SCROBBLE_ENABLED, value).apply()
+    }
+
+    fun setLibreFmNowPlaying(value: Boolean) {
+        libreFmNowPlaying.value = value
+        prefs.edit().putBoolean(KEY_LIBREFM_NOW_PLAYING, value).apply()
+    }
+
+    fun setLibreFmPrimaryArtistOnly(value: Boolean) {
+        libreFmPrimaryArtistOnly.value = value
+        prefs.edit().putBoolean(KEY_LIBREFM_PRIMARY_ARTIST_ONLY, value).apply()
+    }
+
     /** Writes through to the encrypted store; pass "" to disconnect. */
     fun setDiscordToken(value: String) {
         discordToken.value = value
@@ -2362,6 +2414,7 @@ object AppSettings {
         KEY_LASTFM_API_KEY,
         KEY_LASTFM_SECRET,
         KEY_LISTENBRAINZ_TOKEN,
+        KEY_LIBREFM_SESSION_KEY,
         KEY_SPOTIFY_SPDC_TOKEN,
     )
 
@@ -2529,6 +2582,12 @@ object AppSettings {
     private const val KEY_LISTENBRAINZ_ENABLED = "listenbrainz_enabled"
     private const val KEY_LISTENBRAINZ_TOKEN = "listenbrainz_token"
     private const val KEY_LISTENBRAINZ_PRIMARY_ARTIST_ONLY = "listenbrainz_primary_artist_only"
+    private const val KEY_LIBREFM_ENABLED = "librefm_enabled"
+    private const val KEY_LIBREFM_USERNAME = "librefm_username"
+    private const val KEY_LIBREFM_SESSION_KEY = "librefm_session_key"
+    private const val KEY_LIBREFM_SCROBBLE_ENABLED = "librefm_scrobble_enabled"
+    private const val KEY_LIBREFM_NOW_PLAYING = "librefm_now_playing"
+    private const val KEY_LIBREFM_PRIMARY_ARTIST_ONLY = "librefm_primary_artist_only"
     private const val KEY_SPOTIFY_SPDC_TOKEN = "spotify_spdc_token"
 
     private const val KEY_DISCORD_USERNAME = "discord_username"
@@ -2548,6 +2607,5 @@ object AppSettings {
     private const val KEY_DISCORD_INFO_DISMISSED = "discord_info_dismissed"
     private const val KEY_LAST_VERSION_CODE = "last_version_code"
 }
-
 
 

@@ -51,7 +51,23 @@ internal object ScrobbleTiming {
         return isListenCountable(endMillis - startMillis, durationSeconds)
     }
 
+    /** ListenBrainz's rule is distinct from Last.fm: half the track or four minutes, whichever is lower. */
+    fun isListenBrainzCountable(playedMillis: Long, durationSeconds: Int?): Boolean {
+        if (playedMillis < 0L) return false
+        val thresholdMillis = durationSeconds?.takeIf { it > 0 }
+            ?.let { minOf(it * 500L, LISTENBRAINZ_MAX_THRESHOLD_MS) }
+            ?: LISTENBRAINZ_MAX_THRESHOLD_MS
+        return playedMillis >= thresholdMillis
+    }
+
+    fun isListenBrainzFinishedCountable(startMillis: Long, endMillis: Long, durationMillis: Long?): Boolean {
+        if (endMillis < startMillis) return false
+        val durationSeconds = durationMillis?.takeIf { it > 0L }?.div(1000L)?.toInt()
+        return isListenBrainzCountable(endMillis - startMillis, durationSeconds)
+    }
+
     const val DEFAULT_MIN_SECONDS = 30
     const val DEFAULT_PERCENT = 0.5f
     const val DEFAULT_MAX_SECONDS = 180
+    private const val LISTENBRAINZ_MAX_THRESHOLD_MS = 240_000L
 }

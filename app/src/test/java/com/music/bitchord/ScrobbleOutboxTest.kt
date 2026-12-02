@@ -210,6 +210,25 @@ class ScrobbleOutboxTest {
         }
 
     @Test
+    fun `Libre fm failure is isolated from simultaneous Last fm and ListenBrainz delivery`() =
+        runTest {
+            val outbox = box(FakeStore())
+            outbox.enqueue(event(provider = ScrobbleProvider.LASTFM, account = "lastfm:alice"))
+            outbox.enqueue(event(provider = ScrobbleProvider.LIBREFM, account = "librefm:alice", track = "Libre"))
+            outbox.enqueue(event(provider = ScrobbleProvider.LISTENBRAINZ, account = "listenbrainz:abc", track = "Brainz"))
+
+            val result = outbox.drain(setOf("lastfm:alice", "librefm:alice", "listenbrainz:abc")) { queued ->
+                if (queued.provider == ScrobbleProvider.LIBREFM) ScrobbleDelivery.Transient("Libre.fm offline")
+                else ScrobbleDelivery.Sent
+            }
+
+            assertEquals(2, result.sent)
+            assertEquals(0, result.dropped)
+            assertEquals(1, result.retrying)
+            assertEquals(ScrobbleProvider.LIBREFM, outbox.snapshot().single().provider)
+        }
+
+    @Test
     fun `a drain only sends the current account's listens`() =
         runTest {
             val outbox = box(FakeStore())

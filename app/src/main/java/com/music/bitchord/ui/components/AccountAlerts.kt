@@ -117,6 +117,8 @@ fun LastfmLoginAlert(
     loading: Boolean,
     onSignIn: () -> Unit,
     onDismiss: () -> Unit,
+    title: String? = null,
+    description: String? = null,
 ) {
     AlertScaffold(hazeState = hazeState, onDismiss = onDismiss) {
         Column(
@@ -126,13 +128,13 @@ fun LastfmLoginAlert(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = stringResource(R.string.lastfm_login),
+                text = title ?: stringResource(R.string.lastfm_login),
                 style = MaterialTheme.typography.bodyLarge.copy(fontSize = 17.sp, fontWeight = FontWeight.W600),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
             )
             Text(
-                text = error ?: stringResource(R.string.lastfm_login_description),
+                text = error ?: description ?: stringResource(R.string.lastfm_login_description),
                 modifier = Modifier.padding(top = 4.dp, bottom = 14.dp),
                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp, lineHeight = 17.sp),
                 color = if (error != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
