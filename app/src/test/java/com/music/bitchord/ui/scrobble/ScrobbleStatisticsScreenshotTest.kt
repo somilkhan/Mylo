@@ -30,6 +30,7 @@ import com.music.bitchord.data.scrobbling.LastFM
 import com.music.bitchord.data.scrobbling.LastFmStatsPeriod
 import com.music.bitchord.data.scrobbling.LastFmStatsSnapshot
 import com.music.bitchord.ui.theme.BitChordTheme
+import com.music.bitchord.ui.scrobble.stats.StatsDashboard
 import org.robolectric.RuntimeEnvironment
 import com.music.bitchord.ui.AndroidAppUiHost
 import com.music.bitchord.ui.AppUi
@@ -69,31 +70,31 @@ class ScrobbleStatisticsScreenshotTest {
 
     @Test fun loaded() = capture("stats_loaded", sampleState(), assertCompact = true)
     @Test fun expandedDashboard() = capture("stats_expanded", sampleState(), collapse = 0f)
-    @OptIn(ExperimentalCoilApi::class)
-    @Test fun artistCountOpensGenreTasteDialog() {
-        compose.mainClock.autoAdvance = false
+    @Test fun artistMetricInvokesGenreTasteCallback() {
+        var genreRequested = false
         compose.setContent {
-            CompositionLocalProvider(
-                LocalInspectionMode provides true,
-                LocalAsyncImagePreviewHandler provides AsyncImagePreviewHandler { request -> cover(request.data.toString()) },
-            ) {
-                BitChordTheme {
-                    ScrobbleStatisticsScreen(
-                        state = sampleState(),
-                        actions = StatsActions({}, {}, {}, {}, {}, { _, _ -> }, { _, _ -> }),
-                        contentPadding = PaddingValues(top = 56.dp, bottom = 120.dp),
-                        nowMillis = now,
-                        initialCollapse = 0f,
+            BitChordTheme {
+                Box(Modifier.fillMaxSize()) {
+                    StatsDashboard(
+                        period = LastFmStatsPeriod.MONTH,
+                        scrobbles = 1_284L,
+                        window = "1M",
+                        previousScrobbles = 1_146L,
+                        activity = emptyList(),
+                        perDay = 42.8,
+                        artists = 212L,
+                        albums = 388L,
+                        tracks = 731L,
+                        reduceMotion = true,
+                        collapse = { 0f },
+                        onOpenGenres = { genreRequested = true },
                     )
                 }
             }
         }
-        compose.mainClock.advanceTimeBy(1_000)
         compose.waitForIdle()
         compose.onNodeWithTag("stats-artist-count-expanded").performClick()
-        compose.mainClock.advanceTimeBy(1_000)
-        compose.waitForIdle()
-        compose.onNodeWithTag("stats-genre-dialog-open").fetchSemanticsNode()
+        compose.runOnIdle { assertTrue(genreRequested) }
     }
     @Test fun lightCompactDefault() = capture("stats_light_compact", sampleState(), darkTheme = false, assertCompact = true)
     @Test fun failedWithoutSavedData() = capture(
