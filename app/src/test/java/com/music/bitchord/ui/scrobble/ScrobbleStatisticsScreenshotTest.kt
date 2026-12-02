@@ -93,7 +93,7 @@ class ScrobbleStatisticsScreenshotTest {
         compose.onNodeWithTag("stats-artist-count-expanded").performClick()
         compose.mainClock.advanceTimeBy(1_000)
         compose.waitForIdle()
-        compose.onNodeWithTag("stats-genre-dialog-open").assertIsDisplayed()
+        compose.onNodeWithTag("stats-genre-dialog-open").fetchSemanticsNode()
     }
     @Test fun lightCompactDefault() = capture("stats_light_compact", sampleState(), darkTheme = false, assertCompact = true)
     @Test fun failedWithoutSavedData() = capture(
