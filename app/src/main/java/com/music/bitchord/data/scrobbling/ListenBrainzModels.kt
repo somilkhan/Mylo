@@ -29,6 +29,14 @@ data class ListenBrainzResult<T>(val value: T?, val statusCode: Int?, val error:
 object ListenBrainzParser {
     private val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
 
+    fun validatedUsername(body: String): String {
+        val payload = json.parseToJsonElement(body).jsonObject
+        val valid = payload["valid"]?.jsonPrimitive?.content?.toBooleanStrictOrNull() == true
+        val username = payload["user_name"]?.jsonPrimitive?.content?.trim().orEmpty()
+        require(valid && username.isNotBlank()) { "ListenBrainz token is invalid or has no account name" }
+        return username
+    }
+
     fun recentListens(body: String): List<ListenBrainzListen> {
         val root = json.parseToJsonElement(body).jsonObject
         val listens = root["payload"]?.jsonObject?.get("listens")?.jsonArray

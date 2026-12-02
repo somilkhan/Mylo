@@ -173,6 +173,12 @@ object ListenBrainzManager {
             }
         }
 
+    /** Resolve the public account name from the saved user token. */
+    suspend fun validateToken(token: String): ListenBrainzResult<String> {
+        if (token.isBlank()) return ListenBrainzResult(null, 401, "ListenBrainz token is missing")
+        return get("/1/validate-token", emptyMap(), ListenBrainzParser::validatedUsername, token)
+    }
+
     /** Recent history API; the endpoint limits count to 1000. */
     suspend fun getRecentListens(username: String, count: Int = 100): ListenBrainzResult<List<ListenBrainzListen>> =
         get("/1/user/${encodePath(username)}/listens", mapOf("count" to count.coerceIn(1, 1000).toString()), ListenBrainzParser::recentListens)
@@ -194,18 +200,20 @@ object ListenBrainzManager {
         return get("/1/stats/user/${encodePath(username)}/$endpoint", args, parse)
     }
 
-    private suspend fun <T> get(path: String, params: Map<String, String>, parse: (String) -> T): ListenBrainzResult<T> = withContext(Dispatchers.IO) {
+    private suspend fun <T> get(path: String, params: Map<String, String>, parse: (String) -> T, token: String? = null): ListenBrainzResult<T> = withContext(Dispatchers.IO) {
         try {
             awaitRequestSlot()
             val url = okhttp3.HttpUrl.Builder().scheme("https").host("api.listenbrainz.org").addPathSegments(path.removePrefix("/")).apply {
                 params.forEach { (k, v) -> addQueryParameter(k, v) }
             }.build()
-            val req = Request.Builder().url(url).get().header("User-Agent", USER_AGENT).build()
+            val request = Request.Builder().url(url).get().header("User-Agent", USER_AGENT)
+            token?.let { request.header("Authorization", "Token $it") }
+            val req = request.build()
             Http.client.newCall(req).execute().use { response ->
                 captureReset(response.header("X-RateLimit-Reset-In"))
                 val text = response.body?.string().orEmpty()
                 if (!response.isSuccessful) ListenBrainzResult(null, response.code, "ListenBrainz HTTP ${response.code}")
-                else try { ListenBrainzResult(parse(text), response.code) }
+                else try { ListenBrainzResult(parse(if (response.code == 204) "{}" else text), response.code) }
                 catch (e: Exception) { ListenBrainzResult(null, response.code, "Invalid ListenBrainz response: ${e.message}") }
             }
         } catch (cancelled: CancellationException) {

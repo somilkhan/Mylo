@@ -1554,6 +1554,14 @@
     <string name="scrobble_stats_list_period_empty">Nothing in this period.</string>
     <string name="scrobble_stats_profile_since">Last.fm · since %1$s</string>
     <string name="scrobble_stats_profile">Last.fm</string>
+    <string name="scrobble_stats_connect_provider_title">Connect %1$s</string>
+    <string name="scrobble_stats_connect_provider_body">Connect %1$s in Account &amp; Scrobbling to view its remote listening history and statistics.</string>
+    <string name="scrobble_stats_provider_failed_title">Statistics unavailable from %1$s</string>
+    <string name="scrobble_stats_provider_failed_body">The remote service could not return statistics right now.</string>
+    <string name="scrobble_stats_remote_totals">%1$s remote scrobbles · %2$s artists · %3$s tracks</string>
+    <string name="scrobble_stats_remote_empty">No remote listening history or statistics are available for this period.</string>
+    <string name="scrobble_stats_top_releases">Top releases</string>
+    <string name="scrobble_stats_recent_listens">Recent listens</string>
     <string name="scrobble_stats_activity">Activity</string>
     <string name="scrobble_stats_busiest">Busiest</string>
     <string name="scrobble_stats_today">Today</string>

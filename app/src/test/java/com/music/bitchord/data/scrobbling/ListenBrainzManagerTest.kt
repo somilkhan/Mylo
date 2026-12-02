@@ -44,6 +44,16 @@ class ListenBrainzManagerTest {
         assertEquals(null, result.single().artistMbid)
     }
 
+    @Test
+    fun validatesTokenResponseAndExtractsRemoteUsername() {
+        assertEquals("my-user", ListenBrainzParser.validatedUsername("""{"valid":true,"user_name":" my-user "}"""))
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun rejectsInvalidTokenResponse() {
+        ListenBrainzParser.validatedUsername("""{"valid":false,"user_name":"my-user"}""")
+    }
+
     @Test(expected = kotlinx.serialization.SerializationException::class)
     fun malformedJsonIsReportedByPureParser() {
         ListenBrainzParser.recentListens("not-json")
