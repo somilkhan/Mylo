@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">BitChord</string>
+    <string name="app_name">Mylo</string>
     <string name="playback_channel_name">Lecture en cours</string>
     <string name="download_channel_name">Téléchargements</string>
     <string name="download_channel_description">Chansons enregistrées dans votre dossier Musique</string>
@@ -1654,4 +1654,16 @@
     <string name="scrobble_save_track_failed">Impossible d\'enregistrer la piste. Réessayez.</string>
     <string name="scrobble_choose_format">Choisissez un format pour %1$s.</string>
     <string name="scrobble_pinned">Épinglée</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">Découvrir vos genres préférés</string>
+    <string name="scrobble_stats_genres_title">Vos goûts musicaux</string>
+    <string name="scrobble_stats_genres_source">%1$s · estimé à partir de vos artistes les plus écoutés sur Last.fm et de leurs tags communautaires.</string>
+    <string name="scrobble_stats_genres_empty">Aucun tag de genre Last.fm n’est encore disponible pour ces artistes. Ils apparaîtront une fois les tags chargés.</string>
+
+    <string name="scrobble_stats_connect_provider_title">Connecter %1$s</string>
+    <string name="scrobble_stats_provider_failed_title">Statistiques indisponibles sur %1$s</string>
+    <string name="scrobble_stats_provider_failed_body">Le service distant n’a pas pu fournir de statistiques pour le moment.</string>
+    <string name="scrobble_stats_remote_totals">%1$s scrobbles à distance · %2$s artistes · %3$s titres</string>
+    <string name="scrobble_stats_remote_empty">Aucun historique d’écoute ni aucune statistique à distance ne sont disponibles pour cette période.</string>
+    <string name="scrobble_stats_top_releases">Sorties les plus écoutées</string>
+    <string name="scrobble_stats_recent_listens">Écoutes récentes</string>
+</resources>

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">BitChord</string>
+    <string name="app_name">Mylo</string>
     <string name="playback_channel_name">Şu an çalıyor</string>
     <string name="download_channel_name">İndirmeler</string>
     <string name="download_channel_description">Müzik klasörüne kaydedilen şarkılar</string>
@@ -1605,4 +1605,16 @@
     <string name="scrobble_save_track_failed">Parça kaydedilemedi. Tekrar deneyin.</string>
     <string name="scrobble_choose_format">%1$s için bir biçim seçin.</string>
     <string name="scrobble_pinned">Sabitlendi</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">En sevdiğin türleri keşfet</string>
+    <string name="scrobble_stats_genres_title">Müzik zevkin</string>
+    <string name="scrobble_stats_genres_source">%1$s · Last.fm\'deki en popüler sanatçılarına ve topluluk etiketlerine göre tahmin edilmiştir.</string>
+    <string name="scrobble_stats_genres_empty">Bu sanatçılar için henüz Last.fm tür etiketi yok. Sanatçı etiketleri yüklendiğinde görünecek.</string>
+
+    <string name="scrobble_stats_connect_provider_title">%1$s bağlantısı kur</string>
+    <string name="scrobble_stats_provider_failed_title">%1$s istatistikleri kullanılamıyor</string>
+    <string name="scrobble_stats_provider_failed_body">Uzak hizmet şu anda istatistikleri sağlayamadı.</string>
+    <string name="scrobble_stats_remote_totals">%1$s uzak scrobble · %2$s sanatçı · %3$s parça</string>
+    <string name="scrobble_stats_remote_empty">Bu dönem için uzak dinleme geçmişi veya istatistik bulunmuyor.</string>
+    <string name="scrobble_stats_top_releases">En çok dinlenen albümler</string>
+    <string name="scrobble_stats_recent_listens">Son dinlenenler</string>
+</resources>

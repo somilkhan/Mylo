@@ -41,6 +41,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -68,9 +69,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.music.bitchord.R
 import com.music.bitchord.data.scrobbling.LastFmStatsPeriod
 import com.music.bitchord.data.scrobbling.LastFmStatsSnapshot
+import com.music.bitchord.data.stats.ArtistFacts
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.ui.components.IosMenuPopover
 import com.music.bitchord.ui.components.backdrop.Backdrop
@@ -131,6 +134,7 @@ internal fun ScrobbleStatisticsContent(
     onRefresh: () -> Unit,
     pullState: PullToRefreshState,
     pageBackdrop: Backdrop? = null,
+    currentArtworkUrl: String? = null,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val lastFmEnabled by AppSettings.lastfmEnabled.collectAsStateWithLifecycle()
@@ -139,27 +143,53 @@ internal fun ScrobbleStatisticsContent(
     val lastFmSecret by AppSettings.lastfmSecret.collectAsStateWithLifecycle()
     val lastFmEndpoint by AppSettings.lastfmEndpoint.collectAsStateWithLifecycle()
     val lastFmSession by AppSettings.lastfmSessionKey.collectAsStateWithLifecycle()
+    val listenBrainzEnabled by AppSettings.listenBrainzEnabled.collectAsStateWithLifecycle()
+    val listenBrainzToken by AppSettings.listenBrainzToken.collectAsStateWithLifecycle()
+    val libreFmEnabled by AppSettings.libreFmEnabled.collectAsStateWithLifecycle()
+    val libreFmUsername by AppSettings.libreFmUsername.collectAsStateWithLifecycle()
+    val libreFmSession by AppSettings.libreFmSessionKey.collectAsStateWithLifecycle()
     val reduceMotion by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val remoteViewModel: RemoteProviderStatisticsViewModel = viewModel()
+    val remoteState by remoteViewModel.state.collectAsStateWithLifecycle()
+    var provider by rememberSaveable { mutableStateOf(StatsProvider.LAST_FM) }
+    var remotePeriod by rememberSaveable { mutableStateOf(LastFmStatsPeriod.MONTH) }
 
-    LaunchedEffect(viewModel, lastFmEnabled, lastFmUsername, lastFmApiKey, lastFmSecret, lastFmEndpoint, lastFmSession) {
-        viewModel.onScreenOpened()
+    LaunchedEffect(viewModel, provider, lastFmEnabled, lastFmUsername, lastFmApiKey, lastFmSecret, lastFmEndpoint, lastFmSession) {
+        if (provider == StatsProvider.LAST_FM) viewModel.onScreenOpened() else viewModel.onScreenClosed()
+    }
+    LaunchedEffect(provider, state.period, remotePeriod, listenBrainzEnabled, listenBrainzToken, libreFmEnabled, libreFmUsername, libreFmSession) {
+        if (provider == StatsProvider.LAST_FM) remoteViewModel.cancel()
+        else remoteViewModel.load(provider, remotePeriod)
     }
     DisposableEffect(viewModel) {
         onDispose { viewModel.onScreenClosed() }
     }
+    DisposableEffect(remoteViewModel) {
+        onDispose { remoteViewModel.cancel() }
+    }
 
     PullToRefresh(
         refreshing = refreshing,
-        onRefresh = onRefresh,
+        onRefresh = {
+            if (provider == StatsProvider.LAST_FM) onRefresh()
+            else remoteViewModel.load(provider, remotePeriod)
+        },
         state = pullState,
         modifier = Modifier.fillMaxSize(),
     ) {
         ScrobbleStatisticsScreen(
             state = state,
+            provider = provider,
+            remoteState = remoteState,
+            remotePeriod = remotePeriod,
+            onProviderSelect = { provider = it },
+            onRemotePeriodSelect = { remotePeriod = it },
+            onRetryRemote = { remoteViewModel.load(provider, remotePeriod) },
             actions = actions,
             contentPadding = contentPadding,
             reduceMotion = reduceMotion,
             pageBackdrop = pageBackdrop,
+            currentArtworkUrl = currentArtworkUrl,
         )
     }
 }
@@ -182,11 +212,18 @@ internal fun ScrobbleStatisticsScreen(
     state: ScrobbleStatisticsUiState,
     actions: StatsActions,
     contentPadding: PaddingValues,
+    provider: StatsProvider = StatsProvider.LAST_FM,
+    remoteState: RemoteProviderStatsUiState = RemoteProviderStatsUiState(),
+    remotePeriod: LastFmStatsPeriod = LastFmStatsPeriod.MONTH,
+    onProviderSelect: (StatsProvider) -> Unit = {},
+    onRemotePeriodSelect: (LastFmStatsPeriod) -> Unit = {},
+    onRetryRemote: () -> Unit = {},
     nowMillis: Long = System.currentTimeMillis(),
     reduceMotion: Boolean = false,
     initialCollapse: Float = 1f,
     initialMenuOpen: Boolean = false,
     pageBackdrop: Backdrop? = null,
+    currentArtworkUrl: String? = null,
 ) {
     val effectiveReduceMotion = scrobbleReduceMotion(reduceMotion)
     val scope = rememberCoroutineScope()
@@ -215,6 +252,11 @@ internal fun ScrobbleStatisticsScreen(
     val fold = rememberDashboardFold(initialCollapse, effectiveReduceMotion)
     val dashboard = snapshot?.takeIf { state.connected }
     val hasDashboard = dashboard != null
+    var genreDialogOpen by remember { mutableStateOf(false) }
+    val artistFactsRevision by ArtistFacts.revision.collectAsStateWithLifecycle()
+    LaunchedEffect(genreDialogOpen, dashboard?.topArtists) {
+        if (genreDialogOpen) dashboard?.topArtists?.take(24)?.forEach { ArtistFacts.noticedForStats(it.name) }
+    }
     LaunchedEffect(hasDashboard) { if (!hasDashboard) fold.reset() }
 
     val pinned by remember {
@@ -222,7 +264,7 @@ internal fun ScrobbleStatisticsScreen(
     }
     var menuOpen by remember { mutableStateOf(initialMenuOpen) }
     var menuAnchor by remember { mutableStateOf<Rect?>(null) }
-    LaunchedEffect(state.listMode) {
+    LaunchedEffect(state.listMode, provider) {
         if (listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0) listState.scrollToItem(0)
     }
     if (state.listMode == StatsListMode.RECENT && state.connected && snapshot != null &&
@@ -251,20 +293,28 @@ internal fun ScrobbleStatisticsScreen(
             Column(Modifier.fillMaxSize().nestedScroll(fold.connection)) {
                 StatsHeader(
                     topPadding = contentPadding.calculateTopPadding(),
-                    state = state,
+                    state = if (provider == StatsProvider.LAST_FM) state else state.copy(connected = false, username = "", snapshot = null),
                     onOpenProfile = actions.onOpenProfile,
                 )
-                if (state.connected) {
-                    PeriodSwitcher(state.period, actions.onPeriodSelect)
-                    if (state.failed && snapshot != null) StatsStaleNotice(onRetry = actions.onRetry)
+                ProviderSwitcher(provider, onProviderSelect)
+                if ((provider == StatsProvider.LAST_FM && state.connected) ||
+                    (provider != StatsProvider.LAST_FM && remoteState.provider == provider && remoteState.connected)
+                ) {
+                    PeriodSwitcher(
+                        selected = if (provider == StatsProvider.LAST_FM) state.period else remotePeriod,
+                        onSelect = if (provider == StatsProvider.LAST_FM) actions.onPeriodSelect else onRemotePeriodSelect,
+                    )
+                    if (provider == StatsProvider.LAST_FM && state.failed && snapshot != null) StatsStaleNotice(onRetry = actions.onRetry)
                 }
-                if (dashboard != null) {
+                if (provider == StatsProvider.LAST_FM && dashboard != null) {
                     Dashboard(
                         snapshot = dashboard,
                         period = state.snapshotPeriod ?: state.period,
                         nowMillis = nowMillis,
                         reduceMotion = effectiveReduceMotion,
                         fold = fold,
+                        currentArtworkUrl = currentArtworkUrl,
+                        onOpenGenres = { genreDialogOpen = true },
                         modifier = Modifier.alpha(contentAlpha),
                     )
                 }
@@ -273,7 +323,18 @@ internal fun ScrobbleStatisticsScreen(
                     modifier = Modifier.fillMaxWidth().weight(1f),
                     contentPadding = PaddingValues(bottom = contentPadding.calculateBottomPadding() + 32.dp),
                 ) {
-                    when {
+                    if (provider != StatsProvider.LAST_FM) {
+                        remoteProviderStats(
+                            provider = provider,
+                            state = remoteState,
+                            onOpenSettings = actions.onOpenSettings,
+                            onRetry = onRetryRemote,
+                            onPlay = play,
+                            actions = actions,
+                            resolving = resolving,
+                            reduceMotion = effectiveReduceMotion,
+                        )
+                    } else when {
                         !state.connected -> item(key = "connect") {
                             StatsMessage(
                                 icon = SfIcons.BarChart,
@@ -346,6 +407,14 @@ internal fun ScrobbleStatisticsScreen(
                     )
                 }
                 }
+            }
+            if (genreDialogOpen && dashboard != null) {
+                GenreTasteDialog(
+                    artists = dashboard.topArtists,
+                    period = state.snapshotPeriod ?: state.period,
+                    revision = artistFactsRevision,
+                    onDismiss = { genreDialogOpen = false },
+                )
             }
         }
     }
@@ -452,12 +521,161 @@ private fun rememberDashboardFold(initial: Float, reduceMotion: Boolean): Dashbo
 }
 
 @Composable
+private fun ProviderSwitcher(selected: StatsProvider, onSelect: (StatsProvider) -> Unit) {
+    val providers = StatsProvider.entries
+    PillSegmentedControl(
+        options = providers.map { it.label },
+        selectedIndex = providers.indexOf(selected),
+        onSelect = { providers.getOrNull(it)?.let(onSelect) },
+        modifier = Modifier.padding(horizontal = PAGE_GUTTER).padding(top = 12.dp),
+    )
+}
+
+private fun LazyListScope.remoteProviderStats(
+    provider: StatsProvider,
+    state: RemoteProviderStatsUiState,
+    onOpenSettings: () -> Unit,
+    onRetry: () -> Unit,
+    onPlay: (String, String) -> Unit,
+    actions: StatsActions,
+    resolving: String?,
+    reduceMotion: Boolean,
+) {
+    when {
+        state.provider != provider -> item(key = "provider-switching") { StatsSkeleton(reduceMotion = reduceMotion) }
+        !state.connected -> item(key = "provider-connect") {
+            StatsMessage(
+                icon = SfIcons.BarChart,
+                title = stringResource(R.string.scrobble_stats_connect_provider_title, state.provider.label),
+                body = stringResource(R.string.scrobble_stats_connect_provider_body, state.provider.label),
+                action = stringResource(R.string.scrobble_open_settings),
+                onAction = onOpenSettings,
+            )
+        }
+        state.loading -> item(key = "provider-loading") { StatsSkeleton(reduceMotion = reduceMotion) }
+        state.failed -> item(key = "provider-failed") {
+            StatsMessage(
+                icon = SfIcons.ErrorOutline,
+                title = stringResource(R.string.scrobble_stats_provider_failed_title, state.provider.label),
+                body = state.error ?: stringResource(R.string.scrobble_stats_provider_failed_body),
+                action = stringResource(R.string.retry),
+                onAction = onRetry,
+            )
+        }
+        else -> {
+            if (!state.error.isNullOrBlank()) {
+                item(key = "provider-partial-warning") {
+                    StatsMessage(
+                        icon = SfIcons.ErrorOutline,
+                        title = stringResource(R.string.scrobble_stats_provider_failed_title, state.provider.label),
+                        body = state.error,
+                        action = stringResource(R.string.retry),
+                        onAction = onRetry,
+                    )
+                }
+            }
+            item(key = "provider-account") {
+                Column(Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER, vertical = 12.dp)) {
+                    Text(state.provider.label, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
+                    Text(state.username, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    state.profile?.let { profile ->
+                        val countFormat = rememberCountFormat()
+                        Text(
+                            text = stringResource(
+                                R.string.scrobble_stats_remote_totals,
+                                countFormat.format(profile.playCount),
+                                countFormat.format(profile.artistCount),
+                                countFormat.format(profile.trackCount),
+                            ),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 6.dp),
+                        )
+                    }
+                }
+            }
+            if (state.topArtists.isNotEmpty()) {
+                item(key = "provider-top-artists") { RemoteSectionTitle(stringResource(R.string.scrobble_stats_top_artists)) }
+                itemsIndexed(state.topArtists, key = { index, row -> "provider-artist:$index:${row.name}" }) { index, artist ->
+                    StatsListRow(
+                        title = artist.name,
+                        subtitle = null,
+                        artworkUrl = artist.artworkUrl,
+                        placeholder = SfIcons.Person,
+                        description = "${index + 1}, ${artist.name}, ${artist.playCount} listens",
+                        onClick = { actions.onOpenArtist(artist.name) },
+                        rank = index + 1,
+                        round = true,
+                    ) { StatsPlays(artist.playCount, reduceMotion = reduceMotion) }
+                }
+            }
+            if (state.topTracks.isNotEmpty()) {
+                item(key = "provider-top-tracks") { RemoteSectionTitle(stringResource(R.string.scrobble_stats_top_tracks)) }
+                itemsIndexed(state.topTracks, key = { index, row -> "provider-track:$index:${row.name}:${row.artist}" }) { index, track ->
+                    StatsListRow(
+                        title = track.name,
+                        subtitle = track.artist.takeIf(String::isNotBlank),
+                        artworkUrl = track.artworkUrl,
+                        placeholder = SfIcons.MusicNote,
+                        description = "${index + 1}, ${track.name}, ${track.playCount} listens",
+                        onClick = { onPlay(track.name, track.artist) },
+                        rank = index + 1,
+                    ) { StatsPlays(track.playCount, resolving == "${track.name}\u0000${track.artist}", reduceMotion) }
+                }
+            }
+            if (state.topAlbums.isNotEmpty()) {
+                item(key = "provider-top-albums") { RemoteSectionTitle(stringResource(R.string.scrobble_stats_top_releases)) }
+                itemsIndexed(state.topAlbums, key = { index, row -> "provider-album:$index:${row.name}:${row.artist}" }) { index, album ->
+                    StatsListRow(
+                        title = album.name,
+                        subtitle = album.artist.takeIf(String::isNotBlank),
+                        artworkUrl = album.artworkUrl,
+                        placeholder = SfIcons.Album,
+                        description = "${index + 1}, ${album.name}, ${album.playCount} listens",
+                        onClick = { actions.onOpenAlbum(album.name, album.artist) },
+                        rank = index + 1,
+                    ) { StatsPlays(album.playCount, reduceMotion = reduceMotion) }
+                }
+            }
+            if (state.recent.isNotEmpty()) {
+                item(key = "provider-recent") { RemoteSectionTitle(stringResource(R.string.scrobble_stats_recent_listens)) }
+                itemsIndexed(state.recent, key = { index, row -> "provider-recent:$index:${row.timestamp}:${row.name}:${row.artist}" }) { _, track ->
+                    StatsListRow(
+                        title = track.name,
+                        subtitle = track.artist,
+                        artworkUrl = track.artworkUrl,
+                        placeholder = SfIcons.MusicNote,
+                        description = "${track.name}, ${track.artist}, ${timeOfDay(track.timestamp * 1_000L)}",
+                        onClick = { onPlay(track.name, track.artist) },
+                    ) { StatsWhen(timeOfDay(track.timestamp * 1_000L), false, resolving == "${track.name}\u0000${track.artist}", reduceMotion) }
+                }
+            }
+            if (state.topArtists.isEmpty() && state.topTracks.isEmpty() && state.topAlbums.isEmpty() && state.recent.isEmpty()) {
+                item(key = "provider-empty") { StatsListEmpty(stringResource(R.string.scrobble_stats_remote_empty)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RemoteSectionTitle(title: String) {
+    Text(
+        text = title,
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.onBackground,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER, vertical = 12.dp),
+    )
+}
+
+@Composable
 private fun Dashboard(
     snapshot: LastFmStatsSnapshot,
     period: LastFmStatsPeriod,
     nowMillis: Long,
     reduceMotion: Boolean,
     fold: DashboardFold,
+    currentArtworkUrl: String?,
+    onOpenGenres: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val registered = snapshot.profile?.registeredAtEpochSeconds?.takeIf { it > 0L }
@@ -479,6 +697,8 @@ private fun Dashboard(
         albums = snapshot.albumCount,
         tracks = snapshot.trackCount,
         reduceMotion = reduceMotion,
+        currentArtworkUrl = currentArtworkUrl,
+        onOpenGenres = onOpenGenres,
         collapse = { fold.fraction },
         onExpand = fold::expand,
         onCollapse = fold::collapse,

@@ -85,6 +85,9 @@ object ArtistFacts {
     private val queued = ConcurrentHashMap.newKeySet<String>()
 
     private val requests = Channel<String>(Channel.UNLIMITED)
+    /** Stats can request Last.fm tags without the unrelated YouTube artist-card lookup. */
+    private val statsGenreRequests = Channel<String>(Channel.UNLIMITED)
+    private val statsGenresQueued = ConcurrentHashMap.newKeySet<String>()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -107,6 +110,7 @@ object ArtistFacts {
             load()
             worker()
         }
+        scope.launch { statsGenreWorker() }
         // Writes are on a timer rather than one per answer. The cache holds
         // every artist ever played, so rewriting it after each lookup meant a
         // few hundred kilobytes per artist during a backfill — for a file that
@@ -135,6 +139,15 @@ object ArtistFacts {
     fun genresFor(artist: String): List<String> {
         if (!genresAvailable) return emptyList()
         return known[key(artist)]?.genres.orEmpty()
+    }
+
+    /** Queue only Last.fm genre tags; Stats must not trigger a YouTube artist-card lookup. */
+    fun noticedForStats(artist: String) {
+        if (!ready || !genresAvailable) return
+        val normalized = key(artist)
+        if (normalized.isEmpty() || normalized.length > MAX_NAME_LENGTH) return
+        if (known[normalized]?.genres?.isNotEmpty() == true || !statsGenresQueued.add(normalized)) return
+        statsGenreRequests.trySend(artist.trim())
     }
 
     /** A picture of the artist, or null to fall back to whatever the row has. */
@@ -196,6 +209,20 @@ object ArtistFacts {
             // Published straight away so an open Replay picks the answer up;
             // the disk copy follows on its own timer, above.
             _revision.value++
+            delay(REQUEST_SPACING_MS)
+        }
+    }
+
+    /** Stats-only Last.fm requests are serial and spaced just like Replay enrichment. */
+    private suspend fun statsGenreWorker() {
+        for (name in statsGenreRequests) {
+            try {
+                runCatching { fetchGenres(name) }
+                    .onFailure { Log.w(TAG, "Stats genre lookup failed for $name", it) }
+                _revision.value++
+            } finally {
+                statsGenresQueued.remove(key(name))
+            }
             delay(REQUEST_SPACING_MS)
         }
     }

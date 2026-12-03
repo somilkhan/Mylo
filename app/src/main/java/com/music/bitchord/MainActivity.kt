@@ -293,6 +293,7 @@ import com.music.bitchord.ui.scrobble.ScrobbleGenerateViewModel
 import com.music.bitchord.ui.components.floatingtabbar.rememberFloatingTabBarScrollConnection
 import com.music.bitchord.ui.components.FrostedTopBar
 import com.music.bitchord.ui.components.LastfmLoginAlert
+import com.music.bitchord.data.scrobbling.LibreFM
 import com.music.bitchord.ui.components.LocalAppBackdrop
 import com.music.bitchord.ui.components.LocalLiquidGlassEnabled
 import com.music.bitchord.ui.components.backdrop.backdrops.LayerBackdrop
@@ -739,6 +740,7 @@ private fun BitChordApp(
     var showAccountSelector by remember { mutableStateOf(false) }
     var showListenBrainzLogin by remember { mutableStateOf(false) }
     var showLastfmLogin by remember { mutableStateOf(false) }
+    var showLibreFmLogin by remember { mutableStateOf(false) }
     var showWebDavEditor by remember { mutableStateOf(false) }
     var showSmbEditor by remember { mutableStateOf(false) }
     // Discord Rich Presence: its own page under Account & integrations (a
@@ -3134,6 +3136,7 @@ private fun BitChordApp(
         BackHandler(enabled = showUpdateDialog) { showUpdateDialog = false }
         BackHandler(enabled = showListenBrainzLogin) { showListenBrainzLogin = false }
         BackHandler(enabled = showLastfmLogin) { showLastfmLogin = false }
+        BackHandler(enabled = showLibreFmLogin) { showLibreFmLogin = false }
         BackHandler(enabled = discordDialog != null) { discordDialog = null }
         BackHandler(enabled = editingSource != null) { editingSource = null }
         BackHandler(enabled = choosingSourceQuality != null) { choosingSourceQuality = null }
@@ -3336,6 +3339,7 @@ private fun BitChordApp(
                         } else if (pageRoute == AppRoute.Scrobble && scrobbleTab == 0) {
                             ScrobbleStatisticsContent(
                                 viewModel = scrobbleStatisticsViewModel,
+                                currentArtworkUrl = player.song?.thumbnailUrl,
                                 refreshing = scrobbleStatisticsState.isRefreshing,
                                 onRefresh = scrobbleStatisticsViewModel::refresh,
                                 pullState = scrobbleStatisticsPull,
@@ -3460,6 +3464,7 @@ private fun BitChordApp(
                                 onSignOut = { viewModel.signOut() },
                                 onOpenListenBrainzLogin = { showListenBrainzLogin = true },
                                 onOpenLastfmLogin = { showLastfmLogin = true },
+                                onOpenLibreFmLogin = { showLibreFmLogin = true },
                                 onOpenDiscord = { navigator.push(AppRoute.Discord) },
                                 onOpenSpotify = { navigator.push(AppRoute.Spotify) },
                                 contentPadding = listPadding,
@@ -4638,7 +4643,7 @@ private fun BitChordApp(
                         replayStory != null || showReplayShare || songActions != null ||
                         browseActions != null || playlistTarget != null || creatingPlaylist ||
                         showSpotifyImportDialog || showLyricsOffset || showAccountSelector ||
-                        showLastfmLogin || showListenBrainzLogin || showUpdateDialog ||
+                        showLastfmLogin || showListenBrainzLogin || showLibreFmLogin || showUpdateDialog ||
                         showLyricsSources || showTranslationLanguage || webSession != null
 
                     // Scrobble's entry point, on Home only, sitting on the bar's row at the
@@ -6280,6 +6285,48 @@ private fun BitChordApp(
                     }
                 },
                 onDismiss = { if (!lastfmLoading) showLastfmLogin = false },
+            )
+        }
+
+        if (showLibreFmLogin) {
+            var usernameInput by remember { mutableStateOf(AppSettings.libreFmUsername.value) }
+            var passwordInput by remember { mutableStateOf("") }
+            var libreFmError by remember { mutableStateOf<String?>(null) }
+            var libreFmLoading by remember { mutableStateOf(false) }
+            LastfmLoginAlert(
+                hazeState = hazeState,
+                usernameInput = usernameInput,
+                onUsernameInputChange = { usernameInput = it },
+                passwordInput = passwordInput,
+                onPasswordInputChange = { passwordInput = it },
+                error = libreFmError,
+                loading = libreFmLoading,
+                onSignIn = {
+                    if (libreFmLoading) return@LastfmLoginAlert
+                    libreFmLoading = true
+                    libreFmError = null
+                    scope.launch {
+                        try {
+                            val auth = LibreFM.getMobileSession(usernameInput.trim(), passwordInput).getOrThrow()
+                            currentCoroutineContext().ensureActive()
+                            AppSettings.setLibreFmUsername(auth.session.name)
+                            AppSettings.setLibreFmSessionKey(auth.session.key)
+                            AppSettings.setLibreFmEnabled(true)
+                            AppSettings.setLibreFmScrobbleEnabled(true)
+                            AppSettings.setLibreFmNowPlaying(true)
+                            showLibreFmLogin = false
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (failure: Exception) {
+                            libreFmError = failure.message ?: context.getString(R.string.login_failed)
+                        } finally {
+                            libreFmLoading = false
+                        }
+                    }
+                },
+                onDismiss = { if (!libreFmLoading) showLibreFmLogin = false },
+                title = "Sign in to Libre.fm",
+                description = "Your password is sent to Libre.fm over HTTPS to create a mobile session. It is not saved on this device.",
             )
         }
 

@@ -8,6 +8,12 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import com.music.bitchord.data.Http
+import com.music.bitchord.BuildConfig
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.CancellationException
+import java.util.concurrent.atomic.AtomicLong
 
 /**
  * ListenBrainz's submit endpoint.
@@ -22,6 +28,14 @@ import com.music.bitchord.data.Http
 object ListenBrainzManager {
     private const val TAG = "ListenBrainzManager"
     private const val API_URL = "https://api.listenbrainz.org/1/submit-listens"
+    private const val USER_AGENT = "Mylo/${BuildConfig.VERSION_NAME} (https://github.com/somilkhan/Mylo)"
+    private const val MIN_INTERVAL_MS = 1_000L
+    private val requestMutex = Mutex()
+    private val lastRequestAt = AtomicLong(0L)
+    private val serverResetAt = AtomicLong(0L)
+
+    /** Remaining server-requested cooldown, in milliseconds. */
+    fun rateLimitResetInMs(): Long = (serverResetAt.get() - System.nanoTime() / 1_000_000L).coerceAtLeast(0L)
 
     /** No HTTP answer at all: connection refused, timeout, DNS failure. */
     const val HTTP_TRANSPORT_FAILURE = -1
@@ -53,6 +67,7 @@ object ListenBrainzManager {
     ): Boolean {
         if (token.isBlank() || song == null) return false
         val durationMs = durationMsOverride ?: parseDurationMs(song.durationText)
+        if (!ScrobbleTiming.isListenBrainzFinishedCountable(startMs, endMs, durationMs.takeIf { it > 0L })) return false
         val artist = if (primaryArtistOnly) song.artist.primaryArtist() else song.artist
         return submitListen(
             token = token,
@@ -117,7 +132,7 @@ object ListenBrainzManager {
                 .orEmpty()
         return "\"track_metadata\":{\"artist_name\":\"${escapeJson(artist)}\"," +
             "\"track_name\":\"${escapeJson(track)}\",$releasePart\"additional_info\":{" +
-            "$durationPart$extra\"submission_client\":\"BitChord\"}}"
+                "$durationPart$extra\"submission_client\":\"Mylo\"}}"
     }
 
     private suspend fun post(
@@ -127,6 +142,7 @@ object ListenBrainzManager {
     ): Int =
         withContext(Dispatchers.IO) {
             try {
+                awaitRequestSlot()
                 Log.d(TAG, "$label: $bodyJson")
                 val body = bodyJson.toRequestBody("application/json".toMediaType())
                 val request =
@@ -136,9 +152,11 @@ object ListenBrainzManager {
                         .post(body)
                         .addHeader("Content-Type", "application/json")
                         .addHeader("Authorization", "Token $token")
+                        .addHeader("User-Agent", USER_AGENT)
                         .build()
 
                 Http.client.newCall(request).execute().use { resp ->
+                    captureReset(resp.header("X-RateLimit-Reset-In"))
                     if (resp.isSuccessful) {
                         Log.d(TAG, "$label submitted")
                     } else {
@@ -147,12 +165,103 @@ object ListenBrainzManager {
                     }
                     resp.code
                 }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (ex: Exception) {
                 Log.e(TAG, "$label submit failed", ex)
                 HTTP_TRANSPORT_FAILURE
             }
         }
 
+    /** Resolve the public account name from the saved user token. */
+    suspend fun validateToken(token: String): ListenBrainzResult<String> {
+        if (token.isBlank()) return ListenBrainzResult(null, 401, "ListenBrainz token is missing")
+        return get(listOf("1", "validate-token"), emptyMap(), ListenBrainzParser::validatedUsername, token)
+    }
+
+    /** Recent history API; the endpoint limits count to 1000. */
+    suspend fun getRecentListens(username: String, count: Int = 100): ListenBrainzResult<List<ListenBrainzListen>> =
+        get(listOf("1", "user", username, "listens"), mapOf("count" to count.coerceIn(1, 1000).toString()), ListenBrainzParser::recentListens)
+
+    suspend fun getArtists(username: String, count: Int = 25, offset: Int = 0, range: String? = null): ListenBrainzResult<List<ListenBrainzArtistStat>> =
+        getStats(username, "artists", count, offset, range, ListenBrainzParser::artists)
+    suspend fun getReleases(username: String, count: Int = 25, offset: Int = 0, range: String? = null): ListenBrainzResult<List<ListenBrainzNamedStat>> =
+        getStats(username, "releases", count, offset, range) { ListenBrainzParser.namedStats(it, "release_name", "release_mbid") }
+    suspend fun getReleaseGroups(username: String, count: Int = 25, offset: Int = 0, range: String? = null): ListenBrainzResult<List<ListenBrainzNamedStat>> =
+        getStats(username, "release-groups", count, offset, range) { ListenBrainzParser.namedStats(it, "release_group_name", "release_group_mbid") }
+    suspend fun getRecordings(username: String, count: Int = 25, offset: Int = 0, range: String? = null): ListenBrainzResult<List<ListenBrainzNamedStat>> =
+        getStats(username, "recordings", count, offset, range) { ListenBrainzParser.namedStats(it, "track_name", "recording_mbid") }
+    suspend fun getListeningActivity(username: String, count: Int = 25, offset: Int = 0, range: String? = null): ListenBrainzResult<List<ListenBrainzListeningActivity>> =
+        getStats(username, "listening-activity", count, offset, range, ListenBrainzParser::listeningActivity)
+
+    private suspend fun <T> getStats(username: String, endpoint: String, count: Int, offset: Int, range: String?, parse: (String) -> T): ListenBrainzResult<T> {
+        val args = mutableMapOf("count" to count.coerceAtLeast(1).toString(), "offset" to offset.coerceAtLeast(0).toString())
+        range?.takeIf(String::isNotBlank)?.let { args["range"] = it }
+        return get(listOf("1", "stats", "user", username, endpoint), args, parse)
+    }
+
+    private suspend fun <T> get(pathSegments: List<String>, params: Map<String, String>, parse: (String) -> T, token: String? = null): ListenBrainzResult<T> = withContext(Dispatchers.IO) {
+        try {
+            awaitRequestSlot()
+            val url = apiUrl(pathSegments, params)
+            val request = Request.Builder().url(url).get()
+                .header("Accept", "application/json")
+                .header("User-Agent", USER_AGENT)
+            token?.let { request.header("Authorization", "Token $it") }
+            val req = request.build()
+            Http.client.newCall(req).execute().use { response ->
+                captureReset(response.header("X-RateLimit-Reset-In"))
+                val text = response.body?.string().orEmpty()
+                if (!response.isSuccessful) {
+                    ListenBrainzResult(null, response.code, "ListenBrainz HTTP ${response.code}")
+                } else {
+                    val bodyError = if (response.code == 204) null
+                    else nonJsonResponseError(response.code, response.header("Content-Type"), text)
+                    if (bodyError != null) {
+                        ListenBrainzResult(null, response.code, bodyError)
+                    } else try {
+                        ListenBrainzResult(parse(if (response.code == 204) "{}" else text), response.code)
+                    } catch (e: Exception) {
+                        ListenBrainzResult(null, response.code, "Invalid ListenBrainz JSON response: ${e.message?.substringBefore(" JSON input:") ?: "malformed JSON"}")
+                    }
+                }
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (e: Exception) { ListenBrainzResult(null, null, e.message ?: "ListenBrainz request failed") }
+    }
+
+    internal fun apiUrl(pathSegments: List<String>, params: Map<String, String>): okhttp3.HttpUrl =
+        okhttp3.HttpUrl.Builder().scheme("https").host("api.listenbrainz.org").apply {
+            pathSegments.forEach { addPathSegment(it) }
+            params.forEach { (key, value) -> addQueryParameter(key, value) }
+        }.build()
+
+    internal fun nonJsonResponseError(statusCode: Int, contentType: String?, body: String): String? {
+        val trimmed = body.trimStart()
+        if (trimmed.startsWith("{") || trimmed.startsWith("[")) return null
+        val isHtml = contentType?.contains("text/html", ignoreCase = true) == true ||
+            trimmed.startsWith("<!doctype html", ignoreCase = true) ||
+            trimmed.startsWith("<html", ignoreCase = true)
+        return if (isHtml) {
+            "ListenBrainz returned an HTML verification/error page (HTTP $statusCode) instead of API JSON. The API endpoint is temporarily unavailable; retry later."
+        } else {
+            "ListenBrainz returned a non-JSON response (HTTP $statusCode${contentType?.let { ", $it" }.orEmpty()})."
+        }
+    }
+
+    private suspend fun awaitRequestSlot() = requestMutex.withLock {
+        while (true) {
+            val now = System.nanoTime() / 1_000_000L
+            val waitMs = maxOf(lastRequestAt.get() + MIN_INTERVAL_MS - now, serverResetAt.get() - now)
+            if (waitMs <= 0L) { lastRequestAt.set(now); return@withLock }
+            delay(waitMs)
+        }
+    }
+    private fun captureReset(value: String?) {
+        val seconds = value?.trim()?.toLongOrNull()?.coerceAtLeast(0L) ?: return
+        serverResetAt.set(System.nanoTime() / 1_000_000L + seconds * 1_000L)
+    }
     private fun parseDurationMs(text: String?): Long {
         if (text == null) return 0L
         val parts = text.split(":")

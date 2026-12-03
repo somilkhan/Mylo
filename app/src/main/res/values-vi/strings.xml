@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">BitChord</string>
+    <string name="app_name">Mylo</string>
     <string name="playback_channel_name">Đang phát</string>
     <string name="download_channel_name">Tải xuống</string>
     <string name="download_channel_description">Các bài hát đang được lưu vào thư mục Nhạc của bạn</string>
@@ -1558,4 +1558,16 @@
     <string name="scrobble_save_track_failed">Không thể lưu bài. Thử lại.</string>
     <string name="scrobble_choose_format">Chọn định dạng cho %1$s.</string>
     <string name="scrobble_pinned">Đã ghim</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">Khám phá thể loại hàng đầu</string>
+    <string name="scrobble_stats_genres_title">Gu âm nhạc của bạn</string>
+    <string name="scrobble_stats_genres_source">%1$s · ước tính dựa trên các nghệ sĩ hàng đầu trên Last.fm và thẻ cộng đồng của họ.</string>
+    <string name="scrobble_stats_genres_empty">Chưa có thẻ thể loại Last.fm cho các nghệ sĩ này. Thẻ sẽ xuất hiện sau khi tải thông tin nghệ sĩ.</string>
+
+    <string name="scrobble_stats_connect_provider_title">Kết nối %1$s</string>
+    <string name="scrobble_stats_provider_failed_title">Không có thống kê từ %1$s</string>
+    <string name="scrobble_stats_provider_failed_body">Dịch vụ từ xa hiện không thể cung cấp thống kê.</string>
+    <string name="scrobble_stats_remote_totals">%1$s lượt scrobble từ xa · %2$s nghệ sĩ · %3$s bản nhạc</string>
+    <string name="scrobble_stats_remote_empty">Không có lịch sử nghe hoặc thống kê từ xa trong khoảng thời gian này.</string>
+    <string name="scrobble_stats_top_releases">Album được nghe nhiều nhất</string>
+    <string name="scrobble_stats_recent_listens">Nghe gần đây</string>
+</resources>

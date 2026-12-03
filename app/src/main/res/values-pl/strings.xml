@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">BitChord</string>
+    <string name="app_name">Mylo</string>
     <string name="playback_channel_name">Teraz gra</string>
     <string name="download_channel_name">Pobrane</string>
     <string name="download_channel_description">Utwory są zapisywane do folderu Muzyka</string>
@@ -1699,4 +1699,16 @@
     <string name="scrobble_save_track_failed">Nie udało się zapisać utworu. Spróbuj ponownie.</string>
     <string name="scrobble_choose_format">Wybierz format dla: %1$s.</string>
     <string name="scrobble_pinned">Przypięta</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">Poznaj swoje najpopularniejsze gatunki</string>
+    <string name="scrobble_stats_genres_title">Twój gust muzyczny</string>
+    <string name="scrobble_stats_genres_source">%1$s · szacunek na podstawie najpopularniejszych wykonawców z Last.fm i ich tagów społeczności.</string>
+    <string name="scrobble_stats_genres_empty">Brak jeszcze tagów gatunków Last.fm dla tych wykonawców. Pojawią się po załadowaniu tagów wykonawców.</string>
+
+    <string name="scrobble_stats_connect_provider_title">Połącz z %1$s</string>
+    <string name="scrobble_stats_provider_failed_title">Statystyki z %1$s są niedostępne</string>
+    <string name="scrobble_stats_provider_failed_body">Zdalna usługa nie może teraz zwrócić statystyk.</string>
+    <string name="scrobble_stats_remote_totals">%1$s zdalnych scrobbli · %2$s wykonawców · %3$s utworów</string>
+    <string name="scrobble_stats_remote_empty">Brak zdalnej historii odsłuchań lub statystyk za ten okres.</string>
+    <string name="scrobble_stats_top_releases">Najczęściej słuchane albumy</string>
+    <string name="scrobble_stats_recent_listens">Ostatnio słuchane</string>
+</resources>

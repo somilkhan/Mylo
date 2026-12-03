@@ -23,6 +23,7 @@ import kotlin.math.pow
  */
 enum class ScrobbleProvider {
     LASTFM,
+    LIBREFM,
     LISTENBRAINZ,
 }
 

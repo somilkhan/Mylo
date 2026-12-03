@@ -45,6 +45,7 @@ fun AccountAndScrobblingScreen(
     onSignOut: () -> Unit,
     onOpenListenBrainzLogin: () -> Unit,
     onOpenLastfmLogin: () -> Unit,
+    onOpenLibreFmLogin: () -> Unit,
     onOpenDiscord: () -> Unit,
     onOpenSpotify: () -> Unit,
     contentPadding: PaddingValues,
@@ -62,6 +63,12 @@ fun AccountAndScrobblingScreen(
     val listenBrainzEnabled by AppSettings.listenBrainzEnabled.collectAsStateWithLifecycle()
     val listenBrainzToken by AppSettings.listenBrainzToken.collectAsStateWithLifecycle()
     val listenBrainzPrimaryArtistOnly by AppSettings.listenBrainzPrimaryArtistOnly.collectAsStateWithLifecycle()
+    val libreFmEnabled by AppSettings.libreFmEnabled.collectAsStateWithLifecycle()
+    val libreFmUsername by AppSettings.libreFmUsername.collectAsStateWithLifecycle()
+    val libreFmSessionKey by AppSettings.libreFmSessionKey.collectAsStateWithLifecycle()
+    val libreFmScrobbleEnabled by AppSettings.libreFmScrobbleEnabled.collectAsStateWithLifecycle()
+    val libreFmNowPlaying by AppSettings.libreFmNowPlaying.collectAsStateWithLifecycle()
+    val libreFmPrimaryArtistOnly by AppSettings.libreFmPrimaryArtistOnly.collectAsStateWithLifecycle()
     val discordToken by AppSettings.discordToken.collectAsStateWithLifecycle()
     val discordUsername by AppSettings.discordUsername.collectAsStateWithLifecycle()
     val discordRpcEnabled by AppSettings.discordRpcEnabled.collectAsStateWithLifecycle()
@@ -198,6 +205,61 @@ fun AccountAndScrobblingScreen(
                             )
                         },
                         onClick = { AppSettings.setListenBrainzPrimaryArtistOnly(!listenBrainzPrimaryArtistOnly) },
+                    )
+                }
+                RowDivider()
+                SettingsRow(
+                    icon = SfIcons.Cloud,
+                    title = "Libre.fm",
+                    subtitle = if (libreFmSessionKey.isNotBlank()) {
+                        stringResource(R.string.signed_in_as, libreFmUsername)
+                    } else stringResource(R.string.tap_to_sign_in),
+                    trailing = {
+                        IosSwitch(
+                            checked = libreFmEnabled,
+                            onCheckedChange = { checked ->
+                                if (checked && libreFmSessionKey.isBlank()) onOpenLibreFmLogin()
+                                else AppSettings.setLibreFmEnabled(checked)
+                            },
+                        )
+                    },
+                    onClick = {
+                        if (libreFmSessionKey.isNotBlank()) {
+                            AppSettings.setLibreFmSessionKey("")
+                            AppSettings.setLibreFmUsername("")
+                        } else onOpenLibreFmLogin()
+                    },
+                )
+                if (libreFmEnabled && libreFmSessionKey.isNotBlank()) {
+                    RowDivider()
+                    SettingsRow(
+                        icon = SfIcons.GraphicEq,
+                        title = stringResource(R.string.scrobble_tracks),
+                        subtitle = stringResource(R.string.scrobble_tracks_subtitle),
+                        trailing = {
+                            IosSwitch(checked = libreFmScrobbleEnabled, onCheckedChange = AppSettings::setLibreFmScrobbleEnabled)
+                        },
+                        onClick = { AppSettings.setLibreFmScrobbleEnabled(!libreFmScrobbleEnabled) },
+                    )
+                    RowDivider()
+                    SettingsRow(
+                        icon = SfIcons.GraphicEq,
+                        title = stringResource(R.string.scrobble_primary_artist_only),
+                        subtitle = stringResource(R.string.scrobble_primary_artist_only_subtitle),
+                        trailing = {
+                            IosSwitch(checked = libreFmPrimaryArtistOnly, onCheckedChange = AppSettings::setLibreFmPrimaryArtistOnly)
+                        },
+                        onClick = { AppSettings.setLibreFmPrimaryArtistOnly(!libreFmPrimaryArtistOnly) },
+                    )
+                    RowDivider()
+                    SettingsRow(
+                        icon = SfIcons.GraphicEq,
+                        title = stringResource(R.string.now_playing),
+                        subtitle = stringResource(R.string.lastfm_now_playing_subtitle),
+                        trailing = {
+                            IosSwitch(checked = libreFmNowPlaying, onCheckedChange = AppSettings::setLibreFmNowPlaying)
+                        },
+                        onClick = { AppSettings.setLibreFmNowPlaying(!libreFmNowPlaying) },
                     )
                 }
                 RowDivider()

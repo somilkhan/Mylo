@@ -17,7 +17,9 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import coil3.annotation.ExperimentalCoilApi
 import coil3.asImage
@@ -28,6 +30,7 @@ import com.music.bitchord.data.scrobbling.LastFM
 import com.music.bitchord.data.scrobbling.LastFmStatsPeriod
 import com.music.bitchord.data.scrobbling.LastFmStatsSnapshot
 import com.music.bitchord.ui.theme.BitChordTheme
+import com.music.bitchord.ui.scrobble.stats.StatsDashboard
 import org.robolectric.RuntimeEnvironment
 import com.music.bitchord.ui.AndroidAppUiHost
 import com.music.bitchord.ui.AppUi
@@ -67,6 +70,32 @@ class ScrobbleStatisticsScreenshotTest {
 
     @Test fun loaded() = capture("stats_loaded", sampleState(), assertCompact = true)
     @Test fun expandedDashboard() = capture("stats_expanded", sampleState(), collapse = 0f)
+    @Test fun artistMetricInvokesGenreTasteCallback() {
+        var genreRequested = false
+        compose.setContent {
+            BitChordTheme {
+                Box(Modifier.fillMaxSize()) {
+                    StatsDashboard(
+                        period = LastFmStatsPeriod.MONTH,
+                        scrobbles = 1_284L,
+                        window = "1M",
+                        previousScrobbles = 1_146L,
+                        activity = emptyList(),
+                        perDay = 42.8,
+                        artists = 212L,
+                        albums = 388L,
+                        tracks = 731L,
+                        reduceMotion = true,
+                        collapse = { 0f },
+                        onOpenGenres = { genreRequested = true },
+                    )
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("stats-artist-count-expanded").performClick()
+        compose.runOnIdle { assertTrue(genreRequested) }
+    }
     @Test fun lightCompactDefault() = capture("stats_light_compact", sampleState(), darkTheme = false, assertCompact = true)
     @Test fun failedWithoutSavedData() = capture(
         "stats_failed", ScrobbleStatisticsUiState(connected = true, username = "somil", failed = true),

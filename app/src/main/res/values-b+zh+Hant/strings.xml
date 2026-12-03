@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">BitChord</string>
+    <string name="app_name">Mylo</string>
     <string name="playback_channel_name">正在播放</string>
     <string name="download_channel_name">下載</string>
     <string name="download_channel_description">正在儲存到你的音樂資料夾的歌曲</string>
@@ -1619,4 +1619,16 @@
     <string name="scrobble_save_track_failed">無法儲存歌曲，請再試一次。</string>
     <string name="scrobble_choose_format">為 %1$s 選擇格式。</string>
     <string name="scrobble_pinned">已釘選</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">探索你的熱門曲風</string>
+    <string name="scrobble_stats_genres_title">你的音樂品味</string>
+    <string name="scrobble_stats_genres_source">%1$s · 根據你在 Last.fm 的熱門藝人及其社群標籤估算。</string>
+    <string name="scrobble_stats_genres_empty">這些藝人目前沒有 Last.fm 曲風標籤。藝人標籤載入後就會顯示。</string>
+
+    <string name="scrobble_stats_connect_provider_title">連接 %1$s</string>
+    <string name="scrobble_stats_provider_failed_title">無法取得 %1$s 的統計資料</string>
+    <string name="scrobble_stats_provider_failed_body">遠端服務目前無法提供統計資料。</string>
+    <string name="scrobble_stats_remote_totals">遠端播放記錄 %1$s 次 · 藝人 %2$s 位 · 曲目 %3$s 首</string>
+    <string name="scrobble_stats_remote_empty">此期間沒有可用的遠端收聽記錄或統計資料。</string>
+    <string name="scrobble_stats_top_releases">最常聽的專輯</string>
+    <string name="scrobble_stats_recent_listens">最近收聽</string>
+</resources>

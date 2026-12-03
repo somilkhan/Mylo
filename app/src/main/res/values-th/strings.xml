@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">BitChord</string>
+    <string name="app_name">Mylo</string>
     <string name="playback_channel_name">กำลังเล่น</string>
     <string name="download_channel_name">การดาวน์โหลด</string>
     <string name="download_channel_description">เพลงที่กำลังบันทึกลงในโฟลเดอร์เพลงของคุณ</string>
@@ -1625,4 +1625,16 @@
     <string name="scrobble_save_track_failed">บันทึกเพลงไม่สำเร็จ ลองอีกครั้ง</string>
     <string name="scrobble_choose_format">เลือกรูปแบบสำหรับ %1$s</string>
     <string name="scrobble_pinned">ปักหมุดแล้ว</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">สำรวจแนวเพลงยอดนิยมของคุณ</string>
+    <string name="scrobble_stats_genres_title">รสนิยมทางดนตรีของคุณ</string>
+    <string name="scrobble_stats_genres_source">%1$s · ประมาณจากศิลปินยอดนิยมบน Last.fm และแท็กชุมชนของศิลปินเหล่านั้น</string>
+    <string name="scrobble_stats_genres_empty">ยังไม่มีแท็กแนวเพลง Last.fm สำหรับศิลปินเหล่านี้ แท็กจะแสดงเมื่อโหลดข้อมูลศิลปินแล้ว</string>
+
+    <string name="scrobble_stats_connect_provider_title">เชื่อมต่อ %1$s</string>
+    <string name="scrobble_stats_provider_failed_title">สถิติจาก %1$s ไม่พร้อมใช้งาน</string>
+    <string name="scrobble_stats_provider_failed_body">ขณะนี้บริการระยะไกลไม่สามารถส่งคืนสถิติได้</string>
+    <string name="scrobble_stats_remote_totals">สครอบเบิลระยะไกล %1$s ครั้ง · ศิลปิน %2$s คน · เพลง %3$s เพลง</string>
+    <string name="scrobble_stats_remote_empty">ไม่มีประวัติการฟังหรือสถิติจากระยะไกลสำหรับช่วงเวลานี้</string>
+    <string name="scrobble_stats_top_releases">อัลบั้มที่ฟังมากที่สุด</string>
+    <string name="scrobble_stats_recent_listens">ฟังล่าสุด</string>
+</resources>

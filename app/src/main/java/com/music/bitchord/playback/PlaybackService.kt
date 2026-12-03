@@ -141,10 +141,13 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.isUnresolvedSpotify
 import com.music.bitchord.data.remote.RemoteArtworkStore
 import com.music.bitchord.data.scrobbling.LastFM
+import com.music.bitchord.data.scrobbling.LibreFM
 import com.music.bitchord.data.scrobbling.ListenBrainzManager
 import com.music.bitchord.data.scrobbling.ListenBrainzScrobbleQueue
 import com.music.bitchord.data.scrobbling.ScrobbleRetry
 import com.music.bitchord.data.scrobbling.ScrobbleManager
+import com.music.bitchord.data.scrobbling.ScrobbleTiming
+import com.music.bitchord.data.scrobbling.primaryArtist
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.AudioQuality
 import com.music.bitchord.data.settings.BitPerfectMode
@@ -8611,6 +8614,7 @@ class PlaybackService : MediaLibraryService() {
      * stays a no-op whenever ListenBrainz is switched off.
      */
     private fun submitListenBrainzFinished(song: Song, startMs: Long, durationMs: Long?) {
+        submitLibreFmFinished(song, startMs, durationMs)
         val lbEnabled = AppSettings.scrobblingAvailable && AppSettings.listenBrainzEnabled.value
         val lbToken = AppSettings.listenBrainzToken.value
         if (!lbEnabled || lbToken.isBlank()) return
@@ -8629,11 +8633,51 @@ class PlaybackService : MediaLibraryService() {
 
     /** Sends a ListenBrainz "now playing" update for the current track. */
     private fun submitListenBrainzPlayingNow(song: Song, positionMs: Long, durationMs: Long?) {
+        submitLibreFmPlayingNow(song, durationMs)
         val lbEnabled = AppSettings.scrobblingAvailable && AppSettings.listenBrainzEnabled.value
         val lbToken = AppSettings.listenBrainzToken.value
         if (!lbEnabled || lbToken.isBlank()) return
         scope.launch {
             ListenBrainzManager.submitPlayingNow(lbToken, song, positionMs, durationMs, AppSettings.listenBrainzPrimaryArtistOnly.value)
+        }
+    }
+
+    /** Queues a completed Libre.fm listen independently; its failure cannot suppress other providers. */
+    private fun submitLibreFmFinished(song: Song, startMs: Long, durationMs: Long?) {
+        val enabled = AppSettings.scrobblingAvailable && AppSettings.libreFmEnabled.value &&
+            AppSettings.libreFmScrobbleEnabled.value && AppSettings.libreFmSessionKey.value.isNotBlank()
+        if (!enabled) return
+        val endMs = System.currentTimeMillis()
+        if (!ScrobbleTiming.isFinishedListenCountable(startMs, endMs, durationMs)) return
+        val artist = if (AppSettings.libreFmPrimaryArtistOnly.value) song.artist.primaryArtist() else song.artist
+        scope.launch {
+            ScrobbleRetry.submitLibreFm(
+                artist = artist,
+                track = song.title,
+                album = song.albumName,
+                durationSeconds = durationMs?.takeIf { it > 0L }?.div(1000L)?.toInt(),
+                timestampSeconds = startMs / 1000L,
+            )
+        }
+    }
+
+    /** Libre.fm Now Playing is sent with its own session and setting. */
+    private fun submitLibreFmPlayingNow(song: Song, durationMs: Long?) {
+        val session = AppSettings.libreFmSessionKey.value
+        if (!AppSettings.scrobblingAvailable || !AppSettings.libreFmEnabled.value ||
+            !AppSettings.libreFmNowPlaying.value || session.isBlank()
+        ) return
+        val artist = if (AppSettings.libreFmPrimaryArtistOnly.value) song.artist.primaryArtist() else song.artist
+        scope.launch {
+            LibreFM.updateNowPlaying(
+                sessionKey = session,
+                artist = artist,
+                track = song.title,
+                album = song.albumName,
+                durationSeconds = durationMs?.takeIf { it > 0L }?.div(1000L)?.toInt(),
+            ).onFailure { failure ->
+                if (failure !is CancellationException) Log.w("LibreFM", "Now Playing failed", failure)
+            }
         }
     }
 

@@ -84,6 +84,13 @@ object ScrobbleRetry {
         return if (token.isBlank()) "" else "listenbrainz:${ScrobbleOutbox.fingerprint(token)}"
     }
 
+    /** The public account identity for Libre.fm, or blank when not authenticated. */
+    fun libreFmAccount(): String {
+        val username = AppSettings.libreFmUsername.value.trim()
+        val session = AppSettings.libreFmSessionKey.value
+        return if (username.isBlank() || session.isBlank()) "" else "librefm:${username.lowercase()}"
+    }
+
     /**
      * Queues one Last.fm scrobble, then starts delivery.
      *
@@ -133,7 +140,7 @@ object ScrobbleRetry {
         if (account.isBlank() || box == null) return
         val artist = if (primaryArtistOnly) song.artist.primaryArtist() else song.artist
         val durationSeconds = durationMs?.takeIf { it > 0 }?.div(1000)?.toInt()
-        if (!ScrobbleTiming.isFinishedListenCountable(startMs, endMs, durationMs)) {
+        if (!ScrobbleTiming.isListenBrainzFinishedCountable(startMs, endMs, durationMs)) {
             Log.d(TAG, "ListenBrainz listen not countable; skipped ${song.title}")
             return
         }
@@ -158,6 +165,36 @@ object ScrobbleRetry {
         if (queued) flushAsync() else scheduleRetry()
     }
 
+    /** Queues one Libre.fm scrobble without sharing credentials with other providers. */
+    suspend fun submitLibreFm(
+        artist: String,
+        track: String,
+        album: String?,
+        durationSeconds: Int?,
+        timestampSeconds: Long,
+    ) {
+        val account = libreFmAccount()
+        val box = requireOutbox()
+        if (account.isBlank() || box == null || artist.isBlank() || track.isBlank()) return
+        val queued = withContext(Dispatchers.IO) {
+            box.enqueue(
+                PendingScrobble(
+                    provider = ScrobbleProvider.LIBREFM,
+                    account = account,
+                    artist = artist,
+                    track = track,
+                    album = album,
+                    durationSeconds = durationSeconds,
+                    timestampSeconds = timestampSeconds,
+                    listenedAtSeconds = timestampSeconds,
+                    startMs = timestampSeconds * 1000L,
+                    endMs = timestampSeconds * 1000L,
+                ),
+            )
+        }
+        if (queued) flushAsync() else scheduleRetry()
+    }
+
     /** Starts a delivery pass without blocking the caller. */
     fun flushAsync() {
         scope.launch { flush() }
@@ -177,10 +214,14 @@ object ScrobbleRetry {
             if (scrobblingAvailable && AppSettings.lastfmScrobbleEnabled.value) lastFmAccount() else ""
         val listenBrainz =
             if (scrobblingAvailable && AppSettings.listenBrainzEnabled.value) listenBrainzAccount() else ""
+        val libreFm = if (scrobblingAvailable && AppSettings.libreFmEnabled.value && AppSettings.libreFmScrobbleEnabled.value) {
+            libreFmAccount()
+        } else ""
         val accounts =
             buildSet {
                 if (lastFm.isNotBlank()) add(lastFm)
                 if (listenBrainz.isNotBlank()) add(listenBrainz)
+                if (libreFm.isNotBlank()) add(libreFm)
             }
 
         // Leftovers from a replaced credential or a sign-out that raced the
@@ -210,9 +251,14 @@ object ScrobbleRetry {
         requireOutbox()?.clearProvider(ScrobbleProvider.LISTENBRAINZ)
     }
 
+    fun clearLibreFm() {
+        requireOutbox()?.clearProvider(ScrobbleProvider.LIBREFM)
+    }
+
     fun clearAll() {
         requireOutbox()?.let {
             it.clearProvider(ScrobbleProvider.LASTFM)
+            it.clearProvider(ScrobbleProvider.LIBREFM)
             it.clearProvider(ScrobbleProvider.LISTENBRAINZ)
         }
     }
@@ -231,6 +277,25 @@ object ScrobbleRetry {
                         onSuccess = { ScrobbleDelivery.Sent },
                         onFailure = { classifyLastFm(it) },
                     )
+
+            ScrobbleProvider.LIBREFM -> {
+                val session = AppSettings.libreFmSessionKey.value
+                if (session.isBlank()) {
+                    ScrobbleDelivery.Permanent("signed out")
+                } else {
+                    LibreFM.scrobble(
+                        sessionKey = session,
+                        artist = event.artist,
+                        track = event.track,
+                        timestampSeconds = event.timestampSeconds,
+                        album = event.album,
+                        durationSeconds = event.durationSeconds,
+                    ).fold(
+                        onSuccess = { ScrobbleDelivery.Sent },
+                        onFailure = { classifyLibreFm(it) },
+                    )
+                }
+            }
 
             ScrobbleProvider.LISTENBRAINZ -> {
                 val token = AppSettings.listenBrainzToken.value
@@ -288,12 +353,28 @@ object ScrobbleRetry {
         when {
             code in 200..299 -> ScrobbleDelivery.Sent
             code == ListenBrainzManager.HTTP_TRANSPORT_FAILURE -> ScrobbleDelivery.Transient("no response")
-            code == 429 -> ScrobbleDelivery.Transient("rate limited", RETRY_AFTER_RATE_LIMIT_MS)
+            code == 429 -> ScrobbleDelivery.Transient(
+                "rate limited",
+                ListenBrainzManager.rateLimitResetInMs().takeIf { it > 0L } ?: RETRY_AFTER_RATE_LIMIT_MS,
+            )
             code == 401 || code == 403 -> ScrobbleDelivery.Permanent("token rejected")
             code == 408 || code in 500..599 -> ScrobbleDelivery.Transient("HTTP $code")
             code in 400..499 -> ScrobbleDelivery.Permanent("HTTP $code")
             else -> ScrobbleDelivery.Transient("HTTP $code")
         }
+
+    internal fun classifyLibreFm(failure: Throwable): ScrobbleDelivery {
+        val code = (failure as? LibreFM.LibreFmException)?.code
+        val reason = failure.message ?: failure::class.java.simpleName
+        return when {
+            code == null -> ScrobbleDelivery.Transient(reason)
+            code == 29 || code == 429 || code == 5 -> ScrobbleDelivery.Transient("rate limited", RETRY_AFTER_RATE_LIMIT_MS)
+            code == 408 || code in 500..599 || code == 8 || code == 11 || code == 16 -> ScrobbleDelivery.Transient(reason)
+            code == 4 || code == 9 || code == 10 || code == 13 || code == 26 || code in 400..499 ->
+                ScrobbleDelivery.Permanent(reason)
+            else -> ScrobbleDelivery.Permanent(reason)
+        }
+    }
 
     private fun scheduleRetry() {
         val context = appContext ?: return
