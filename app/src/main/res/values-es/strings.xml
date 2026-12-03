@@ -1629,4 +1629,12 @@
     <string name="scrobble_stats_genres_title">Tu gusto musical</string>
     <string name="scrobble_stats_genres_source">%1$s · estimado a partir de tus artistas más escuchados en Last.fm y sus etiquetas de la comunidad.</string>
     <string name="scrobble_stats_genres_empty">Aún no hay etiquetas de género de Last.fm para estos artistas. Aparecerán cuando se carguen las etiquetas de los artistas.</string>
+
+    <string name="scrobble_stats_connect_provider_title">Conectar %1$s</string>
+    <string name="scrobble_stats_provider_failed_title">Estadísticas no disponibles de %1$s</string>
+    <string name="scrobble_stats_provider_failed_body">El servicio remoto no ha podido proporcionar estadísticas en este momento.</string>
+    <string name="scrobble_stats_remote_totals">%1$s reproducciones registradas remotamente · %2$s artistas · %3$s pistas</string>
+    <string name="scrobble_stats_remote_empty">No hay historial de escucha ni estadísticas remotas disponibles para este periodo.</string>
+    <string name="scrobble_stats_top_releases">Lanzamientos más escuchados</string>
+    <string name="scrobble_stats_recent_listens">Escuchas recientes</string>
 </resources>

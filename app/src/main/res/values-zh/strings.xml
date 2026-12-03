@@ -1623,4 +1623,12 @@
     <string name="scrobble_stats_genres_title">你的音乐品味</string>
     <string name="scrobble_stats_genres_source">%1$s · 根据你在 Last.fm 的热门艺人及其社区标签估算。</string>
     <string name="scrobble_stats_genres_empty">这些艺人暂时没有 Last.fm 流派标签。艺人标签加载后便会显示。</string>
+
+    <string name="scrobble_stats_connect_provider_title">连接 %1$s</string>
+    <string name="scrobble_stats_provider_failed_title">无法获取 %1$s 的统计信息</string>
+    <string name="scrobble_stats_provider_failed_body">远程服务目前无法返回统计信息。</string>
+    <string name="scrobble_stats_remote_totals">远程播放记录 %1$s 次 · 艺术家 %2$s 位 · 曲目 %3$s 首</string>
+    <string name="scrobble_stats_remote_empty">此期间没有可用的远程收听记录或统计信息。</string>
+    <string name="scrobble_stats_top_releases">最常听的专辑</string>
+    <string name="scrobble_stats_recent_listens">最近收听</string>
 </resources>

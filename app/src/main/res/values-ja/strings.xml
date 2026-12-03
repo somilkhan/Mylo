@@ -1624,4 +1624,12 @@
     <string name="scrobble_stats_genres_title">あなたの音楽の好み</string>
     <string name="scrobble_stats_genres_source">%1$s · Last.fm のトップアーティストとコミュニティタグからの推定です。</string>
     <string name="scrobble_stats_genres_empty">これらのアーティストの Last.fm ジャンルタグはまだありません。アーティストタグの読み込み後に表示されます。</string>
+
+    <string name="scrobble_stats_connect_provider_title">%1$sに接続</string>
+    <string name="scrobble_stats_provider_failed_title">%1$sの統計を利用できません</string>
+    <string name="scrobble_stats_provider_failed_body">現在、リモートサービスから統計を取得できませんでした。</string>
+    <string name="scrobble_stats_remote_totals">リモートの%1$sスカロブル · アーティスト%2$s組 · トラック%3$s曲</string>
+    <string name="scrobble_stats_remote_empty">この期間のリモート再生履歴や統計はありません。</string>
+    <string name="scrobble_stats_top_releases">再生回数の多いアルバム</string>
+    <string name="scrobble_stats_recent_listens">最近聴いた曲</string>
 </resources>

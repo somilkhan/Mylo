@@ -1623,4 +1623,12 @@
     <string name="scrobble_stats_genres_title">Selera musikmu</string>
     <string name="scrobble_stats_genres_source">%1$s · perkiraan berdasarkan artis teratas Last.fm dan tag komunitas mereka.</string>
     <string name="scrobble_stats_genres_empty">Tag genre Last.fm untuk artis ini belum tersedia. Tag akan muncul setelah dimuat.</string>
+
+    <string name="scrobble_stats_connect_provider_title">Hubungkan %1$s</string>
+    <string name="scrobble_stats_provider_failed_title">Statistik dari %1$s tidak tersedia</string>
+    <string name="scrobble_stats_provider_failed_body">Layanan jarak jauh tidak dapat memberikan statistik saat ini.</string>
+    <string name="scrobble_stats_remote_totals">%1$s scrobble jarak jauh · %2$s artis · %3$s lagu</string>
+    <string name="scrobble_stats_remote_empty">Riwayat mendengarkan jarak jauh atau statistik tidak tersedia untuk periode ini.</string>
+    <string name="scrobble_stats_top_releases">Album paling sering diputar</string>
+    <string name="scrobble_stats_recent_listens">Baru-baru ini didengarkan</string>
 </resources>

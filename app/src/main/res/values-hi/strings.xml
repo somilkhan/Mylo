@@ -1652,4 +1652,12 @@
     <string name="scrobble_stats_genres_title">आपकी संगीत पसंद</string>
     <string name="scrobble_stats_genres_source">%1$s · आपके Last.fm के शीर्ष कलाकारों और उनके सामुदायिक टैग के आधार पर अनुमानित।</string>
     <string name="scrobble_stats_genres_empty">इन कलाकारों के लिए अभी Last.fm शैली टैग उपलब्ध नहीं हैं। कलाकार टैग लोड होने पर वे दिखाई देंगे।</string>
+
+    <string name="scrobble_stats_connect_provider_title">%1$s कनेक्ट करें</string>
+    <string name="scrobble_stats_provider_failed_title">%1$s के आँकड़े उपलब्ध नहीं हैं</string>
+    <string name="scrobble_stats_provider_failed_body">रिमोट सेवा अभी आँकड़े नहीं दे सकी।</string>
+    <string name="scrobble_stats_remote_totals">%1$s रिमोट स्क्रॉबल · %2$s कलाकार · %3$s ट्रैक</string>
+    <string name="scrobble_stats_remote_empty">इस अवधि के लिए सुनने का कोई रिमोट इतिहास या आँकड़े उपलब्ध नहीं हैं।</string>
+    <string name="scrobble_stats_top_releases">सबसे ज़्यादा सुने गए रिलीज़</string>
+    <string name="scrobble_stats_recent_listens">हाल ही में सुने गए ट्रैक</string>
 </resources>
