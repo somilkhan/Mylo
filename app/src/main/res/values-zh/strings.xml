@@ -1624,6 +1624,7 @@
     <string name="scrobble_stats_genres_source">%1$s · 根据你在 Last.fm 的热门艺人及其社区标签估算。</string>
     <string name="scrobble_stats_genres_empty">这些艺人暂时没有 Last.fm 流派标签。艺人标签加载后便会显示。</string>
 
+    <string name="scrobble_stats_connect_provider_body">在“账户与记录”中连接 %1$s，即可查看其远程收听记录和统计信息。</string>
     <string name="scrobble_stats_connect_provider_title">连接 %1$s</string>
     <string name="scrobble_stats_provider_failed_title">无法获取 %1$s 的统计信息</string>
     <string name="scrobble_stats_provider_failed_body">远程服务目前无法返回统计信息。</string>

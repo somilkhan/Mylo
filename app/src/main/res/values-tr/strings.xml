@@ -1610,6 +1610,7 @@
     <string name="scrobble_stats_genres_source">%1$s · Last.fm\'deki en popüler sanatçılarına ve topluluk etiketlerine göre tahmin edilmiştir.</string>
     <string name="scrobble_stats_genres_empty">Bu sanatçılar için henüz Last.fm tür etiketi yok. Sanatçı etiketleri yüklendiğinde görünecek.</string>
 
+    <string name="scrobble_stats_connect_provider_body">Uzaktaki dinleme geçmişini ve istatistikleri görmek için %1$s hizmetini Hesap ve Scrobbling bölümünden bağlayın.</string>
     <string name="scrobble_stats_connect_provider_title">%1$s bağlantısı kur</string>
     <string name="scrobble_stats_provider_failed_title">%1$s istatistikleri kullanılamıyor</string>
     <string name="scrobble_stats_provider_failed_body">Uzak hizmet şu anda istatistikleri sağlayamadı.</string>

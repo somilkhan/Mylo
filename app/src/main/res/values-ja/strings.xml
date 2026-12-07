@@ -1625,6 +1625,7 @@
     <string name="scrobble_stats_genres_source">%1$s · Last.fm のトップアーティストとコミュニティタグからの推定です。</string>
     <string name="scrobble_stats_genres_empty">これらのアーティストの Last.fm ジャンルタグはまだありません。アーティストタグの読み込み後に表示されます。</string>
 
+    <string name="scrobble_stats_connect_provider_body">リモートの再生履歴や統計を表示するには、「アカウントとスクロブリング」で%1$sを接続してください。</string>
     <string name="scrobble_stats_connect_provider_title">%1$sに接続</string>
     <string name="scrobble_stats_provider_failed_title">%1$sの統計を利用できません</string>
     <string name="scrobble_stats_provider_failed_body">現在、リモートサービスから統計を取得できませんでした。</string>

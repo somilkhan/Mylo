@@ -1563,6 +1563,7 @@
     <string name="scrobble_stats_genres_source">%1$s · ước tính dựa trên các nghệ sĩ hàng đầu trên Last.fm và thẻ cộng đồng của họ.</string>
     <string name="scrobble_stats_genres_empty">Chưa có thẻ thể loại Last.fm cho các nghệ sĩ này. Thẻ sẽ xuất hiện sau khi tải thông tin nghệ sĩ.</string>
 
+    <string name="scrobble_stats_connect_provider_body">Kết nối %1$s trong Tài khoản &amp; Scrobbling để xem lịch sử nghe và thống kê từ dịch vụ.</string>
     <string name="scrobble_stats_connect_provider_title">Kết nối %1$s</string>
     <string name="scrobble_stats_provider_failed_title">Không có thống kê từ %1$s</string>
     <string name="scrobble_stats_provider_failed_body">Dịch vụ từ xa hiện không thể cung cấp thống kê.</string>

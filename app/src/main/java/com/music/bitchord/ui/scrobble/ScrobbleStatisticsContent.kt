@@ -26,6 +26,8 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -71,6 +73,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.music.bitchord.R
+import com.music.bitchord.data.ListeningHistory
 import com.music.bitchord.data.scrobbling.LastFmStatsPeriod
 import com.music.bitchord.data.scrobbling.LastFmStatsSnapshot
 import com.music.bitchord.data.stats.ArtistFacts
@@ -98,10 +101,12 @@ import com.music.bitchord.ui.scrobble.stats.StatsWhen
 import com.music.bitchord.ui.scrobble.stats.rememberCountFormat
 import com.music.bitchord.ui.scrobble.stats.toQuantity
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -153,12 +158,21 @@ internal fun ScrobbleStatisticsContent(
     val remoteState by remoteViewModel.state.collectAsStateWithLifecycle()
     var provider by rememberSaveable { mutableStateOf(StatsProvider.LAST_FM) }
     var remotePeriod by rememberSaveable { mutableStateOf(LastFmStatsPeriod.MONTH) }
+    val context = LocalContext.current
+    var localRefresh by remember { mutableStateOf(0) }
+    var localEntries by remember { mutableStateOf(emptyList<ListeningHistory.Entry>()) }
+
+    LaunchedEffect(provider, localRefresh) {
+        if (provider == StatsProvider.MYLO_LOCAL) {
+            localEntries = withContext(Dispatchers.IO) { ListeningHistory.read(context) }
+        }
+    }
 
     LaunchedEffect(viewModel, provider, lastFmEnabled, lastFmUsername, lastFmApiKey, lastFmSecret, lastFmEndpoint, lastFmSession) {
         if (provider == StatsProvider.LAST_FM) viewModel.onScreenOpened() else viewModel.onScreenClosed()
     }
     LaunchedEffect(provider, state.period, remotePeriod, listenBrainzEnabled, listenBrainzToken, libreFmEnabled, libreFmUsername, libreFmSession) {
-        if (provider == StatsProvider.LAST_FM) remoteViewModel.cancel()
+        if (provider == StatsProvider.LAST_FM || provider == StatsProvider.MYLO_LOCAL) remoteViewModel.cancel()
         else remoteViewModel.load(provider, remotePeriod)
     }
     DisposableEffect(viewModel) {
@@ -171,8 +185,11 @@ internal fun ScrobbleStatisticsContent(
     PullToRefresh(
         refreshing = refreshing,
         onRefresh = {
-            if (provider == StatsProvider.LAST_FM) onRefresh()
-            else remoteViewModel.load(provider, remotePeriod)
+            when (provider) {
+                StatsProvider.LAST_FM -> onRefresh()
+                StatsProvider.MYLO_LOCAL -> localRefresh++
+                else -> remoteViewModel.load(provider, remotePeriod)
+            }
         },
         state = pullState,
         modifier = Modifier.fillMaxSize(),
@@ -182,6 +199,7 @@ internal fun ScrobbleStatisticsContent(
             provider = provider,
             remoteState = remoteState,
             remotePeriod = remotePeriod,
+            localEntries = localEntries,
             onProviderSelect = { provider = it },
             onRemotePeriodSelect = { remotePeriod = it },
             onRetryRemote = { remoteViewModel.load(provider, remotePeriod) },
@@ -215,6 +233,7 @@ internal fun ScrobbleStatisticsScreen(
     provider: StatsProvider = StatsProvider.LAST_FM,
     remoteState: RemoteProviderStatsUiState = RemoteProviderStatsUiState(),
     remotePeriod: LastFmStatsPeriod = LastFmStatsPeriod.MONTH,
+    localEntries: List<ListeningHistory.Entry> = emptyList(),
     onProviderSelect: (StatsProvider) -> Unit = {},
     onRemotePeriodSelect: (LastFmStatsPeriod) -> Unit = {},
     onRetryRemote: () -> Unit = {},
@@ -296,7 +315,7 @@ internal fun ScrobbleStatisticsScreen(
                     state = if (provider == StatsProvider.LAST_FM) state else state.copy(connected = false, username = "", snapshot = null),
                     onOpenProfile = actions.onOpenProfile,
                 )
-                ProviderSwitcher(provider, onProviderSelect)
+                SourcePicker(provider, onProviderSelect)
                 if ((provider == StatsProvider.LAST_FM && state.connected) ||
                     (provider != StatsProvider.LAST_FM && remoteState.provider == provider && remoteState.connected)
                 ) {
@@ -323,7 +342,29 @@ internal fun ScrobbleStatisticsScreen(
                     modifier = Modifier.fillMaxWidth().weight(1f),
                     contentPadding = PaddingValues(bottom = contentPadding.calculateBottomPadding() + 32.dp),
                 ) {
-                    if (provider != StatsProvider.LAST_FM) {
+                    if (provider == StatsProvider.MYLO_LOCAL) {
+                        item(key = "mylo-local-history-heading") {
+                            Column(Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER, vertical = 14.dp)) {
+                                Text(stringResource(R.string.listening_history), style = MaterialTheme.typography.titleLarge)
+                                Text(stringResource(R.string.on_device), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                        if (localEntries.isEmpty()) {
+                            item(key = "mylo-local-history-empty") { StatsListEmpty(stringResource(R.string.history_empty)) }
+                        } else {
+                            itemsIndexed(localEntries, key = { index, entry -> "mylo-local:${entry.song.videoId}:${entry.startedAt}:$index" }) { _, entry ->
+                                val song = entry.song
+                                StatsListRow(
+                                    title = song.title,
+                                    subtitle = song.artist,
+                                    artworkUrl = song.thumbnailUrl,
+                                    placeholder = SfIcons.MusicNote,
+                                    description = "${song.title}, ${song.artist}, ${timeOfDay(entry.startedAt)}",
+                                    onClick = { play(song.title, song.artist) },
+                                ) { StatsWhen(timeOfDay(entry.startedAt), false, resolving == "${song.title}\u0000${song.artist}", effectiveReduceMotion) }
+                            }
+                        }
+                    } else if (provider != StatsProvider.LAST_FM) {
                         remoteProviderStats(
                             provider = provider,
                             state = remoteState,
@@ -521,14 +562,39 @@ private fun rememberDashboardFold(initial: Float, reduceMotion: Boolean): Dashbo
 }
 
 @Composable
-private fun ProviderSwitcher(selected: StatsProvider, onSelect: (StatsProvider) -> Unit) {
+private fun SourcePicker(selected: StatsProvider, onSelect: (StatsProvider) -> Unit) {
     val providers = StatsProvider.entries
-    PillSegmentedControl(
-        options = providers.map { it.label },
-        selectedIndex = providers.indexOf(selected),
-        onSelect = { providers.getOrNull(it)?.let(onSelect) },
-        modifier = Modifier.padding(horizontal = PAGE_GUTTER).padding(top = 12.dp),
-    )
+    var expanded by remember { mutableStateOf(false) }
+    Box(Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER).padding(top = 12.dp)) {
+        Surface(
+            modifier = Modifier.clickable(role = Role.Button) { expanded = true },
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.surfaceVariant,
+            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(selected.label, style = MaterialTheme.typography.labelLarge)
+                Text("  ⌄", style = MaterialTheme.typography.labelLarge)
+            }
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            providers.forEach { source ->
+                DropdownMenuItem(
+                    text = { Text(source.label) },
+                    onClick = {
+                        expanded = false
+                        if (source != selected) onSelect(source)
+                    },
+                    trailingIcon = if (source == selected) {
+                        { Icon(SfIcons.Check, contentDescription = null) }
+                    } else null,
+                )
+            }
+        }
+    }
 }
 
 private fun LazyListScope.remoteProviderStats(

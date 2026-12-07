@@ -1659,6 +1659,7 @@
     <string name="scrobble_stats_genres_source">%1$s · estimé à partir de vos artistes les plus écoutés sur Last.fm et de leurs tags communautaires.</string>
     <string name="scrobble_stats_genres_empty">Aucun tag de genre Last.fm n’est encore disponible pour ces artistes. Ils apparaîtront une fois les tags chargés.</string>
 
+    <string name="scrobble_stats_connect_provider_body">Connectez %1$s dans Compte et scrobbling pour consulter son historique d’écoute et ses statistiques à distance.</string>
     <string name="scrobble_stats_connect_provider_title">Connecter %1$s</string>
     <string name="scrobble_stats_provider_failed_title">Statistiques indisponibles sur %1$s</string>
     <string name="scrobble_stats_provider_failed_body">Le service distant n’a pas pu fournir de statistiques pour le moment.</string>

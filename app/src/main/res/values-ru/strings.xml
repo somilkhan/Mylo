@@ -1697,6 +1697,7 @@
     <string name="scrobble_stats_genres_source">%1$s · оценка по популярным артистам Last.fm и их тегам сообщества.</string>
     <string name="scrobble_stats_genres_empty">Для этих артистов пока нет жанровых тегов Last.fm. Они появятся после загрузки тегов артистов.</string>
 
+    <string name="scrobble_stats_connect_provider_body">Подключите %1$s в разделе «Аккаунт и скробблинг», чтобы просматривать историю прослушивания и статистику.</string>
     <string name="scrobble_stats_connect_provider_title">Подключить %1$s</string>
     <string name="scrobble_stats_provider_failed_title">Статистика %1$s недоступна</string>
     <string name="scrobble_stats_provider_failed_body">Удалённый сервис сейчас не может предоставить статистику.</string>

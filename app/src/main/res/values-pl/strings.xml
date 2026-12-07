@@ -1704,6 +1704,7 @@
     <string name="scrobble_stats_genres_source">%1$s · szacunek na podstawie najpopularniejszych wykonawców z Last.fm i ich tagów społeczności.</string>
     <string name="scrobble_stats_genres_empty">Brak jeszcze tagów gatunków Last.fm dla tych wykonawców. Pojawią się po załadowaniu tagów wykonawców.</string>
 
+    <string name="scrobble_stats_connect_provider_body">Połącz %1$s w sekcji Konto i scrobblowanie, aby wyświetlić zdalną historię słuchania i statystyki.</string>
     <string name="scrobble_stats_connect_provider_title">Połącz z %1$s</string>
     <string name="scrobble_stats_provider_failed_title">Statystyki z %1$s są niedostępne</string>
     <string name="scrobble_stats_provider_failed_body">Zdalna usługa nie może teraz zwrócić statystyk.</string>

@@ -1624,6 +1624,7 @@
     <string name="scrobble_stats_genres_source">%1$s · perkiraan berdasarkan artis teratas Last.fm dan tag komunitas mereka.</string>
     <string name="scrobble_stats_genres_empty">Tag genre Last.fm untuk artis ini belum tersedia. Tag akan muncul setelah dimuat.</string>
 
+    <string name="scrobble_stats_connect_provider_body">Hubungkan %1$s di Akun &amp; Scrobbling untuk melihat riwayat mendengarkan dan statistik jarak jauh.</string>
     <string name="scrobble_stats_connect_provider_title">Hubungkan %1$s</string>
     <string name="scrobble_stats_provider_failed_title">Statistik dari %1$s tidak tersedia</string>
     <string name="scrobble_stats_provider_failed_body">Layanan jarak jauh tidak dapat memberikan statistik saat ini.</string>

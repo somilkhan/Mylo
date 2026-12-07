@@ -1624,6 +1624,7 @@
     <string name="scrobble_stats_genres_source">%1$s · 根據你在 Last.fm 的熱門藝人及其社群標籤估算。</string>
     <string name="scrobble_stats_genres_empty">這些藝人暫時沒有 Last.fm 曲風標籤。藝人標籤載入後便會顯示。</string>
 
+    <string name="scrobble_stats_connect_provider_body">在「帳戶與記錄」中連結 %1$s，即可查看遠端聆聽記錄與統計資料。</string>
     <string name="scrobble_stats_connect_provider_title">連接 %1$s</string>
     <string name="scrobble_stats_provider_failed_title">無法取得 %1$s 的統計資料</string>
     <string name="scrobble_stats_provider_failed_body">遠端服務目前無法提供統計資料。</string>

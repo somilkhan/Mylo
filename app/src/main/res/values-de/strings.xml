@@ -1653,6 +1653,7 @@
     <string name="scrobble_stats_genres_source">%1$s · geschätzt anhand deiner meistgehörten Last.fm-Künstler und ihrer Community-Tags.</string>
     <string name="scrobble_stats_genres_empty">Für diese Künstler sind noch keine Last.fm-Genre-Tags verfügbar. Sie erscheinen, sobald die Künstler-Tags geladen wurden.</string>
 
+    <string name="scrobble_stats_connect_provider_body">Verbinde %1$s unter Konto &amp; Scrobbling, um den entfernten Hörverlauf und die Statistiken anzusehen.</string>
     <string name="scrobble_stats_connect_provider_title">%1$s verbinden</string>
     <string name="scrobble_stats_provider_failed_title">Statistiken von %1$s nicht verfügbar</string>
     <string name="scrobble_stats_provider_failed_body">Der externe Dienst kann derzeit keine Statistiken abrufen.</string>

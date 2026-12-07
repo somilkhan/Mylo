@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 internal enum class StatsProvider(val label: String) {
-    LAST_FM("Last.fm"), LIBRE_FM("Libre.fm"), LISTEN_BRAINZ("ListenBrainz"),
+    MYLO_LOCAL("Mylo · Local"), LAST_FM("Last.fm"), LISTEN_BRAINZ("ListenBrainz"), LIBRE_FM("Libre.fm"),
 }
 
 internal data class RemoteProviderStatsUiState(
@@ -40,18 +40,20 @@ internal class RemoteProviderStatisticsViewModel : ViewModel() {
     private var validatedUsername: String? = null
 
     fun load(provider: StatsProvider, period: com.music.bitchord.data.scrobbling.LastFmStatsPeriod) {
-        if (provider == StatsProvider.LAST_FM) return
+        if (provider == StatsProvider.LAST_FM || provider == StatsProvider.MYLO_LOCAL) return
         generation += 1
         val request = generation
         job?.cancel()
         job = null
 
         val username = when (provider) {
+            StatsProvider.MYLO_LOCAL -> ""
             StatsProvider.LIBRE_FM -> AppSettings.libreFmUsername.value.trim()
             StatsProvider.LISTEN_BRAINZ -> ""
             StatsProvider.LAST_FM -> ""
         }
         val hasCredentials = when (provider) {
+            StatsProvider.MYLO_LOCAL -> false
             StatsProvider.LIBRE_FM -> AppSettings.libreFmEnabled.value && username.isNotBlank() && AppSettings.libreFmSessionKey.value.isNotBlank()
             StatsProvider.LISTEN_BRAINZ -> AppSettings.listenBrainzEnabled.value && AppSettings.listenBrainzToken.value.isNotBlank()
             StatsProvider.LAST_FM -> false
@@ -64,6 +66,7 @@ internal class RemoteProviderStatisticsViewModel : ViewModel() {
         job = viewModelScope.launch {
             try {
                 val result = when (provider) {
+                    StatsProvider.MYLO_LOCAL -> return@launch
                     StatsProvider.LIBRE_FM -> loadLibre(username, period)
                     StatsProvider.LISTEN_BRAINZ -> loadListenBrainz(AppSettings.listenBrainzToken.value, period)
                     StatsProvider.LAST_FM -> return@launch

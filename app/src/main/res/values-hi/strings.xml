@@ -1653,6 +1653,7 @@
     <string name="scrobble_stats_genres_source">%1$s · आपके Last.fm के शीर्ष कलाकारों और उनके सामुदायिक टैग के आधार पर अनुमानित।</string>
     <string name="scrobble_stats_genres_empty">इन कलाकारों के लिए अभी Last.fm शैली टैग उपलब्ध नहीं हैं। कलाकार टैग लोड होने पर वे दिखाई देंगे।</string>
 
+    <string name="scrobble_stats_connect_provider_body">रिमोट सुनने का इतिहास और आँकड़े देखने के लिए खाता और स्क्रॉब्लिंग में %1$s कनेक्ट करें।</string>
     <string name="scrobble_stats_connect_provider_title">%1$s कनेक्ट करें</string>
     <string name="scrobble_stats_provider_failed_title">%1$s के आँकड़े उपलब्ध नहीं हैं</string>
     <string name="scrobble_stats_provider_failed_body">रिमोट सेवा अभी आँकड़े नहीं दे सकी।</string>

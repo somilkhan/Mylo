@@ -1630,6 +1630,7 @@
     <string name="scrobble_stats_genres_source">%1$s · ประมาณจากศิลปินยอดนิยมบน Last.fm และแท็กชุมชนของศิลปินเหล่านั้น</string>
     <string name="scrobble_stats_genres_empty">ยังไม่มีแท็กแนวเพลง Last.fm สำหรับศิลปินเหล่านี้ แท็กจะแสดงเมื่อโหลดข้อมูลศิลปินแล้ว</string>
 
+    <string name="scrobble_stats_connect_provider_body">เชื่อมต่อ %1$s ในบัญชีและการสโครบเบิล เพื่อดูประวัติการฟังและสถิติจากบริการ</string>
     <string name="scrobble_stats_connect_provider_title">เชื่อมต่อ %1$s</string>
     <string name="scrobble_stats_provider_failed_title">สถิติจาก %1$s ไม่พร้อมใช้งาน</string>
     <string name="scrobble_stats_provider_failed_body">ขณะนี้บริการระยะไกลไม่สามารถส่งคืนสถิติได้</string>

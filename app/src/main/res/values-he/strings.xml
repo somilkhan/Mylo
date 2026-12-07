@@ -1662,6 +1662,7 @@
     <string name="scrobble_stats_genres_source">%1$s · הערכה לפי האמנים המובילים שלך ב-Last.fm והתגיות הקהילתיות שלהם.</string>
     <string name="scrobble_stats_genres_empty">עדיין אין תגיות ז׳אנר של Last.fm לאמנים האלה. הן יופיעו לאחר טעינת תגיות האמנים.</string>
 
+    <string name="scrobble_stats_connect_provider_body">חברו את %1$s ב״חשבון וסקראבלינג״ כדי לצפות בהיסטוריית ההאזנה ובנתונים הסטטיסטיים מרחוק.</string>
     <string name="scrobble_stats_connect_provider_title">התחברות אל %1$s</string>
     <string name="scrobble_stats_provider_failed_title">הסטטיסטיקות מ־%1$s אינן זמינות</string>
     <string name="scrobble_stats_provider_failed_body">השירות המרוחק לא הצליח להחזיר סטטיסטיקות כרגע.</string>
