@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 internal enum class StatsProvider(val label: String) {
-    MYLO_LOCAL("Mylo · Local"), LAST_FM("Last.fm"), LISTEN_BRAINZ("ListenBrainz"), LIBRE_FM("Libre.fm"),
+    MYLO_LOCAL("Mylo listening history"), LAST_FM("Last.fm"), LISTEN_BRAINZ("ListenBrainz"), LIBRE_FM("Libre.fm"),
 }
 
 internal data class RemoteProviderStatsUiState(
@@ -68,7 +68,9 @@ internal class RemoteProviderStatisticsViewModel : ViewModel() {
                 val result = when (provider) {
                     StatsProvider.MYLO_LOCAL -> return@launch
                     StatsProvider.LIBRE_FM -> loadLibre(username, period)
-                    StatsProvider.LISTEN_BRAINZ -> loadListenBrainz(AppSettings.listenBrainzToken.value, period)
+                    StatsProvider.LISTEN_BRAINZ -> loadListenBrainz(AppSettings.listenBrainzToken.value, period) { partial ->
+                        if (request == generation) _state.value = partial.copy(provider = provider, connected = true, loading = true)
+                    }
                     StatsProvider.LAST_FM -> return@launch
                 }
                 if (request == generation) _state.value = result.copy(provider = provider, connected = true, loading = false)
@@ -119,7 +121,11 @@ internal class RemoteProviderStatisticsViewModel : ViewModel() {
         )
     }
 
-    private suspend fun loadListenBrainz(token: String, period: com.music.bitchord.data.scrobbling.LastFmStatsPeriod): RemoteProviderStatsUiState {
+    private suspend fun loadListenBrainz(
+        token: String,
+        period: com.music.bitchord.data.scrobbling.LastFmStatsPeriod,
+        onProgress: (RemoteProviderStatsUiState) -> Unit,
+    ): RemoteProviderStatsUiState {
         val account = if (validatedToken == token) validatedUsername else null
         val username = account ?: ListenBrainzManager.validateToken(token).required().also {
             validatedToken = token
@@ -134,18 +140,39 @@ internal class RemoteProviderStatisticsViewModel : ViewModel() {
             com.music.bitchord.data.scrobbling.LastFmStatsPeriod.OVERALL -> "all_time"
         }
         val errors = mutableListOf<String>()
-        val listens = capture("Recent listens", errors) {
+        var listens = emptyList<com.music.bitchord.data.scrobbling.ListenBrainzListen>()
+        var artists = emptyList<com.music.bitchord.data.scrobbling.ListenBrainzArtistStat>()
+        var recordings = emptyList<com.music.bitchord.data.scrobbling.ListenBrainzNamedStat>()
+        var releases = emptyList<com.music.bitchord.data.scrobbling.ListenBrainzNamedStat>()
+        fun partial() = RemoteProviderStatsUiState(
+            provider = StatsProvider.LISTEN_BRAINZ,
+            connected = true,
+            username = username,
+            recent = listens.mapNotNull { listen ->
+                val at = listen.listenedAt?.div(1_000L) ?: return@mapNotNull null
+                LastFM.RecentTrack(listen.track, listen.artist, null, at, album = listen.release)
+            },
+            topArtists = artists.map { LastFM.RankedArtist(it.name, it.listenCount, null) },
+            topTracks = recordings.map { LastFM.RankedTrack(it.name, it.artistName.orEmpty(), it.listenCount, null) },
+            topAlbums = releases.map { LastFM.RankedAlbum(it.name, it.artistName.orEmpty(), it.listenCount, null) },
+            error = errors.takeIf { it.isNotEmpty() }?.joinToString("\n"),
+        )
+        listens = capture("Recent listens", errors) {
             ListenBrainzManager.getRecentListens(username, count = 50).required()
         }.orEmpty()
-        val artists = capture("Top artists", errors) {
+        onProgress(partial())
+        artists = capture("Top artists", errors) {
             ListenBrainzManager.getArtists(username, count = 25, range = range).required()
         }.orEmpty()
-        val recordings = capture("Top tracks", errors) {
+        onProgress(partial())
+        recordings = capture("Top tracks", errors) {
             ListenBrainzManager.getRecordings(username, count = 25, range = range).required()
         }.orEmpty()
-        val releases = capture("Top releases", errors) {
+        onProgress(partial())
+        releases = capture("Top releases", errors) {
             ListenBrainzManager.getReleases(username, count = 25, range = range).required()
         }.orEmpty()
+        onProgress(partial())
         val hasData = listens.isNotEmpty() || artists.isNotEmpty() || recordings.isNotEmpty() || releases.isNotEmpty()
         return RemoteProviderStatsUiState(
             provider = StatsProvider.LISTEN_BRAINZ,
@@ -157,8 +184,8 @@ internal class RemoteProviderStatisticsViewModel : ViewModel() {
                 LastFM.RecentTrack(listen.track, listen.artist, null, at, album = listen.release)
             },
             topArtists = artists.map { LastFM.RankedArtist(it.name, it.listenCount, null) },
-            topTracks = recordings.map { LastFM.RankedTrack(it.name, "", it.listenCount, null) },
-            topAlbums = releases.map { LastFM.RankedAlbum(it.name, "", it.listenCount, null) },
+            topTracks = recordings.map { LastFM.RankedTrack(it.name, it.artistName.orEmpty(), it.listenCount, null) },
+            topAlbums = releases.map { LastFM.RankedAlbum(it.name, it.artistName.orEmpty(), it.listenCount, null) },
             error = errors.takeIf { it.isNotEmpty() }?.joinToString("\n"),
         )
     }

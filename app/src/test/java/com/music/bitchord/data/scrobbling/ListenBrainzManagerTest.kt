@@ -45,6 +45,20 @@ class ListenBrainzManagerTest {
     }
 
     @Test
+    fun topRecordingStatsRetainArtistAndRecordingIdentity() {
+        val result = ListenBrainzParser.namedStats(
+            """{"payload":{"data":{"recordings":[{"track_name":"Song","artist_name":"Artist","recording_mbid":"recording-id","listen_count":12}]}}}""",
+            "track_name",
+            "recording_mbid",
+        ).single()
+
+        assertEquals("Song", result.name)
+        assertEquals("Artist", result.artistName)
+        assertEquals("recording-id", result.mbid)
+        assertEquals(12L, result.listenCount)
+    }
+
+    @Test
     fun validatesTokenResponseAndExtractsRemoteUsername() {
         assertEquals("my-user", ListenBrainzParser.validatedUsername("""{"valid":true,"user_name":" my-user "}"""))
     }

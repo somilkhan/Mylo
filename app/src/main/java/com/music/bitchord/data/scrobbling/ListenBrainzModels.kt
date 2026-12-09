@@ -17,7 +17,12 @@ data class ListenBrainzListen(
 )
 
 data class ListenBrainzArtistStat(val name: String, val listenCount: Long, val artistMbid: String?)
-data class ListenBrainzNamedStat(val name: String, val listenCount: Long, val mbid: String?)
+data class ListenBrainzNamedStat(
+    val name: String,
+    val listenCount: Long,
+    val mbid: String?,
+    val artistName: String? = null,
+)
 data class ListenBrainzListeningActivity(val fromTs: Long, val toTs: Long, val listenCount: Long)
 
 /** Successful response or an HTTP/transport/parsing failure; status is retained for callers. */
@@ -60,7 +65,7 @@ object ListenBrainzParser {
     fun namedStats(body: String, nameKey: String, mbidKey: String): List<ListenBrainzNamedStat> =
         stats(body).mapNotNull { obj ->
             val name = obj.string(nameKey)?.takeIf(String::isNotBlank) ?: return@mapNotNull null
-            ListenBrainzNamedStat(name, obj.long("listen_count") ?: 0L, obj.string(mbidKey))
+            ListenBrainzNamedStat(name, obj.long("listen_count") ?: 0L, obj.string(mbidKey), obj.string("artist_name"))
         }
 
     fun listeningActivity(body: String): List<ListenBrainzListeningActivity> = stats(body).mapNotNull { obj ->

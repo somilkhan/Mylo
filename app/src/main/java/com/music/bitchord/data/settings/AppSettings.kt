@@ -810,6 +810,7 @@ object AppSettings {
     val scrobbleMinDuration = MutableStateFlow(30)
     val scrobbleDelayPercent = MutableStateFlow(0.5f)
     val scrobbleDelaySeconds = MutableStateFlow(180)
+    val statisticsSource = MutableStateFlow("LAST_FM")
     val listenBrainzEnabled = MutableStateFlow(false)
     val listenBrainzToken = MutableStateFlow("")
     val listenBrainzPrimaryArtistOnly = MutableStateFlow(false)
@@ -1191,6 +1192,8 @@ object AppSettings {
         scrobbleMinDuration.value = prefs.getInt(KEY_SCROBBLE_MIN_DURATION, 30)
         scrobbleDelayPercent.value = prefs.getFloat(KEY_SCROBBLE_DELAY_PERCENT, 0.5f)
         scrobbleDelaySeconds.value = prefs.getInt(KEY_SCROBBLE_DELAY_SECONDS, 180)
+        statisticsSource.value = prefs.getString(KEY_STATISTICS_SOURCE, "LAST_FM")
+            ?.takeIf { it in setOf("MYLO_LOCAL", "LAST_FM", "LISTEN_BRAINZ", "LIBRE_FM") } ?: "LAST_FM"
         listenBrainzEnabled.value = prefs.getBoolean(KEY_LISTENBRAINZ_ENABLED, false)
         listenBrainzToken.value = secret(KEY_LISTENBRAINZ_TOKEN)
         listenBrainzPrimaryArtistOnly.value = prefs.getBoolean(KEY_LISTENBRAINZ_PRIMARY_ARTIST_ONLY, false)
@@ -2028,6 +2031,12 @@ object AppSettings {
         prefs.edit().putInt(KEY_SCROBBLE_DELAY_SECONDS, value).apply()
     }
 
+    fun setStatisticsSource(value: String) {
+        if (value !in setOf("MYLO_LOCAL", "LAST_FM", "LISTEN_BRAINZ", "LIBRE_FM")) return
+        statisticsSource.value = value
+        prefs.edit().putString(KEY_STATISTICS_SOURCE, value).apply()
+    }
+
     fun setListenBrainzEnabled(value: Boolean) {
         listenBrainzEnabled.value = value
         prefs.edit().putBoolean(KEY_LISTENBRAINZ_ENABLED, value).apply()
@@ -2579,6 +2588,7 @@ object AppSettings {
     private const val KEY_SCROBBLE_MIN_DURATION = "scrobble_min_duration"
     private const val KEY_SCROBBLE_DELAY_PERCENT = "scrobble_delay_percent"
     private const val KEY_SCROBBLE_DELAY_SECONDS = "scrobble_delay_seconds"
+    private const val KEY_STATISTICS_SOURCE = "scrobble_statistics_source"
     private const val KEY_LISTENBRAINZ_ENABLED = "listenbrainz_enabled"
     private const val KEY_LISTENBRAINZ_TOKEN = "listenbrainz_token"
     private const val KEY_LISTENBRAINZ_PRIMARY_ARTIST_ONLY = "listenbrainz_primary_artist_only"
@@ -2607,5 +2617,4 @@ object AppSettings {
     private const val KEY_DISCORD_INFO_DISMISSED = "discord_info_dismissed"
     private const val KEY_LAST_VERSION_CODE = "last_version_code"
 }
-
 

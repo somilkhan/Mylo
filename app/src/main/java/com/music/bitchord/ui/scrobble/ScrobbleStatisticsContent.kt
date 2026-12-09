@@ -156,13 +156,29 @@ internal fun ScrobbleStatisticsContent(
     val reduceMotion by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
     val remoteViewModel: RemoteProviderStatisticsViewModel = viewModel()
     val remoteState by remoteViewModel.state.collectAsStateWithLifecycle()
-    var provider by rememberSaveable { mutableStateOf(StatsProvider.LAST_FM) }
+    val selectedSource by AppSettings.statisticsSource.collectAsStateWithLifecycle()
+    val provider = StatsProvider.entries.firstOrNull { it.name == selectedSource } ?: StatsProvider.LAST_FM
     var remotePeriod by rememberSaveable { mutableStateOf(LastFmStatsPeriod.MONTH) }
     val context = LocalContext.current
     var localRefresh by remember { mutableStateOf(0) }
     var localEntries by remember { mutableStateOf(emptyList<ListeningHistory.Entry>()) }
+    val localRevision by ListeningHistory.revision.collectAsStateWithLifecycle()
 
-    LaunchedEffect(provider, localRefresh) {
+    LaunchedEffect(
+        selectedSource, lastFmEnabled, lastFmSession, lastFmApiKey, lastFmSecret,
+        listenBrainzEnabled, listenBrainzToken, libreFmEnabled, libreFmSession,
+    ) {
+        val selectedSourceAvailable = when (selectedSource) {
+            "MYLO_LOCAL" -> true
+            "LAST_FM" -> lastFmEnabled && lastFmSession.isNotBlank() && lastFmApiKey.isNotBlank() && lastFmSecret.isNotBlank()
+            "LISTEN_BRAINZ" -> listenBrainzEnabled && listenBrainzToken.isNotBlank()
+            "LIBRE_FM" -> libreFmEnabled && libreFmSession.isNotBlank()
+            else -> false
+        }
+        if (!selectedSourceAvailable) AppSettings.setStatisticsSource("MYLO_LOCAL")
+    }
+
+    LaunchedEffect(provider, localRefresh, localRevision) {
         if (provider == StatsProvider.MYLO_LOCAL) {
             localEntries = withContext(Dispatchers.IO) { ListeningHistory.read(context) }
         }
@@ -200,7 +216,7 @@ internal fun ScrobbleStatisticsContent(
             remoteState = remoteState,
             remotePeriod = remotePeriod,
             localEntries = localEntries,
-            onProviderSelect = { provider = it },
+            onProviderSelect = { AppSettings.setStatisticsSource(it.name) },
             onRemotePeriodSelect = { remotePeriod = it },
             onRetryRemote = { remoteViewModel.load(provider, remotePeriod) },
             actions = actions,
@@ -315,7 +331,6 @@ internal fun ScrobbleStatisticsScreen(
                     state = if (provider == StatsProvider.LAST_FM) state else state.copy(connected = false, username = "", snapshot = null),
                     onOpenProfile = actions.onOpenProfile,
                 )
-                SourcePicker(provider, onProviderSelect)
                 if ((provider == StatsProvider.LAST_FM && state.connected) ||
                     (provider != StatsProvider.LAST_FM && remoteState.provider == provider && remoteState.connected)
                 ) {
@@ -350,7 +365,9 @@ internal fun ScrobbleStatisticsScreen(
                             }
                         }
                         if (localEntries.isEmpty()) {
-                            item(key = "mylo-local-history-empty") { StatsListEmpty(stringResource(R.string.history_empty)) }
+                            item(key = "mylo-local-history-empty") {
+                                StatsListEmpty("No plays recorded on this device yet. Play music in Mylo to build this history; remote scrobbles are not shown here.")
+                            }
                         } else {
                             itemsIndexed(localEntries, key = { index, entry -> "mylo-local:${entry.song.videoId}:${entry.startedAt}:$index" }) { _, entry ->
                                 val song = entry.song
@@ -618,7 +635,10 @@ private fun LazyListScope.remoteProviderStats(
                 onAction = onOpenSettings,
             )
         }
-        state.loading -> item(key = "provider-loading") { StatsSkeleton(reduceMotion = reduceMotion) }
+        state.loading && state.profile == null && state.recent.isEmpty() && state.topArtists.isEmpty() &&
+            state.topTracks.isEmpty() && state.topAlbums.isEmpty() -> item(key = "provider-loading") {
+                StatsSkeleton(reduceMotion = reduceMotion)
+            }
         state.failed -> item(key = "provider-failed") {
             StatsMessage(
                 icon = SfIcons.ErrorOutline,

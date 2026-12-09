@@ -3,6 +3,7 @@ package com.music.bitchord.ui.screens
 import com.music.bitchord.ui.icons.SfIcons
 import com.music.bitchord.auth.clearSpotifyWebSession
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.HorizontalDivider
 import com.music.bitchord.sharedui.resources.Res
 import com.music.bitchord.sharedui.resources.spotify_logo
@@ -20,10 +21,15 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.SwitchAccount
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
 import com.music.bitchord.ui.components.IosSwitch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
@@ -54,6 +60,8 @@ fun AccountAndScrobblingScreen(
     val lastfmEnabled by AppSettings.lastfmEnabled.collectAsStateWithLifecycle()
     val lastfmUsername by AppSettings.lastfmUsername.collectAsStateWithLifecycle()
     val lastfmSessionKey by AppSettings.lastfmSessionKey.collectAsStateWithLifecycle()
+    val lastfmApiKey by AppSettings.lastfmApiKey.collectAsStateWithLifecycle()
+    val lastfmSecret by AppSettings.lastfmSecret.collectAsStateWithLifecycle()
     val lastfmScrobbleEnabled by AppSettings.lastfmScrobbleEnabled.collectAsStateWithLifecycle()
     val lastfmNowPlayingEnabled by AppSettings.lastfmNowPlaying.collectAsStateWithLifecycle()
     val lastfmPrimaryArtistOnly by AppSettings.lastfmPrimaryArtistOnly.collectAsStateWithLifecycle()
@@ -62,6 +70,7 @@ fun AccountAndScrobblingScreen(
     val scrobbleDelaySeconds by AppSettings.scrobbleDelaySeconds.collectAsStateWithLifecycle()
     val listenBrainzEnabled by AppSettings.listenBrainzEnabled.collectAsStateWithLifecycle()
     val listenBrainzToken by AppSettings.listenBrainzToken.collectAsStateWithLifecycle()
+    val statisticsSource by AppSettings.statisticsSource.collectAsStateWithLifecycle()
     val listenBrainzPrimaryArtistOnly by AppSettings.listenBrainzPrimaryArtistOnly.collectAsStateWithLifecycle()
     val libreFmEnabled by AppSettings.libreFmEnabled.collectAsStateWithLifecycle()
     val libreFmUsername by AppSettings.libreFmUsername.collectAsStateWithLifecycle()
@@ -74,6 +83,7 @@ fun AccountAndScrobblingScreen(
     val discordRpcEnabled by AppSettings.discordRpcEnabled.collectAsStateWithLifecycle()
     val spotifyConnected by AppSettings.spotifySpdcToken.collectAsStateWithLifecycle()
     val youtubePremiumAudio by AppSettings.youtubePremiumAudio.collectAsStateWithLifecycle()
+    var showStatisticsSources by remember { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -336,6 +346,57 @@ fun AccountAndScrobblingScreen(
                         onClick = { AppSettings.setLastfmNowPlaying(!lastfmNowPlayingEnabled) },
                     )
                 }
+            }
+
+            SettingsGroup(
+                header = "Statistics",
+                footer = "Choose the independent history and statistics source shown on the Scrobble screen.",
+            ) {
+                SettingsRow(
+                    icon = SfIcons.History,
+                    title = "Statistics source",
+                    subtitle = when (statisticsSource) {
+                        "MYLO_LOCAL" -> "Mylo listening history"
+                        "LISTEN_BRAINZ" -> "ListenBrainz${if (listenBrainzEnabled) " · connected" else ""}"
+                        "LIBRE_FM" -> "Libre.fm${if (libreFmUsername.isNotBlank()) " · $libreFmUsername" else ""}"
+                        else -> "Last.fm${if (lastfmUsername.isNotBlank()) " · $lastfmUsername" else ""}"
+                    },
+                    onClick = { showStatisticsSources = true },
+                )
+            }
+            if (showStatisticsSources) {
+                AlertDialog(
+                    onDismissRequest = { showStatisticsSources = false },
+                    title = { Text("Statistics source") },
+                    text = {
+                        Column {
+                            @Composable
+                            fun option(value: String, title: String, detail: String) {
+                                Text(
+                                    text = "$title\n$detail",
+                                    modifier = Modifier.fillMaxWidth().clickable {
+                                        AppSettings.setStatisticsSource(value)
+                                        showStatisticsSources = false
+                                    }.padding(vertical = 12.dp),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                            }
+                            option("MYLO_LOCAL", "Mylo listening history", "Plays recorded on this device")
+                            if (lastfmEnabled && lastfmSessionKey.isNotBlank() && lastfmApiKey.isNotBlank() && lastfmSecret.isNotBlank()) {
+                                option("LAST_FM", "Last.fm", lastfmUsername.ifBlank { "Connected account" })
+                            }
+                            if (listenBrainzEnabled && listenBrainzToken.isNotBlank()) {
+                                option("LISTEN_BRAINZ", "ListenBrainz", "Connected account")
+                            }
+                            if (libreFmEnabled && libreFmSessionKey.isNotBlank()) {
+                                option("LIBRE_FM", "Libre.fm", libreFmUsername.ifBlank { "Connected account" })
+                            }
+                        }
+                    },
+                    confirmButton = {
+                        TextButton(onClick = { showStatisticsSources = false }) { Text("Done") }
+                    },
+                )
             }
 
             if (lastfmEnabled && lastfmSessionKey.isNotBlank()) {
