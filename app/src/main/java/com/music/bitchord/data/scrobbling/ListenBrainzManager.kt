@@ -14,6 +14,22 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.CancellationException
 import java.util.concurrent.atomic.AtomicLong
+import java.io.File
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonArray
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.longOrNull
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.add
 
 /**
  * ListenBrainz's submit endpoint.
@@ -229,6 +245,121 @@ object ListenBrainzManager {
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (e: Exception) { ListenBrainzResult(null, null, e.message ?: "ListenBrainz request failed") }
+    }
+
+    data class ExportJob(val id: Long, val status: String, val progress: String? = null, val availableUntil: String? = null)
+
+    suspend fun listExports(token: String): ListenBrainzResult<List<ExportJob>> = get(
+        listOf("1", "export", "list"), emptyMap(), { body ->
+            val root = Json.parseToJsonElement(body)
+            val jobs = when (root) {
+                is JsonArray -> root
+                is JsonObject -> root["exports"]?.jsonArray ?: JsonArray(emptyList())
+                else -> JsonArray(emptyList())
+            }
+            jobs.mapNotNull(::parseExport)
+        }, token,
+    )
+
+    suspend fun createExport(token: String): ListenBrainzResult<ExportJob> = requestJson(
+        listOf("1", "export"), token, "POST", "{}".toByteArray(Charsets.UTF_8), ::parseExportResponse,
+    )
+
+    suspend fun getExport(token: String, exportId: Long): ListenBrainzResult<ExportJob> = get(
+        listOf("1", "export", exportId.toString()), emptyMap(), ::parseExportResponse, token,
+    )
+
+    /** ZIP downloads are not range-resumable. Retain exportId and restart this file after interruption. */
+    suspend fun downloadExport(token: String, exportId: Long, target: File): ListenBrainzResult<Long> = withContext(Dispatchers.IO) {
+        try {
+            awaitRequestSlot()
+            val request = Request.Builder().url(apiUrl(listOf("1", "export", exportId.toString(), "download"), emptyMap()))
+                .get().header("Authorization", "Token $token").header("User-Agent", USER_AGENT).build()
+            Http.client.newCall(request).execute().use { response ->
+                captureReset(response.header("X-RateLimit-Reset-In"))
+                if (!response.isSuccessful) return@withContext ListenBrainzResult(null, response.code, "ListenBrainz export download HTTP ${response.code}")
+                val body = response.body ?: return@withContext ListenBrainzResult(null, response.code, "ListenBrainz export was empty")
+                target.parentFile?.mkdirs()
+                var count = 0L
+                target.outputStream().buffered().use { output ->
+                    body.byteStream().use { input ->
+                        val buffer = ByteArray(64 * 1024)
+                        while (true) {
+                            currentCoroutineContext().ensureActive()
+                            val read = input.read(buffer)
+                            if (read < 0) break
+                            count += read
+                            if (count > 2L * 1024 * 1024 * 1024) return@withContext ListenBrainzResult(null, response.code, "ListenBrainz export exceeds the 2 GiB safety limit")
+                            output.write(buffer, 0, read)
+                        }
+                    }
+                }
+                ListenBrainzResult(count, response.code)
+            }
+        } catch (cancelled: CancellationException) { target.delete(); throw cancelled }
+        catch (e: Exception) { target.delete(); ListenBrainzResult(null, null, e.message ?: "ListenBrainz export download failed") }
+    }
+
+    /** Send a bounded historical import request, never the live single-listen endpoint. */
+    suspend fun submitImportedBatch(token: String, listens: List<ImportedListen>): Int {
+        require(listens.isNotEmpty() && listens.size <= 1000)
+        val json = buildJsonObject {
+            put("listen_type", "import")
+            put("payload", buildJsonArray {
+                listens.forEach { row -> add(buildJsonObject {
+                    put("listened_at", row.listenedAt)
+                    put("track_metadata", buildJsonObject {
+                        put("artist_name", row.artist); put("track_name", row.track)
+                        row.release?.takeIf(String::isNotBlank)?.let { put("release_name", it) }
+                        row.recordingMbid?.takeIf(String::isNotBlank)?.let { mbid ->
+                            put("additional_info", buildJsonObject { put("recording_mbid", mbid) })
+                        }
+                    })
+                }) }
+            })
+        }.toString()
+        require(json.toByteArray(Charsets.UTF_8).size < 9_000_000) { "ListenBrainz import batch exceeds the safe request size" }
+        return postHistorical(listOf("1", "submit-listens"), token, json)
+    }
+
+    private fun parseExportResponse(body: String): ExportJob = parseExport(Json.parseToJsonElement(body))
+        ?: error("ListenBrainz export response omitted export_id or status")
+
+    private fun parseExport(value: JsonElement): ExportJob? = runCatching {
+        val obj = value.jsonObject
+        ExportJob(obj["export_id"]?.jsonPrimitive?.longOrNull ?: return null,
+            obj["status"]?.jsonPrimitive?.contentOrNull ?: return null,
+            obj["progress"]?.jsonPrimitive?.contentOrNull,
+            obj["available_until"]?.jsonPrimitive?.contentOrNull)
+    }.getOrNull()
+
+    private suspend fun postHistorical(path: List<String>, token: String, bodyText: String): Int = withContext(Dispatchers.IO) {
+        try {
+            awaitRequestSlot()
+            val request = Request.Builder().url(apiUrl(path, emptyMap())).post(bodyText.toRequestBody("application/json".toMediaType()))
+                .header("Authorization", "Token $token").header("User-Agent", USER_AGENT).build()
+            Http.client.newCall(request).execute().use { response ->
+                captureReset(response.header("X-RateLimit-Reset-In")); response.code
+            }
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (_: Exception) { HTTP_TRANSPORT_FAILURE }
+    }
+
+    private suspend fun <T> requestJson(path: List<String>, token: String, method: String, body: ByteArray, parse: (String) -> T): ListenBrainzResult<T> = withContext(Dispatchers.IO) {
+        try {
+            awaitRequestSlot()
+            val request = Request.Builder().url(apiUrl(path, emptyMap()))
+                .method(method, body.toRequestBody("application/json".toMediaType()))
+                .header("Authorization", "Token $token").header("User-Agent", USER_AGENT).build()
+            Http.client.newCall(request).execute().use { response ->
+                captureReset(response.header("X-RateLimit-Reset-In"))
+                val text = response.body?.string().orEmpty()
+                if (!response.isSuccessful) ListenBrainzResult(null, response.code, "ListenBrainz HTTP ${response.code}")
+                else try { ListenBrainzResult(parse(text), response.code) }
+                catch (e: Exception) { ListenBrainzResult(null, response.code, e.message ?: "Invalid export response") }
+            }
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (e: Exception) { ListenBrainzResult(null, null, e.message ?: "ListenBrainz request failed") }
     }
 
     internal fun apiUrl(pathSegments: List<String>, params: Map<String, String>): okhttp3.HttpUrl =

@@ -40,6 +40,11 @@ import com.music.bitchord.R
 import com.music.bitchord.data.model.Account
 import com.music.bitchord.data.settings.AppSettings
 import kotlin.math.roundToInt
+import androidx.compose.ui.platform.LocalContext
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
+import com.music.bitchord.data.scrobbling.HistoryTransfer
+import com.music.bitchord.data.scrobbling.accountFingerprint
 
 @Composable
 fun AccountAndScrobblingScreen(
@@ -84,6 +89,19 @@ fun AccountAndScrobblingScreen(
     val spotifyConnected by AppSettings.spotifySpdcToken.collectAsStateWithLifecycle()
     val youtubePremiumAudio by AppSettings.youtubePremiumAudio.collectAsStateWithLifecycle()
     var showStatisticsSources by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val workManager = remember(context) { WorkManager.getInstance(context) }
+    val lbAccountId = remember(listenBrainzToken) { accountFingerprint("listenbrainz", listenBrainzToken) }
+    val lastFmAccountId = remember(lastfmUsername) { accountFingerprint("lastfm", lastfmUsername) }
+    val exportWorkName = remember(lbAccountId) { HistoryTransfer.exportJobName(lbAccountId) }
+    val transferWorkName = remember(lastFmAccountId, lbAccountId) { HistoryTransfer.transferJobName(lastFmAccountId, lbAccountId) }
+    val exportWork by remember(workManager, exportWorkName) { workManager.getWorkInfosForUniqueWorkFlow(exportWorkName) }
+        .collectAsStateWithLifecycle(initialValue = emptyList())
+    val transferWork by remember(workManager, transferWorkName) { workManager.getWorkInfosForUniqueWorkFlow(transferWorkName) }
+        .collectAsStateWithLifecycle(initialValue = emptyList())
+    val activeStates = setOf(WorkInfo.State.RUNNING, WorkInfo.State.ENQUEUED, WorkInfo.State.BLOCKED)
+    val exportWorkInfo = exportWork.firstOrNull { it.state in activeStates } ?: exportWork.lastOrNull()
+    val transferWorkInfo = transferWork.firstOrNull { it.state in activeStates } ?: transferWork.lastOrNull()
 
     Column(
         modifier = modifier
@@ -435,6 +453,29 @@ fun AccountAndScrobblingScreen(
                     )
                 }
             }
+            SettingsGroup(
+                header = "History",
+                footer = "Historical actions are separate from live scrobbling. ListenBrainz exports stay in Mylo under that account; Last.fm history is sent directly to ListenBrainz.",
+            ) {
+                HistoryJobControl(
+                    title = "Import ListenBrainz history",
+                    detail = "Full account export → Mylo history",
+                    enabled = listenBrainzToken.isNotBlank(),
+                    workInfo = exportWorkInfo,
+                    onStart = { HistoryTransfer.enqueueExport(context) },
+                    onCancel = { workManager.cancelUniqueWork(exportWorkName) },
+                )
+                RowDivider()
+                HistoryJobControl(
+                    title = "Transfer Last.fm history",
+                    detail = "Last.fm → ListenBrainz · live queues unchanged",
+                    enabled = lastfmEnabled && lastfmSessionKey.isNotBlank() && lastfmUsername.isNotBlank() &&
+                        lastfmApiKey.isNotBlank() && listenBrainzToken.isNotBlank(),
+                    workInfo = transferWorkInfo,
+                    onStart = { HistoryTransfer.enqueueTransfer(context) },
+                    onCancel = { workManager.cancelUniqueWork(transferWorkName) },
+                )
+            }
         } else {
             // Left in place rather than dropped: a section that simply vanishes
             // reads as a feature that never existed, and this one is coming back.
@@ -461,6 +502,47 @@ fun AccountAndScrobblingScreen(
 
         Spacer(Modifier.height(24.dp))
     }
+}
+
+@Composable
+private fun HistoryJobControl(
+    title: String,
+    detail: String,
+    enabled: Boolean,
+    workInfo: WorkInfo?,
+    onStart: () -> Unit,
+    onCancel: () -> Unit,
+) {
+    val running = workInfo?.state in setOf(WorkInfo.State.RUNNING, WorkInfo.State.ENQUEUED, WorkInfo.State.BLOCKED)
+    val complete = workInfo?.state == WorkInfo.State.SUCCEEDED
+    val progress = workInfo?.progress
+    val phase = progress?.getString("phase")
+    val count = progress?.getLong("processed", 0L) ?: 0L
+    val status = when {
+        !enabled -> "Connect the required accounts to continue"
+        running && phase == "importing" -> "Importing $count listens…"
+        running && phase == "transferring" -> "Transferring page ${progress?.getInt("page", 0) ?: 0} of ${progress?.getInt("total_pages", 0) ?: 0}"
+        running && phase == "completed" -> "Downloading export…"
+        running -> phase?.replace('_', ' ')?.replaceFirstChar { it.uppercase() } ?: "Working…"
+        complete -> workInfo?.outputData?.getString("result") ?: "Completed"
+        workInfo?.state == WorkInfo.State.FAILED -> workInfo.outputData.getString("error") ?: "Stopped · tap to resume"
+        workInfo?.state == WorkInfo.State.CANCELLED -> "Paused · tap to resume"
+        else -> detail
+    }
+    SettingsRow(
+        icon = SfIcons.History,
+        title = title,
+        subtitle = status,
+        enabled = enabled && !running && !complete,
+        onClick = if (enabled && !running && !complete) onStart else null,
+        trailing = {
+            when {
+                running -> TextButton(onClick = onCancel) { Text("Cancel") }
+                complete -> Text("Done", color = MaterialTheme.colorScheme.primary)
+                enabled -> TextButton(onClick = onStart) { Text(if (workInfo == null) "Start" else "Resume") }
+            }
+        },
+    )
 }
 
 /** A hairline across the whole card, for setting a destructive row apart from the rows above it. */
