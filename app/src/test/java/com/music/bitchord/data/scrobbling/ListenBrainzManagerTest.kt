@@ -25,13 +25,14 @@ class ListenBrainzManagerTest {
 
     @Test
     fun parsesRecentListensAndSkipsEntriesMissingRequiredMetadata() {
-        val body = """{"payload":{"listens":[{"listened_at":123,"track_metadata":{"artist_name":"A","track_name":"T","release_name":"R","additional_info":{"recording_msid":"id"}}},{"track_metadata":{"track_name":"missing artist"}}]}}"""
+        val body = """{"payload":{"listens":[{"listened_at":123,"track_metadata":{"artist_name":"A","track_name":"T","release_name":"R","additional_info":{"recording_msid":"id","release_mbid":"release-id"}}},{"track_metadata":{"track_name":"missing artist"}}]}}"""
         val result = ListenBrainzParser.recentListens(body)
         assertEquals(1, result.size)
         assertEquals("A", result.single().artist)
         assertEquals("T", result.single().track)
         assertEquals("R", result.single().release)
         assertEquals("id", result.single().recordingMsid)
+        assertEquals("release-id", result.single().releaseMbid)
         assertEquals(123_000L, result.single().listenedAt)
     }
 
@@ -56,6 +57,18 @@ class ListenBrainzManagerTest {
         assertEquals("Artist", result.artistName)
         assertEquals("recording-id", result.mbid)
         assertEquals(12L, result.listenCount)
+    }
+
+    @Test
+    fun listeningActivityRetainsPeriodBucketsForDashboard() {
+        val activity = ListenBrainzParser.listeningActivity(
+            """{"payload":{"data":{"listening_activity":[{"from_ts":100,"to_ts":199,"listen_count":7}]}}}""",
+        )
+
+        assertEquals(1, activity.size)
+        assertEquals(100L, activity.single().fromTs)
+        assertEquals(199L, activity.single().toTs)
+        assertEquals(7L, activity.single().listenCount)
     }
 
     @Test

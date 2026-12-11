@@ -3,6 +3,7 @@ package com.music.bitchord.ui.scrobble
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.music.bitchord.data.scrobbling.LastFM
+import com.music.bitchord.data.scrobbling.LastFmActivityBucket
 import com.music.bitchord.data.scrobbling.ListenBrainzManager
 import com.music.bitchord.data.scrobbling.LibreFM
 import com.music.bitchord.data.settings.AppSettings
@@ -27,6 +28,7 @@ internal data class RemoteProviderStatsUiState(
     val topArtists: List<LastFM.RankedArtist> = emptyList(),
     val topTracks: List<LastFM.RankedTrack> = emptyList(),
     val topAlbums: List<LastFM.RankedAlbum> = emptyList(),
+    val activity: List<LastFmActivityBucket> = emptyList(),
     val error: String? = null,
 )
 
@@ -144,21 +146,27 @@ internal class RemoteProviderStatisticsViewModel : ViewModel() {
         var artists = emptyList<com.music.bitchord.data.scrobbling.ListenBrainzArtistStat>()
         var recordings = emptyList<com.music.bitchord.data.scrobbling.ListenBrainzNamedStat>()
         var releases = emptyList<com.music.bitchord.data.scrobbling.ListenBrainzNamedStat>()
+        var activity = emptyList<com.music.bitchord.data.scrobbling.ListenBrainzListeningActivity>()
         fun partial() = RemoteProviderStatsUiState(
             provider = StatsProvider.LISTEN_BRAINZ,
             connected = true,
             username = username,
             recent = listens.mapNotNull { listen ->
                 val at = listen.listenedAt?.div(1_000L) ?: return@mapNotNull null
-                LastFM.RecentTrack(listen.track, listen.artist, null, at, album = listen.release)
+                LastFM.RecentTrack(listen.track, listen.artist, listenBrainzCoverArt(listen.releaseMbid), at, album = listen.release)
             },
             topArtists = artists.map { LastFM.RankedArtist(it.name, it.listenCount, null) },
             topTracks = recordings.map { LastFM.RankedTrack(it.name, it.artistName.orEmpty(), it.listenCount, null) },
-            topAlbums = releases.map { LastFM.RankedAlbum(it.name, it.artistName.orEmpty(), it.listenCount, null) },
+            topAlbums = releases.map { LastFM.RankedAlbum(it.name, it.artistName.orEmpty(), it.listenCount, listenBrainzCoverArt(it.mbid)) },
+            activity = activity.map { LastFmActivityBucket(it.fromTs, it.toTs, it.listenCount) },
             error = errors.takeIf { it.isNotEmpty() }?.joinToString("\n"),
         )
         listens = capture("Recent listens", errors) {
             ListenBrainzManager.getRecentListens(username, count = 50).required()
+        }.orEmpty()
+        onProgress(partial())
+        activity = capture("Listening activity", errors) {
+            ListenBrainzManager.getListeningActivity(username, count = 25, range = range).required()
         }.orEmpty()
         onProgress(partial())
         artists = capture("Top artists", errors) {
@@ -173,7 +181,7 @@ internal class RemoteProviderStatisticsViewModel : ViewModel() {
             ListenBrainzManager.getReleases(username, count = 25, range = range).required()
         }.orEmpty()
         onProgress(partial())
-        val hasData = listens.isNotEmpty() || artists.isNotEmpty() || recordings.isNotEmpty() || releases.isNotEmpty()
+        val hasData = listens.isNotEmpty() || artists.isNotEmpty() || recordings.isNotEmpty() || releases.isNotEmpty() || activity.isNotEmpty()
         return RemoteProviderStatsUiState(
             provider = StatsProvider.LISTEN_BRAINZ,
             connected = true,
@@ -181,11 +189,12 @@ internal class RemoteProviderStatisticsViewModel : ViewModel() {
             failed = !hasData && errors.isNotEmpty(),
             recent = listens.mapNotNull { listen ->
                 val at = listen.listenedAt?.div(1_000L) ?: return@mapNotNull null
-                LastFM.RecentTrack(listen.track, listen.artist, null, at, album = listen.release)
+                LastFM.RecentTrack(listen.track, listen.artist, listenBrainzCoverArt(listen.releaseMbid), at, album = listen.release)
             },
             topArtists = artists.map { LastFM.RankedArtist(it.name, it.listenCount, null) },
             topTracks = recordings.map { LastFM.RankedTrack(it.name, it.artistName.orEmpty(), it.listenCount, null) },
-            topAlbums = releases.map { LastFM.RankedAlbum(it.name, it.artistName.orEmpty(), it.listenCount, null) },
+            topAlbums = releases.map { LastFM.RankedAlbum(it.name, it.artistName.orEmpty(), it.listenCount, listenBrainzCoverArt(it.mbid)) },
+            activity = activity.map { LastFmActivityBucket(it.fromTs, it.toTs, it.listenCount) },
             error = errors.takeIf { it.isNotEmpty() }?.joinToString("\n"),
         )
     }
@@ -206,3 +215,8 @@ internal class RemoteProviderStatisticsViewModel : ViewModel() {
             ?: throw IllegalStateException(response.error ?: "ListenBrainz request failed (${response.statusCode ?: "network"})")
     }
 }
+
+/** Cover Art Archive redirects a release MBID to its front cover when one exists. */
+private fun listenBrainzCoverArt(releaseMbid: String?): String? = releaseMbid
+    ?.takeIf(String::isNotBlank)
+    ?.let { "https://coverartarchive.org/release/$it/front-250" }

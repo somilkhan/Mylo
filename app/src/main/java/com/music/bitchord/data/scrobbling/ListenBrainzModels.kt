@@ -14,6 +14,7 @@ data class ListenBrainzListen(
     val track: String,
     val release: String?,
     val recordingMsid: String?,
+    val releaseMbid: String? = null,
 )
 
 data class ListenBrainzArtistStat(val name: String, val listenCount: Long, val artistMbid: String?)
@@ -53,7 +54,8 @@ object ListenBrainzParser {
             val artist = meta.string("artist_name")?.takeIf(String::isNotBlank) ?: return@mapNotNull null
             val track = meta.string("track_name")?.takeIf(String::isNotBlank) ?: return@mapNotNull null
             ListenBrainzListen(obj.long("listened_at")?.times(1000L), artist, track,
-                meta.string("release_name"), additional?.string("recording_msid"))
+                meta.string("release_name"), additional?.string("recording_msid"),
+                additional?.string("release_mbid") ?: meta.string("release_mbid"))
         }
     }
 

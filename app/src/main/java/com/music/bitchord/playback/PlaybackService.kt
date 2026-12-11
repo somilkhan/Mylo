@@ -762,6 +762,9 @@ class PlaybackService : MediaLibraryService() {
 
     private var listenBrainzDurationMs: Long? = null
 
+    /** Latest ListenBrainz now-playing request; a track/account change supersedes it. */
+    private var listenBrainzNowPlayingJob: Job? = null
+
     /**
      * The gateway connection publishing what's playing to Discord, or null when
      * the feature is off or no account is connected. See [DiscordRPC].
@@ -1950,6 +1953,7 @@ class PlaybackService : MediaLibraryService() {
         observeSettings()
         ListenBrainzScrobbleQueue.init(this)
         observeScrobbling()
+        observeListenBrainzSettings()
         observeDiscord()
         watchSleepTimer()
         val restored = if (PartyPersonalQueueStash.hasStash()) {
@@ -8394,6 +8398,30 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
+    /**
+     * Publish the current item when ListenBrainz is enabled or re-authenticated
+     * during playback; no player callback is guaranteed for a settings change.
+     */
+    private fun observeListenBrainzSettings() {
+        scope.launch {
+            combine(
+                AppSettings.listenBrainzEnabled,
+                AppSettings.listenBrainzToken,
+                AppSettings.listenBrainzPrimaryArtistOnly,
+            ) { enabled, token, primaryOnly -> Triple(enabled, token, primaryOnly) }
+                .distinctUntilChanged()
+                .drop(1)
+                .collect { (enabled, token, _) ->
+                    listenBrainzNowPlayingJob?.cancel()
+                    listenBrainzNowPlayingJob = null
+                    if (!enabled || token.isBlank()) return@collect
+                    val exoPlayer = player?.takeIf { it.isPlaying } ?: return@collect
+                    val song = exoPlayer.currentMediaItem?.toSong() ?: return@collect
+                    submitListenBrainzPlayingNow(song, exoPlayer.currentPosition, exoPlayer.duration.takeIf { it > 0 })
+                }
+        }
+    }
+
     private data class ScrobblingSnapshot(
         val lastfmEnabled: Boolean,
         val scrobbleEnabled: Boolean,
@@ -8637,8 +8665,10 @@ class PlaybackService : MediaLibraryService() {
         val lbEnabled = AppSettings.scrobblingAvailable && AppSettings.listenBrainzEnabled.value
         val lbToken = AppSettings.listenBrainzToken.value
         if (!lbEnabled || lbToken.isBlank()) return
-        scope.launch {
-            ListenBrainzManager.submitPlayingNow(lbToken, song, positionMs, durationMs, AppSettings.listenBrainzPrimaryArtistOnly.value)
+        listenBrainzNowPlayingJob?.cancel()
+        val primaryArtistOnly = AppSettings.listenBrainzPrimaryArtistOnly.value
+        listenBrainzNowPlayingJob = scope.launch {
+            ListenBrainzManager.submitPlayingNow(lbToken, song, positionMs, durationMs, primaryArtistOnly)
         }
     }
 

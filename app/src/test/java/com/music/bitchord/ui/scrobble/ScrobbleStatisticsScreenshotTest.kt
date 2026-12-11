@@ -37,6 +37,7 @@ import com.music.bitchord.ui.AppUi
 import com.music.bitchord.ui.player.AndroidPlayerHost
 import com.music.bitchord.ui.player.PlayerPlatform
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -140,6 +141,46 @@ class ScrobbleStatisticsScreenshotTest {
     })
 
     @Test fun notConnected() = capture("stats_not_connected", ScrobbleStatisticsUiState(connected = false))
+
+    @Test fun sourcePickerIsVisibleAndChangesProvider() {
+        var selected: StatsProvider? = null
+        compose.setContent {
+            BitChordTheme {
+                ScrobbleStatisticsScreen(
+                    state = ScrobbleStatisticsUiState(),
+                    actions = StatsActions({}, {}, {}, {}, {}, { _, _ -> }, { _, _ -> }),
+                    contentPadding = PaddingValues(top = 56.dp, bottom = 120.dp),
+                    onProviderSelect = { selected = it },
+                    reduceMotion = true,
+                )
+            }
+        }
+        compose.onNodeWithText("Last.fm").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Mylo listening history").performClick()
+        compose.runOnIdle { assertEquals(StatsProvider.MYLO_LOCAL, selected) }
+    }
+
+    @Test fun listenBrainzActivityShowsRemoteDashboard() {
+        compose.setContent {
+            BitChordTheme {
+                ScrobbleStatisticsScreen(
+                    state = ScrobbleStatisticsUiState(),
+                    provider = StatsProvider.LISTEN_BRAINZ,
+                    remoteState = RemoteProviderStatsUiState(
+                        provider = StatsProvider.LISTEN_BRAINZ,
+                        connected = true,
+                        username = "zenen0i",
+                        activity = listOf(com.music.bitchord.data.scrobbling.LastFmActivityBucket(1_795_000_000L, 1_795_086_399L, 12L)),
+                    ),
+                    actions = StatsActions({}, {}, {}, {}, {}, { _, _ -> }, { _, _ -> }),
+                    contentPadding = PaddingValues(top = 56.dp, bottom = 120.dp),
+                    reduceMotion = true,
+                )
+            }
+        }
+        compose.onNodeWithText("ListenBrainz activity").assertIsDisplayed()
+        compose.onNodeWithText("12").assertIsDisplayed()
+    }
 
     @Test fun loading() = capture("stats_loading", ScrobbleStatisticsUiState(connected = true, username = "somil", isLoading = true))
 

@@ -10,12 +10,15 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -50,8 +53,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -158,6 +163,12 @@ internal fun ScrobbleStatisticsContent(
     val remoteState by remoteViewModel.state.collectAsStateWithLifecycle()
     val selectedSource by AppSettings.statisticsSource.collectAsStateWithLifecycle()
     val provider = StatsProvider.entries.firstOrNull { it.name == selectedSource } ?: StatsProvider.LAST_FM
+    val availableProviders = buildList {
+        add(StatsProvider.MYLO_LOCAL)
+        if (lastFmEnabled && lastFmSession.isNotBlank() && lastFmApiKey.isNotBlank() && lastFmSecret.isNotBlank()) add(StatsProvider.LAST_FM)
+        if (listenBrainzEnabled && listenBrainzToken.isNotBlank()) add(StatsProvider.LISTEN_BRAINZ)
+        if (libreFmEnabled && libreFmSession.isNotBlank()) add(StatsProvider.LIBRE_FM)
+    }
     var remotePeriod by rememberSaveable { mutableStateOf(LastFmStatsPeriod.MONTH) }
     val context = LocalContext.current
     var localRefresh by remember { mutableStateOf(0) }
@@ -213,6 +224,7 @@ internal fun ScrobbleStatisticsContent(
         ScrobbleStatisticsScreen(
             state = state,
             provider = provider,
+            availableProviders = availableProviders,
             remoteState = remoteState,
             remotePeriod = remotePeriod,
             localEntries = localEntries,
@@ -247,6 +259,7 @@ internal fun ScrobbleStatisticsScreen(
     actions: StatsActions,
     contentPadding: PaddingValues,
     provider: StatsProvider = StatsProvider.LAST_FM,
+    availableProviders: List<StatsProvider> = StatsProvider.entries,
     remoteState: RemoteProviderStatsUiState = RemoteProviderStatsUiState(),
     remotePeriod: LastFmStatsPeriod = LastFmStatsPeriod.MONTH,
     localEntries: List<ListeningHistory.Entry> = emptyList(),
@@ -331,6 +344,7 @@ internal fun ScrobbleStatisticsScreen(
                     state = if (provider == StatsProvider.LAST_FM) state else state.copy(connected = false, username = "", snapshot = null),
                     onOpenProfile = actions.onOpenProfile,
                 )
+                SourcePicker(selected = provider, providers = availableProviders, onSelect = onProviderSelect)
                 if ((provider == StatsProvider.LAST_FM && state.connected) ||
                     (provider != StatsProvider.LAST_FM && remoteState.provider == provider && remoteState.connected)
                 ) {
@@ -351,6 +365,12 @@ internal fun ScrobbleStatisticsScreen(
                         onOpenGenres = { genreDialogOpen = true },
                         modifier = Modifier.alpha(contentAlpha),
                     )
+                }
+                if (provider == StatsProvider.LISTEN_BRAINZ && remoteState.provider == provider && remoteState.activity.isNotEmpty()) {
+                    RemoteActivityOverview(remoteState.activity, remotePeriod)
+                }
+                if (provider == StatsProvider.LIBRE_FM && remoteState.provider == provider && remoteState.profile != null) {
+                    RemoteProfileOverview(remoteState.profile)
                 }
                 LazyColumn(
                     state = listState,
@@ -579,8 +599,7 @@ private fun rememberDashboardFold(initial: Float, reduceMotion: Boolean): Dashbo
 }
 
 @Composable
-private fun SourcePicker(selected: StatsProvider, onSelect: (StatsProvider) -> Unit) {
-    val providers = StatsProvider.entries
+private fun SourcePicker(selected: StatsProvider, providers: List<StatsProvider>, onSelect: (StatsProvider) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     Box(Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER).padding(top = 12.dp)) {
         Surface(
@@ -751,6 +770,65 @@ private fun RemoteSectionTitle(title: String) {
         color = MaterialTheme.colorScheme.onBackground,
         modifier = Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER, vertical = 12.dp),
     )
+}
+
+@Composable
+private fun RemoteActivityOverview(
+    activity: List<com.music.bitchord.data.scrobbling.LastFmActivityBucket>,
+    period: LastFmStatsPeriod,
+) {
+    val count = activity.sumOf { it.scrobbles.coerceAtLeast(0L) }
+    val formatter = rememberCountFormat()
+    val accent = MaterialTheme.colorScheme.primary
+    Surface(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER).padding(top = 16.dp, bottom = 8.dp),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
+        Column(Modifier.padding(horizontal = 20.dp, vertical = 18.dp)) {
+            Text("ListenBrainz activity", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(4.dp))
+            Text(formatter.format(count), style = MaterialTheme.typography.displayMedium)
+            Text("listens · ${stringResource(period.shortLabel)}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(14.dp))
+            Canvas(Modifier.fillMaxWidth().height(48.dp)) {
+                val highest = activity.maxOfOrNull { it.scrobbles }?.coerceAtLeast(1L) ?: 1L
+                val gap = 4.dp.toPx()
+                val width = (size.width - gap * (activity.size - 1).coerceAtLeast(0)) / activity.size.coerceAtLeast(1)
+                val radius = CornerRadius(minOf(width / 2f, 4.dp.toPx()))
+                activity.forEachIndexed { index, bucket ->
+                    val barHeight = (size.height * bucket.scrobbles / highest).coerceAtLeast(3.dp.toPx())
+                    drawRoundRect(
+                        color = accent.copy(alpha = if (bucket.scrobbles == highest) 1f else 0.38f),
+                        topLeft = Offset(index * (width + gap), size.height - barHeight),
+                        size = Size(width, barHeight),
+                        cornerRadius = radius,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RemoteProfileOverview(profile: com.music.bitchord.data.scrobbling.LastFM.UserStats) {
+    val formatter = rememberCountFormat()
+    Surface(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER).padding(top = 16.dp, bottom = 8.dp),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
+        Column(Modifier.padding(horizontal = 20.dp, vertical = 18.dp)) {
+            Text("Libre.fm · all-time profile", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(4.dp))
+            Text(formatter.format(profile.playCount), style = MaterialTheme.typography.displayMedium)
+            Text("scrobbles", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(12.dp))
+            Text("${formatter.format(profile.artistCount)} artists · ${formatter.format(profile.trackCount)} tracks", style = MaterialTheme.typography.labelLarge)
+        }
+    }
 }
 
 @Composable
