@@ -81,6 +81,12 @@ object LastFM {
         val totalPages: Int,
         /** Last.fm's `@attr.total`: every row the query matches, not just this page. */
         val total: Long = 0L,
+        /** Rows omitted because required history fields were missing or the row was now-playing. */
+        val skippedRows: Int = 0,
+        /** False when a page's pagination metadata is absent or malformed. */
+        val paginationValid: Boolean = true,
+        val pageNumber: Int = 0,
+        val pageSize: Int = 0,
     )
 
     data class RankedArtist(
@@ -369,6 +375,8 @@ object LastFM {
         to: Long,
         page: Int = 1,
         limit: Int = 200,
+        apiKey: String? = null,
+        secret: String? = null,
     ): Result<PagedResult<RecentTrack>> = statsResult {
         val user = username.trim()
         require(user.isNotEmpty()) { "Last.fm username is missing" }
@@ -381,6 +389,10 @@ object LastFM {
                 "to" to to.toString(),
                 "page" to page.coerceAtLeast(1).toString(),
                 "limit" to limit.coerceIn(1, 200).toString(),
+            ),
+            requestConfig = runtimeConfig.copy(
+                apiKey = apiKey?.takeIf(String::isNotBlank) ?: runtimeConfig.apiKey,
+                secret = secret?.takeIf(String::isNotBlank) ?: runtimeConfig.secret,
             ),
         )
         parseLastFmRecentTracksPage(response)
@@ -558,8 +570,9 @@ object LastFM {
         method: String,
         sessionKey: String? = null,
         extra: Map<String, String> = emptyMap(),
+        requestConfig: RuntimeConfig? = null,
     ): String {
-        val config = runtimeConfig
+        val config = requestConfig ?: runtimeConfig
         val response =
             client.post(config.endpoint) {
                 lastfmParams(
@@ -700,17 +713,32 @@ internal fun parseLastFmRecentTracksPage(raw: String): LastFM.PagedResult<LastFM
     val root = Json.parseToJsonElement(raw) as? JsonObject
         ?: error("Last.fm recent tracks response is not a JSON object")
     val chart = root["recenttracks"] as? JsonObject
-        ?: error("Last.fm recent tracks response is missing recenttracks")
-    val items = chart.rows("track").mapNotNull { row ->
+        ?: error("Last.fm response is missing recenttracks")
+    val pageAttrs = chart["@attr"] as? JsonObject
+    val currentPage = pageAttrs?.text("page")?.toIntOrNull()
+    val pageSize = pageAttrs?.text("perPage")?.toIntOrNull()
+    val pages = pageAttrs?.text("totalPages")?.toIntOrNull()
+    val total = pageAttrs?.text("total")?.toLongOrNull()
+    val rows = chart.rows("track")
+    val items = rows.mapNotNull { row ->
         val attributes = row["@attr"] as? JsonObject
         if (attributes?.text("nowplaying") == "true") return@mapNotNull null
         val timestamp = (row["date"] as? JsonObject)?.text("uts")?.toLongOrNull()
             ?: return@mapNotNull null
         val name = row.text("name")?.trim()?.takeIf(String::isNotEmpty) ?: return@mapNotNull null
         val artist = row["artist"].artistName()?.trim()?.takeIf(String::isNotEmpty) ?: return@mapNotNull null
-        LastFM.RecentTrack(name, artist, row.artwork(), timestamp)
+        val albumValue = row["album"]
+        val album = (when (albumValue) {
+            is JsonObject -> albumValue.text("#text")
+            is JsonPrimitive -> albumValue.contentOrNull
+            else -> null
+        })?.trim()?.takeIf(String::isNotEmpty)
+        LastFM.RecentTrack(name, artist, row.artwork(), timestamp, album = album)
     }
-    return LastFM.PagedResult(items, chart.totalPages())
+    val validMetadata = currentPage != null && currentPage >= 1 && pageSize != null && pageSize in 1..200 &&
+        pages != null && pages in 0..100_000 && total != null && total >= 0L && (pages > 0 || total == 0L)
+    return LastFM.PagedResult(items, pages ?: 0, total ?: -1L, (rows.size - items.size).coerceAtLeast(0),
+        validMetadata, currentPage ?: 0, pageSize ?: 0)
 }
 
 /** Latest scrobbles, keeping the now-playing row the history pages drop. */

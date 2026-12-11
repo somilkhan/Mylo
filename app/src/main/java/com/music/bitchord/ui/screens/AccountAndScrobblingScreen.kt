@@ -3,6 +3,7 @@ package com.music.bitchord.ui.screens
 import com.music.bitchord.ui.icons.SfIcons
 import com.music.bitchord.auth.clearSpotifyWebSession
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.HorizontalDivider
 import com.music.bitchord.sharedui.resources.Res
 import com.music.bitchord.sharedui.resources.spotify_logo
@@ -20,10 +21,15 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.SwitchAccount
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
 import com.music.bitchord.ui.components.IosSwitch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
@@ -34,6 +40,11 @@ import com.music.bitchord.R
 import com.music.bitchord.data.model.Account
 import com.music.bitchord.data.settings.AppSettings
 import kotlin.math.roundToInt
+import androidx.compose.ui.platform.LocalContext
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
+import com.music.bitchord.data.scrobbling.HistoryTransfer
+import com.music.bitchord.data.scrobbling.accountFingerprint
 
 @Composable
 fun AccountAndScrobblingScreen(
@@ -45,6 +56,7 @@ fun AccountAndScrobblingScreen(
     onSignOut: () -> Unit,
     onOpenListenBrainzLogin: () -> Unit,
     onOpenLastfmLogin: () -> Unit,
+    onOpenLibreFmLogin: () -> Unit,
     onOpenDiscord: () -> Unit,
     onOpenSpotify: () -> Unit,
     contentPadding: PaddingValues,
@@ -53,6 +65,8 @@ fun AccountAndScrobblingScreen(
     val lastfmEnabled by AppSettings.lastfmEnabled.collectAsStateWithLifecycle()
     val lastfmUsername by AppSettings.lastfmUsername.collectAsStateWithLifecycle()
     val lastfmSessionKey by AppSettings.lastfmSessionKey.collectAsStateWithLifecycle()
+    val lastfmApiKey by AppSettings.lastfmApiKey.collectAsStateWithLifecycle()
+    val lastfmSecret by AppSettings.lastfmSecret.collectAsStateWithLifecycle()
     val lastfmScrobbleEnabled by AppSettings.lastfmScrobbleEnabled.collectAsStateWithLifecycle()
     val lastfmNowPlayingEnabled by AppSettings.lastfmNowPlaying.collectAsStateWithLifecycle()
     val lastfmPrimaryArtistOnly by AppSettings.lastfmPrimaryArtistOnly.collectAsStateWithLifecycle()
@@ -61,12 +75,33 @@ fun AccountAndScrobblingScreen(
     val scrobbleDelaySeconds by AppSettings.scrobbleDelaySeconds.collectAsStateWithLifecycle()
     val listenBrainzEnabled by AppSettings.listenBrainzEnabled.collectAsStateWithLifecycle()
     val listenBrainzToken by AppSettings.listenBrainzToken.collectAsStateWithLifecycle()
+    val statisticsSource by AppSettings.statisticsSource.collectAsStateWithLifecycle()
     val listenBrainzPrimaryArtistOnly by AppSettings.listenBrainzPrimaryArtistOnly.collectAsStateWithLifecycle()
+    val libreFmEnabled by AppSettings.libreFmEnabled.collectAsStateWithLifecycle()
+    val libreFmUsername by AppSettings.libreFmUsername.collectAsStateWithLifecycle()
+    val libreFmSessionKey by AppSettings.libreFmSessionKey.collectAsStateWithLifecycle()
+    val libreFmScrobbleEnabled by AppSettings.libreFmScrobbleEnabled.collectAsStateWithLifecycle()
+    val libreFmNowPlaying by AppSettings.libreFmNowPlaying.collectAsStateWithLifecycle()
+    val libreFmPrimaryArtistOnly by AppSettings.libreFmPrimaryArtistOnly.collectAsStateWithLifecycle()
     val discordToken by AppSettings.discordToken.collectAsStateWithLifecycle()
     val discordUsername by AppSettings.discordUsername.collectAsStateWithLifecycle()
     val discordRpcEnabled by AppSettings.discordRpcEnabled.collectAsStateWithLifecycle()
     val spotifyConnected by AppSettings.spotifySpdcToken.collectAsStateWithLifecycle()
     val youtubePremiumAudio by AppSettings.youtubePremiumAudio.collectAsStateWithLifecycle()
+    var showStatisticsSources by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val workManager = remember(context) { WorkManager.getInstance(context) }
+    val lbAccountId = remember(listenBrainzToken) { accountFingerprint("listenbrainz", listenBrainzToken) }
+    val lastFmAccountId = remember(lastfmUsername) { accountFingerprint("lastfm", lastfmUsername) }
+    val exportWorkName = remember(lbAccountId) { HistoryTransfer.exportJobName(lbAccountId) }
+    val transferWorkName = remember(lastFmAccountId, lbAccountId) { HistoryTransfer.transferJobName(lastFmAccountId, lbAccountId) }
+    val exportWork by remember(workManager, exportWorkName) { workManager.getWorkInfosForUniqueWorkFlow(exportWorkName) }
+        .collectAsStateWithLifecycle(initialValue = emptyList())
+    val transferWork by remember(workManager, transferWorkName) { workManager.getWorkInfosForUniqueWorkFlow(transferWorkName) }
+        .collectAsStateWithLifecycle(initialValue = emptyList())
+    val activeStates = setOf(WorkInfo.State.RUNNING, WorkInfo.State.ENQUEUED, WorkInfo.State.BLOCKED)
+    val exportWorkInfo = exportWork.firstOrNull { it.state in activeStates } ?: exportWork.lastOrNull()
+    val transferWorkInfo = transferWork.firstOrNull { it.state in activeStates } ?: transferWork.lastOrNull()
 
     Column(
         modifier = modifier
@@ -202,6 +237,61 @@ fun AccountAndScrobblingScreen(
                 }
                 RowDivider()
                 SettingsRow(
+                    icon = SfIcons.Cloud,
+                    title = "Libre.fm",
+                    subtitle = if (libreFmSessionKey.isNotBlank()) {
+                        stringResource(R.string.signed_in_as, libreFmUsername)
+                    } else stringResource(R.string.tap_to_sign_in),
+                    trailing = {
+                        IosSwitch(
+                            checked = libreFmEnabled,
+                            onCheckedChange = { checked ->
+                                if (checked && libreFmSessionKey.isBlank()) onOpenLibreFmLogin()
+                                else AppSettings.setLibreFmEnabled(checked)
+                            },
+                        )
+                    },
+                    onClick = {
+                        if (libreFmSessionKey.isNotBlank()) {
+                            AppSettings.setLibreFmSessionKey("")
+                            AppSettings.setLibreFmUsername("")
+                        } else onOpenLibreFmLogin()
+                    },
+                )
+                if (libreFmEnabled && libreFmSessionKey.isNotBlank()) {
+                    RowDivider()
+                    SettingsRow(
+                        icon = SfIcons.GraphicEq,
+                        title = stringResource(R.string.scrobble_tracks),
+                        subtitle = stringResource(R.string.scrobble_tracks_subtitle),
+                        trailing = {
+                            IosSwitch(checked = libreFmScrobbleEnabled, onCheckedChange = AppSettings::setLibreFmScrobbleEnabled)
+                        },
+                        onClick = { AppSettings.setLibreFmScrobbleEnabled(!libreFmScrobbleEnabled) },
+                    )
+                    RowDivider()
+                    SettingsRow(
+                        icon = SfIcons.GraphicEq,
+                        title = stringResource(R.string.scrobble_primary_artist_only),
+                        subtitle = stringResource(R.string.scrobble_primary_artist_only_subtitle),
+                        trailing = {
+                            IosSwitch(checked = libreFmPrimaryArtistOnly, onCheckedChange = AppSettings::setLibreFmPrimaryArtistOnly)
+                        },
+                        onClick = { AppSettings.setLibreFmPrimaryArtistOnly(!libreFmPrimaryArtistOnly) },
+                    )
+                    RowDivider()
+                    SettingsRow(
+                        icon = SfIcons.GraphicEq,
+                        title = stringResource(R.string.now_playing),
+                        subtitle = stringResource(R.string.lastfm_now_playing_subtitle),
+                        trailing = {
+                            IosSwitch(checked = libreFmNowPlaying, onCheckedChange = AppSettings::setLibreFmNowPlaying)
+                        },
+                        onClick = { AppSettings.setLibreFmNowPlaying(!libreFmNowPlaying) },
+                    )
+                }
+                RowDivider()
+                SettingsRow(
                     icon = SfIcons.History,
                     title = "Last.fm",
                     subtitle = if (lastfmSessionKey.isNotBlank()) {
@@ -276,6 +366,57 @@ fun AccountAndScrobblingScreen(
                 }
             }
 
+            SettingsGroup(
+                header = "Statistics",
+                footer = "Choose the independent history and statistics source shown on the Scrobble screen.",
+            ) {
+                SettingsRow(
+                    icon = SfIcons.History,
+                    title = "Statistics source",
+                    subtitle = when (statisticsSource) {
+                        "MYLO_LOCAL" -> "Mylo listening history"
+                        "LISTEN_BRAINZ" -> "ListenBrainz${if (listenBrainzEnabled) " · connected" else ""}"
+                        "LIBRE_FM" -> "Libre.fm${if (libreFmUsername.isNotBlank()) " · $libreFmUsername" else ""}"
+                        else -> "Last.fm${if (lastfmUsername.isNotBlank()) " · $lastfmUsername" else ""}"
+                    },
+                    onClick = { showStatisticsSources = true },
+                )
+            }
+            if (showStatisticsSources) {
+                AlertDialog(
+                    onDismissRequest = { showStatisticsSources = false },
+                    title = { Text("Statistics source") },
+                    text = {
+                        Column {
+                            @Composable
+                            fun option(value: String, title: String, detail: String) {
+                                Text(
+                                    text = "$title\n$detail",
+                                    modifier = Modifier.fillMaxWidth().clickable {
+                                        AppSettings.setStatisticsSource(value)
+                                        showStatisticsSources = false
+                                    }.padding(vertical = 12.dp),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                            }
+                            option("MYLO_LOCAL", "Mylo listening history", "Plays recorded on this device")
+                            if (lastfmEnabled && lastfmSessionKey.isNotBlank() && lastfmApiKey.isNotBlank() && lastfmSecret.isNotBlank()) {
+                                option("LAST_FM", "Last.fm", lastfmUsername.ifBlank { "Connected account" })
+                            }
+                            if (listenBrainzEnabled && listenBrainzToken.isNotBlank()) {
+                                option("LISTEN_BRAINZ", "ListenBrainz", "Connected account")
+                            }
+                            if (libreFmEnabled && libreFmSessionKey.isNotBlank()) {
+                                option("LIBRE_FM", "Libre.fm", libreFmUsername.ifBlank { "Connected account" })
+                            }
+                        }
+                    },
+                    confirmButton = {
+                        TextButton(onClick = { showStatisticsSources = false }) { Text("Done") }
+                    },
+                )
+            }
+
             if (lastfmEnabled && lastfmSessionKey.isNotBlank()) {
                 SettingsGroup(header = stringResource(R.string.scrobble_timing)) {
                     SliderRow(
@@ -312,6 +453,29 @@ fun AccountAndScrobblingScreen(
                     )
                 }
             }
+            SettingsGroup(
+                header = "History",
+                footer = "Historical actions are separate from live scrobbling. ListenBrainz exports stay in Mylo under that account; Last.fm history is sent directly to ListenBrainz.",
+            ) {
+                HistoryJobControl(
+                    title = "Import ListenBrainz history",
+                    detail = "Full account export → Mylo history",
+                    enabled = listenBrainzToken.isNotBlank(),
+                    workInfo = exportWorkInfo,
+                    onStart = { HistoryTransfer.enqueueExport(context) },
+                    onCancel = { workManager.cancelUniqueWork(exportWorkName) },
+                )
+                RowDivider()
+                HistoryJobControl(
+                    title = "Transfer Last.fm history",
+                    detail = "Last.fm → ListenBrainz · live queues unchanged",
+                    enabled = lastfmEnabled && lastfmSessionKey.isNotBlank() && lastfmUsername.isNotBlank() &&
+                        lastfmApiKey.isNotBlank() && listenBrainzToken.isNotBlank(),
+                    workInfo = transferWorkInfo,
+                    onStart = { HistoryTransfer.enqueueTransfer(context) },
+                    onCancel = { workManager.cancelUniqueWork(transferWorkName) },
+                )
+            }
         } else {
             // Left in place rather than dropped: a section that simply vanishes
             // reads as a feature that never existed, and this one is coming back.
@@ -338,6 +502,47 @@ fun AccountAndScrobblingScreen(
 
         Spacer(Modifier.height(24.dp))
     }
+}
+
+@Composable
+private fun HistoryJobControl(
+    title: String,
+    detail: String,
+    enabled: Boolean,
+    workInfo: WorkInfo?,
+    onStart: () -> Unit,
+    onCancel: () -> Unit,
+) {
+    val running = workInfo?.state in setOf(WorkInfo.State.RUNNING, WorkInfo.State.ENQUEUED, WorkInfo.State.BLOCKED)
+    val complete = workInfo?.state == WorkInfo.State.SUCCEEDED
+    val progress = workInfo?.progress
+    val phase = progress?.getString("phase")
+    val count = progress?.getLong("processed", 0L) ?: 0L
+    val status = when {
+        !enabled -> "Connect the required accounts to continue"
+        running && phase == "importing" -> "Importing $count listens…"
+        running && phase == "transferring" -> "Transferring page ${progress?.getInt("page", 0) ?: 0} of ${progress?.getInt("total_pages", 0) ?: 0}"
+        running && phase == "completed" -> "Downloading export…"
+        running -> phase?.replace('_', ' ')?.replaceFirstChar { it.uppercase() } ?: "Working…"
+        complete -> workInfo?.outputData?.getString("result") ?: "Completed"
+        workInfo?.state == WorkInfo.State.FAILED -> workInfo.outputData.getString("error") ?: "Stopped · tap to resume"
+        workInfo?.state == WorkInfo.State.CANCELLED -> "Paused · tap to resume"
+        else -> detail
+    }
+    SettingsRow(
+        icon = SfIcons.History,
+        title = title,
+        subtitle = status,
+        enabled = enabled && !running && !complete,
+        onClick = if (enabled && !running && !complete) onStart else null,
+        trailing = {
+            when {
+                running -> TextButton(onClick = onCancel) { Text("Cancel") }
+                complete -> Text("Done", color = MaterialTheme.colorScheme.primary)
+                enabled -> TextButton(onClick = onStart) { Text(if (workInfo == null) "Start" else "Resume") }
+            }
+        },
+    )
 }
 
 /** A hairline across the whole card, for setting a destructive row apart from the rows above it. */

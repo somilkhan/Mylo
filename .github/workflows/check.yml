@@ -22,6 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Verify all production app-name locales
+        run: python3 .github/scripts/verify_app_name.py
+
       # InnerTubeX ships TokenProvider bytecode compiled for Java 21 (class
       # version 65). Robolectric loads it while BitChordApplication starts,
       # so the test JVM must be Java 21 even though app bytecode targets 17.
@@ -57,6 +60,27 @@ jobs:
 
       - name: Tests
         run: ./gradlew testDevDebugUnitTest
+
+      - name: Build the production APK for branding verification
+        run: ./gradlew :app:assembleProdDebug
+
+      - name: Verify the packaged production app display name
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          apks=(app/build/outputs/apk/prod/debug/*.apk)
+          if [[ ${#apks[@]} -eq 0 ]]; then
+            echo "::error::No production debug APKs were produced."
+            exit 1
+          fi
+          for apk in "${apks[@]}"; do
+            if ! "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | grep -Fxq "application-label:'Mylo'"; then
+              echo "::error::Expected the production app label 'Mylo' in $apk."
+              exit 1
+            fi
+            echo "Verified packaged production app label: Mylo ($apk)"
+          done
 
       - name: Build the dev APK
         run: ./gradlew assembleDevDebug

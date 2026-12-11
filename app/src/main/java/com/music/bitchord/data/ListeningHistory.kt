@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 
 /** A titled group of listening-log songs, shown as one section of the history screen. */
 data class HistorySection(val title: String, val songs: List<Song>)
@@ -33,6 +34,9 @@ object ListeningHistory {
     const val MIN_HEARD_MS = 2_000L
     private val _recordingEnabled = MutableStateFlow(true)
     val recordingEnabled: StateFlow<Boolean> = _recordingEnabled.asStateFlow()
+    private val _revision = MutableStateFlow(0L)
+    /** Changes after a completed append or clear so active local-history views can refresh. */
+    val revision: StateFlow<Long> = _revision.asStateFlow()
 
     /** History includes a short skip after two seconds, independently of play-count thresholds. */
     fun shouldRecord(playedMs: Long, counted: Boolean): Boolean =
@@ -117,9 +121,10 @@ object ListeningHistory {
                 .put("title", song.title)
                 .put("artist", song.artist)
                 .put("art", song.thumbnailUrl)
-                .put("duration", song.durationText)
-                .put("at", startedAt)
+            .put("duration", song.durationText)
+            .put("at", startedAt)
             historyFile.appendText(row.toString() + "\n")
+            _revision.update { it + 1L }
         }
     }
 
@@ -133,6 +138,7 @@ object ListeningHistory {
             historyFile.delete()
             appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit().remove(KEY_ENTRIES).apply()
+            _revision.update { it + 1L }
         }.join()
     }
 

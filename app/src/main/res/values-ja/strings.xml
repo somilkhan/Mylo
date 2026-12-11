@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">BitChord</string>
+    <string name="app_name">Mylo</string>
     <string name="playback_channel_name">再生中</string>
     <string name="download_channel_name">ダウンロード</string>
     <string name="download_channel_description">ミュージックフォルダに保存中の曲</string>
@@ -1620,4 +1620,17 @@
     <string name="scrobble_save_track_failed">トラックを保存できませんでした。もう一度お試しください。</string>
     <string name="scrobble_choose_format">%1$s の形式を選択してください。</string>
     <string name="scrobble_pinned">ピン留め中</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">よく聴くジャンルを見る</string>
+    <string name="scrobble_stats_genres_title">あなたの音楽の好み</string>
+    <string name="scrobble_stats_genres_source">%1$s · Last.fm のトップアーティストとコミュニティタグからの推定です。</string>
+    <string name="scrobble_stats_genres_empty">これらのアーティストの Last.fm ジャンルタグはまだありません。アーティストタグの読み込み後に表示されます。</string>
+
+    <string name="scrobble_stats_connect_provider_body">リモートの再生履歴や統計を表示するには、「アカウントとスクロブリング」で%1$sを接続してください。</string>
+    <string name="scrobble_stats_connect_provider_title">%1$sに接続</string>
+    <string name="scrobble_stats_provider_failed_title">%1$sの統計を利用できません</string>
+    <string name="scrobble_stats_provider_failed_body">現在、リモートサービスから統計を取得できませんでした。</string>
+    <string name="scrobble_stats_remote_totals">リモートの%1$sスカロブル · アーティスト%2$s組 · トラック%3$s曲</string>
+    <string name="scrobble_stats_remote_empty">この期間のリモート再生履歴や統計はありません。</string>
+    <string name="scrobble_stats_top_releases">再生回数の多いアルバム</string>
+    <string name="scrobble_stats_recent_listens">最近聴いた曲</string>
+</resources>

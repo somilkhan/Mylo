@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">BitChord</string>
+    <string name="app_name">Mylo</string>
     <string name="playback_channel_name">Tocando agora</string>
     <string name="download_channel_name">Downloads</string>
     <string name="download_channel_description">Músicas sendo salvas na sua pasta de Música</string>
@@ -1657,4 +1657,17 @@
     <string name="scrobble_save_track_failed">Não foi possível salvar a faixa. Tente novamente.</string>
     <string name="scrobble_choose_format">Escolha um formato para %1$s.</string>
     <string name="scrobble_pinned">Fixada</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">Explorar seus gêneros principais</string>
+    <string name="scrobble_stats_genres_title">Seu gosto musical</string>
+    <string name="scrobble_stats_genres_source">%1$s · estimado com base nos seus artistas mais ouvidos no Last.fm e nas tags da comunidade.</string>
+    <string name="scrobble_stats_genres_empty">Ainda não há tags de gênero do Last.fm para estes artistas. Elas aparecerão quando as tags dos artistas forem carregadas.</string>
+
+    <string name="scrobble_stats_connect_provider_body">Conecte %1$s em Conta e scrobbling para ver o histórico de audição remoto e as estatísticas.</string>
+    <string name="scrobble_stats_connect_provider_title">Conectar %1$s</string>
+    <string name="scrobble_stats_provider_failed_title">Estatísticas de %1$s indisponíveis</string>
+    <string name="scrobble_stats_provider_failed_body">O serviço remoto não conseguiu apresentar as estatísticas neste momento.</string>
+    <string name="scrobble_stats_remote_totals">%1$s scrobbles remotos · %2$s artistas · %3$s faixas</string>
+    <string name="scrobble_stats_remote_empty">Não há histórico de audição remoto nem estatísticas disponíveis para este período.</string>
+    <string name="scrobble_stats_top_releases">Álbuns mais ouvidos</string>
+    <string name="scrobble_stats_recent_listens">Ouvidos recentemente</string>
+</resources>

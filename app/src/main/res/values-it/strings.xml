@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">BitChord</string>
+    <string name="app_name">Mylo</string>
     <string name="playback_channel_name">In riproduzione</string>
     <string name="download_channel_name">Download</string>
     <string name="download_channel_description">Brani salvati nella tua cartella Musica</string>
@@ -1592,4 +1592,17 @@
     <string name="scrobble_save_track_failed">Impossibile salvare il brano. Riprova.</string>
     <string name="scrobble_choose_format">Scegli un formato per %1$s.</string>
     <string name="scrobble_pinned">Fissata</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">Scopri i tuoi generi preferiti</string>
+    <string name="scrobble_stats_genres_title">I tuoi gusti musicali</string>
+    <string name="scrobble_stats_genres_source">%1$s · stimato in base ai tuoi artisti più ascoltati su Last.fm e ai loro tag della community.</string>
+    <string name="scrobble_stats_genres_empty">Non sono ancora disponibili tag di genere Last.fm per questi artisti. Appariranno quando i tag saranno caricati.</string>
+
+    <string name="scrobble_stats_connect_provider_body">Collega %1$s in Account e scrobbling per vedere la cronologia di ascolto remota e le statistiche.</string>
+    <string name="scrobble_stats_connect_provider_title">Connetti %1$s</string>
+    <string name="scrobble_stats_provider_failed_title">Statistiche non disponibili da %1$s</string>
+    <string name="scrobble_stats_provider_failed_body">Al momento il servizio remoto non è riuscito a fornire le statistiche.</string>
+    <string name="scrobble_stats_remote_totals">%1$s scrobbling remoti · %2$s artisti · %3$s brani</string>
+    <string name="scrobble_stats_remote_empty">Per questo periodo non sono disponibili cronologia di ascolto o statistiche remote.</string>
+    <string name="scrobble_stats_top_releases">Album più ascoltati</string>
+    <string name="scrobble_stats_recent_listens">Ascolti recenti</string>
+</resources>

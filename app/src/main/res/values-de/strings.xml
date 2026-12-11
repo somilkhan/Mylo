@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">BitChord</string>
+    <string name="app_name">Mylo</string>
     <string name="playback_channel_name">Wird wiedergegeben</string>
     <string name="download_channel_name">Downloads</string>
     <string name="download_channel_description">Songs, die in deinem Musikordner gespeichert werden</string>
@@ -1648,4 +1648,17 @@
     <string name="scrobble_save_track_failed">Titel konnte nicht gespeichert werden. Versuch es erneut.</string>
     <string name="scrobble_choose_format">Format für %1$s wählen.</string>
     <string name="scrobble_pinned">Angeheftet</string>
-    </resources>
+    <string name="scrobble_stats_open_genres">Top-Genres entdecken</string>
+    <string name="scrobble_stats_genres_title">Dein Musikgeschmack</string>
+    <string name="scrobble_stats_genres_source">%1$s · geschätzt anhand deiner meistgehörten Last.fm-Künstler und ihrer Community-Tags.</string>
+    <string name="scrobble_stats_genres_empty">Für diese Künstler sind noch keine Last.fm-Genre-Tags verfügbar. Sie erscheinen, sobald die Künstler-Tags geladen wurden.</string>
+
+    <string name="scrobble_stats_connect_provider_body">Verbinde %1$s unter Konto &amp; Scrobbling, um den entfernten Hörverlauf und die Statistiken anzusehen.</string>
+    <string name="scrobble_stats_connect_provider_title">%1$s verbinden</string>
+    <string name="scrobble_stats_provider_failed_title">Statistiken von %1$s nicht verfügbar</string>
+    <string name="scrobble_stats_provider_failed_body">Der externe Dienst kann derzeit keine Statistiken abrufen.</string>
+    <string name="scrobble_stats_remote_totals">%1$s Scrobbles · %2$s Künstler · %3$s Titel</string>
+    <string name="scrobble_stats_remote_empty">Für diesen Zeitraum sind kein externer Hörverlauf und keine Statistiken verfügbar.</string>
+    <string name="scrobble_stats_top_releases">Meistgehörte Alben</string>
+    <string name="scrobble_stats_recent_listens">Zuletzt gehört</string>
+</resources>

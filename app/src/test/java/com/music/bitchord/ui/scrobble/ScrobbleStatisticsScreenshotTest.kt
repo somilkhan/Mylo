@@ -17,7 +17,9 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import coil3.annotation.ExperimentalCoilApi
 import coil3.asImage
@@ -28,12 +30,14 @@ import com.music.bitchord.data.scrobbling.LastFM
 import com.music.bitchord.data.scrobbling.LastFmStatsPeriod
 import com.music.bitchord.data.scrobbling.LastFmStatsSnapshot
 import com.music.bitchord.ui.theme.BitChordTheme
+import com.music.bitchord.ui.scrobble.stats.StatsDashboard
 import org.robolectric.RuntimeEnvironment
 import com.music.bitchord.ui.AndroidAppUiHost
 import com.music.bitchord.ui.AppUi
 import com.music.bitchord.ui.player.AndroidPlayerHost
 import com.music.bitchord.ui.player.PlayerPlatform
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -67,6 +71,32 @@ class ScrobbleStatisticsScreenshotTest {
 
     @Test fun loaded() = capture("stats_loaded", sampleState(), assertCompact = true)
     @Test fun expandedDashboard() = capture("stats_expanded", sampleState(), collapse = 0f)
+    @Test fun artistMetricInvokesGenreTasteCallback() {
+        var genreRequested = false
+        compose.setContent {
+            BitChordTheme {
+                Box(Modifier.fillMaxSize()) {
+                    StatsDashboard(
+                        period = LastFmStatsPeriod.MONTH,
+                        scrobbles = 1_284L,
+                        window = "1M",
+                        previousScrobbles = 1_146L,
+                        activity = emptyList(),
+                        perDay = 42.8,
+                        artists = 212L,
+                        albums = 388L,
+                        tracks = 731L,
+                        reduceMotion = true,
+                        collapse = { 0f },
+                        onOpenGenres = { genreRequested = true },
+                    )
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("stats-artist-count-expanded").performClick()
+        compose.runOnIdle { assertTrue(genreRequested) }
+    }
     @Test fun lightCompactDefault() = capture("stats_light_compact", sampleState(), darkTheme = false, assertCompact = true)
     @Test fun failedWithoutSavedData() = capture(
         "stats_failed", ScrobbleStatisticsUiState(connected = true, username = "somil", failed = true),
@@ -111,6 +141,46 @@ class ScrobbleStatisticsScreenshotTest {
     })
 
     @Test fun notConnected() = capture("stats_not_connected", ScrobbleStatisticsUiState(connected = false))
+
+    @Test fun sourcePickerIsVisibleAndChangesProvider() {
+        var selected: StatsProvider? = null
+        compose.setContent {
+            BitChordTheme {
+                ScrobbleStatisticsScreen(
+                    state = ScrobbleStatisticsUiState(),
+                    actions = StatsActions({}, {}, {}, {}, {}, { _, _ -> }, { _, _ -> }),
+                    contentPadding = PaddingValues(top = 56.dp, bottom = 120.dp),
+                    onProviderSelect = { selected = it },
+                    reduceMotion = true,
+                )
+            }
+        }
+        compose.onNodeWithText("Last.fm").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Mylo listening history").performClick()
+        compose.runOnIdle { assertEquals(StatsProvider.MYLO_LOCAL, selected) }
+    }
+
+    @Test fun listenBrainzActivityShowsRemoteDashboard() {
+        compose.setContent {
+            BitChordTheme {
+                ScrobbleStatisticsScreen(
+                    state = ScrobbleStatisticsUiState(),
+                    provider = StatsProvider.LISTEN_BRAINZ,
+                    remoteState = RemoteProviderStatsUiState(
+                        provider = StatsProvider.LISTEN_BRAINZ,
+                        connected = true,
+                        username = "zenen0i",
+                        activity = listOf(com.music.bitchord.data.scrobbling.LastFmActivityBucket(1_795_000_000L, 1_795_086_399L, 12L)),
+                    ),
+                    actions = StatsActions({}, {}, {}, {}, {}, { _, _ -> }, { _, _ -> }),
+                    contentPadding = PaddingValues(top = 56.dp, bottom = 120.dp),
+                    reduceMotion = true,
+                )
+            }
+        }
+        compose.onNodeWithText("ListenBrainz activity").assertIsDisplayed()
+        compose.onNodeWithText("12").assertIsDisplayed()
+    }
 
     @Test fun loading() = capture("stats_loading", ScrobbleStatisticsUiState(connected = true, username = "somil", isLoading = true))
 
